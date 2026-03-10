@@ -1,0 +1,87 @@
+1. Example Description
+    Voltage sensor application on PIN AB1 (PBA_01) for S32E2XX Cortex-R52.
+    PIN AB1 = PBA_01 = SIUL2_AE PCR 257 -> SAR_ADC_AE_0_0 AN_1 (AUTOSAR: ADC2_AE_0_0)
+
+    Derived from: Adc_example_S32E2XX_R52 (SW-Triggered One-Shot, Interrupt mode)
+
+    1.1 The application software functionality
+        Single-channel voltage measurement on PBA_01 via SAR_ADC_AE_0_0:
+        - SW-Triggered One-Shot Conversion Mode
+        - Data conversion completed by Interrupt (EOC)
+        - Averages CONV_COUNT (10) samples
+        - Result stored in VoltageMv (millivolts, VREFH=1.8V, 12-bit)
+
+        Driver sequence:
+        - Mcu_Init, Mcu_InitClock, Mcu_DistributePllClock, Mcu_SetMode
+                Initialize clock sources, clock tree and peripheral clock gating.
+                PLL is used as system clock source.
+        - Port_Init
+                Configure PBA_01 (PCR 257, SIUL2_AE) as analog input
+                (SAR_ADC_AE_0_0 / sar0_0_an, 1).
+        - Platform_Init, Platform_InstallIrqHandler, Platform_SetIrq
+                Install and enable the ISR for SAR_ADC_AE_0_0 EOC (RTU_DIPORT_INT2).
+        - Adc_Init
+                Initialize ADC driver: SAR_ADC_AE_0_0 (AdcHwUnit_VoltSensor).
+        - Adc_Calibrate
+                Self-calibration of SAR_ADC_AE_0_0.
+        - Adc_SetupResultBuffer
+                Set result buffer address for AdcGroup_VoltSensor.
+        - Adc_EnableGroupNotification
+                Enable EOC notification (VoltSensor_Notification callback).
+        - Adc_StartGroupConversion / Adc_ReadGroup (x10)
+                Start conversion, wait for notification, read result, accumulate.
+        - VoltageMv = (avgRaw * 1800) / 4096
+                Convert average raw count to millivolts.
+        - Adc_DeInit
+                Reset ADC HW unit to power-on state.
+
+    1.2 Pin / ADC mapping
+        Package pin   : AB1
+        GPIO name     : PBA_01
+        SIUL2 instance: SIUL2_AE
+        PCR index     : 257  (SIUL2_AE_MSCR_BASE + 0x04)
+        ADC peripheral: SAR_ADC_AE_0_0  (base 0x4E660000)
+        ADC channel   : AN_1
+        AUTOSAR HwUnit: ADC2_AE_0_0
+        AUTOSAR ChName: PBA_01_SAR0_0_CH1_ChanNum1
+
+2. S32DS Configuration Tool changes (vs. original Adc_example_S32E2XX_R52)
+    2.1 Pins tool
+        Remove : PBW_02 -> SAR_ADC_AE_1_1 / sar1_1_an, 2
+        Remove : PBW_05 -> SAR_ADC_AE_1_1 / sar1_1_an, 5
+        Add    : PBA_01 -> SAR_ADC_AE_0_0 / sar0_0_an, 1
+
+    2.2 Peripherals tool (Adc)
+        AdcHwUnit   : rename to AdcHwUnit_VoltSensor
+        AdcHwUnitId : ADC2_AE_0_0
+        AdcTransferType: ADC_INTERRUPT
+        AdcGroup    : rename to AdcGroup_VoltSensor
+        AdcChannel  : PBA_01_SAR0_0_CH1_ChanNum1  (AdcChannelId = 1)
+        AdcGroupNotification: VoltSensor_Notification
+
+    2.3 Interrupts (Platform / Adc)
+        Enable: ADC2_AE_0_0_EOC  -> RTU_DIPORT_INT2
+        Remove: ADC0_EOC, ADC4_AE_1_1_EOC, CTU_AE_1_FIFO_3_0, DMA_AE_2_CH_0
+
+    2.4 Drivers removed (not needed for single-channel interrupt mode)
+        Mcl (DMA), CDD_Rm (DMAMUX), CTU
+
+3. Installation steps
+    3.1 Hardware
+        3.1.1 Supported board: S32SE27X-DC PCB 50913 RevA1 SCH RevB (DC4)
+        3.1.2 Connections
+            - Connect the voltage source to PIN AB1 (PBA_01) on the package.
+            - Input range: 0 V to VREFH (1.8 V).
+        3.1.3 Debugger: J129 20-pin JTAG Cortex Debug connector.
+    3.2 Software
+        Import into S32DS: File -> New -> S32DS Project From Example.
+        Apply the Pins/Peripherals changes in section 2 above.
+        Click S32 Configuration Tool -> Update Code.
+
+4. Building and running
+    4.1 Build: Project > Build > Debug_RAM
+    4.2 Debug: Run > Debug Configurations >
+               VoltSensor_PinAB1_S32E2XX_R52_Debug_RAM_S32Debug
+    4.3 After Exit_Example(bStatus):
+        - bStatus = TRUE  : calibration and 10 conversions completed successfully.
+        - VoltageMv       : measured voltage in millivolts (watch variable in debugger).
