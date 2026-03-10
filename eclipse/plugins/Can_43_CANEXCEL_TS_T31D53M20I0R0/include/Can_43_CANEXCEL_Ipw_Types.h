@@ -1,0 +1,183 @@
+/*==================================================================================================
+*   Project              : RTD AUTOSAR 4.7
+*   Platform             : CORTEXM
+*   Peripheral           : CANEXCEL
+*   Dependencies         : 
+*
+*   Autosar Version      : 4.7.0
+*   Autosar Revision     : ASR_REL_4_7_REV_0000
+*   Autosar Conf.Variant :
+*   SW Version           : 2.0.0
+*   Build Version        : S32ZE_RTD_2_0_0_D2407_ASR_REL_4_7_REV_0000_20240726
+*
+*   Copyright 2021-2024 NXP
+*
+*   NXP Confidential and Proprietary. This software is owned or controlled by NXP and may only be
+*   used strictly in accordance with the applicable license terms. By expressly
+*   accepting such terms or by downloading, installing, activating and/or otherwise
+*   using the software, you are agreeing that you have read, and that you agree to
+*   comply with and are bound by, such license terms. If you do not agree to be
+*   bound by the applicable license terms, then you may not retain, install,
+*   activate or otherwise use the software.
+==================================================================================================*/
+/*==================================================================================================
+==================================================================================================*/
+
+#ifndef CAN_43_CANEXCEL_IPW_TYPES_H
+#define CAN_43_CANEXCEL_IPW_TYPES_H
+
+/**
+*   @file    Can_IPW_Types.h
+*   @version 2.0.0
+*
+*   @brief   AUTOSAR Can_43_CANEXCEL - module interface
+*   @details Main header file - can include different IPV models.
+*
+*   @addtogroup CAN_DRIVER
+*   @{
+*/
+
+#ifdef __cplusplus
+extern "C"{
+#endif
+
+
+/*==================================================================================================
+*                                        INCLUDE FILES
+* 1) system and project includes
+* 2) needed interfaces from external units
+* 3) internal and external interfaces from this unit
+==================================================================================================*/
+#include "Can_43_CANEXCEL_Ipw_Cfg.h"
+#include "CanEXCEL_Ip.h"
+/*==================================================================================================
+*                              SOURCE FILE VERSION INFORMATION
+==================================================================================================*/
+#define CAN_43_CANEXCEL_IPW_TYPES_VENDOR_ID_H                    43
+#define CAN_43_CANEXCEL_IPW_TYPES_MODULE_ID_H                    80
+#define CAN_43_CANEXCEL_IPW_TYPES_AR_RELEASE_MAJOR_VERSION_H     4
+#define CAN_43_CANEXCEL_IPW_TYPES_AR_RELEASE_MINOR_VERSION_H     7
+#define CAN_43_CANEXCEL_IPW_TYPES_AR_RELEASE_REVISION_VERSION_H  0
+#define CAN_43_CANEXCEL_IPW_TYPES_SW_MAJOR_VERSION_H             2
+#define CAN_43_CANEXCEL_IPW_TYPES_SW_MINOR_VERSION_H             0
+#define CAN_43_CANEXCEL_IPW_TYPES_SW_PATCH_VERSION_H             0
+/*==================================================================================================
+*                                     FILE VERSION CHECKS
+==================================================================================================*/
+/* Check if current file and CanEXCEL_Ip.h are of the same vendor */
+#if (CAN_43_CANEXCEL_IPW_TYPES_VENDOR_ID_H != CANEXCEL_IP_VENDOR_ID_H)
+#error "Can_43_CANEXCEL_IPW_Types.h and CanEXCEL_Ip.h have different vendor ids"
+#endif
+/* Check if current file and CanEXCEL_Ip.h are of the same Autosar version */
+#if ((CAN_43_CANEXCEL_IPW_TYPES_AR_RELEASE_MAJOR_VERSION_H != CANEXCEL_IP_AR_RELEASE_MAJOR_VERSION_H) || \
+     (CAN_43_CANEXCEL_IPW_TYPES_AR_RELEASE_MINOR_VERSION_H != CANEXCEL_IP_AR_RELEASE_MINOR_VERSION_H) || \
+     (CAN_43_CANEXCEL_IPW_TYPES_AR_RELEASE_REVISION_VERSION_H != CANEXCEL_IP_AR_RELEASE_REVISION_VERSION_H) \
+)
+  #error "AutoSar Version Numbers of Can_43_CANEXCEL_IPW_Types.h and CanEXCEL_Ip.h are different"
+#endif
+
+/* Check if current file and CanEXCEL_Ip.h are of the same software version */
+#if ((CAN_43_CANEXCEL_IPW_TYPES_SW_MAJOR_VERSION_H != CANEXCEL_IP_SW_MAJOR_VERSION_H) || \
+     (CAN_43_CANEXCEL_IPW_TYPES_SW_MINOR_VERSION_H != CANEXCEL_IP_SW_MINOR_VERSION_H) || \
+     (CAN_43_CANEXCEL_IPW_TYPES_SW_PATCH_VERSION_H != CANEXCEL_IP_SW_PATCH_VERSION_H) \
+)
+  #error "Software Version Numbers of Can_43_CANEXCEL_IPW_Types.h and CANEXCEL_Ip.h are different"
+#endif
+
+
+/* Check if current file and Can_43_CANEXCEL_Ipw_Cfg.h are of the same vendor */
+#if (CAN_43_CANEXCEL_IPW_TYPES_VENDOR_ID_H != CAN_43_CANEXCEL_IPW_CFG_VENDOR_ID)
+#error "Can_43_CANEXCEL_IPW_Types.h and Can_43_CANEXCEL_Ipw_Cfg.h have different vendor ids"
+#endif
+/* Check if current file and Can_43_CANEXCEL_Ipw_Cfg.h are of the same Autosar version */
+#if ((CAN_43_CANEXCEL_IPW_TYPES_AR_RELEASE_MAJOR_VERSION_H !=    CAN_43_CANEXCEL_IPW_CFG_AR_RELEASE_MAJOR_VERSION) || \
+     (CAN_43_CANEXCEL_IPW_TYPES_AR_RELEASE_MINOR_VERSION_H !=    CAN_43_CANEXCEL_IPW_CFG_AR_RELEASE_MINOR_VERSION) || \
+     (CAN_43_CANEXCEL_IPW_TYPES_AR_RELEASE_REVISION_VERSION_H != CAN_43_CANEXCEL_IPW_CFG_AR_RELEASE_REVISION_VERSION) \
+)
+  #error "AutoSar Version Numbers of Can_43_CANEXCEL_IPW_Types.h and Can_43_CANEXCEL_Ipw_Cfg.h are different"
+#endif
+/* Check if current file and Can_43_CANEXCEL_Ipw_Cfg.h are of the same software version */
+#if ((CAN_43_CANEXCEL_IPW_TYPES_SW_MAJOR_VERSION_H != CAN_43_CANEXCEL_IPW_CFG_SW_MAJOR_VERSION) || \
+     (CAN_43_CANEXCEL_IPW_TYPES_SW_MINOR_VERSION_H != CAN_43_CANEXCEL_IPW_CFG_SW_MINOR_VERSION) || \
+     (CAN_43_CANEXCEL_IPW_TYPES_SW_PATCH_VERSION_H != CAN_43_CANEXCEL_IPW_CFG_SW_PATCH_VERSION) \
+)
+  #error "Software Version Numbers of Can_43_CANEXCEL_IPW_Types.h and Can_43_CANEXCEL_Ipw_Cfg.h are different"
+#endif
+/*==================================================================================================
+*                                          CONSTANTS
+==================================================================================================*/
+
+/*==================================================================================================
+*                                      DEFINES AND MACROS
+==================================================================================================*/
+
+/*==================================================================================================
+*                                             ENUMS
+==================================================================================================*/
+/** @brief Software Filter Type */
+typedef enum
+{
+    CAN_43_CANEXCEL_IPW_SWFILTER_OPEN_COMPLETELY = 0,            /**< @brief Accepts all multicast frames */
+    CAN_43_CANEXCEL_IPW_SWFILTER_CLOSE_COMPLETELY,               /**< @brief Discards all multicast frames */
+    CAN_43_CANEXCEL_IPW_SWFILTER_NORMAL                          /**< @brief Accepts only multicast frames added by calling of CanXL_43_CANEXCEL_UpdatePhysAddrFilter */
+}Can_43_CANEXCEL_Ipw_SwFilterStatusType;
+/*==================================================================================================
+*                                STRUCTURES AND OTHER TYPEDEFS
+==================================================================================================*/
+typedef struct
+{
+const Canexcel_Ip_ConfigType * pCanEXCELIpHwConfig;
+const Canexcel_Ip_RxFifoFilterID_ADDR * pCanEXCELIpAddFilterConfig;
+const Canexcel_Ip_RxFifoFilterSDU_CAN * pCanEXCELIpSduFilterConfig;
+const Canexcel_Ip_RxFifoFilterSDU_CAN * pCanEXCELIpVcanFilterConfig;
+const uint8 filterNo;
+} Can_43_CANEXCEL_Ipw_HwChannelConfigType;
+
+/**
+ * @brief Structure that maps exactly on the upper layer structure Eth_43_NETC_axTxBufferIdxMapType.
+ * It is used as in/out parameter for the Netc_Eth_Ip_GetMultipleTxFramesStatus in the HLD driver flow
+ * to retrieve the transmission status for multiple frames.
+ */
+typedef struct Can_43_CANEXCEL_Ipw_axTxBufferIdxMapType
+{
+    uint8 FifoIdx;
+    uint8 MdPosIdx;
+    boolean bTxLocked;
+    boolean bTxPending;
+    boolean bTxConfirmation;
+    Canexcel_TxXlMsgType * pBufferAddress;
+    struct Can_43_CANEXCEL_Ipw_axTxBufferIdxMapType *pNextBuffer;
+} Can_43_CANEXCEL_Ipw_axTxBufferIdxMapType;
+
+typedef struct
+{
+    uint8 CurrentBufferIndex;
+    uint8 NextBufferIndex;
+    uint8 NumOfBuffersRemaining;
+    uint8 LastHwIndx;
+    uint8 LastSysIndx;
+} Can_43_CANEXCEL_Ipw_QueueStatusType;
+
+/** @brief Can EXCEL Software filter structure */
+typedef struct
+{
+    /** @brief Software filter status */
+    Can_43_CANEXCEL_Ipw_SwFilterStatusType SwFilterStatus;
+    /** @brief CAN XL Ingress Fifo index. */
+    uint64 HashTable;
+}Can_43_CANEXCEL_Ipw_CanXLEthSwFilterType;
+/*==================================================================================================
+*                                GLOBAL VARIABLE DECLARATIONS
+==================================================================================================*/
+
+/*==================================================================================================
+*                                    FUNCTION PROTOTYPES
+==================================================================================================*/
+
+#ifdef __cplusplus
+}
+#endif
+
+/** @} */
+
+#endif /*CAN_43_CANEXCEL_IPW_TYPES_H */

@@ -1,0 +1,441 @@
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+!!Configuration
+name: ClockConfig0
+called_from_default_init: true
+outputs:
+- {id: ADC0_CLK.outFreq, value: 48 MHz}
+- {id: ADC1_CLK.outFreq, value: 48 MHz}
+- {id: CE_EDMA_CLK.outFreq, value: 24 MHz}
+- {id: CE_PIT0_CLK.outFreq, value: 12 MHz}
+- {id: CE_PIT1_CLK.outFreq, value: 12 MHz}
+- {id: CE_PIT2_CLK.outFreq, value: 12 MHz}
+- {id: CE_PIT3_CLK.outFreq, value: 12 MHz}
+- {id: CE_PIT4_CLK.outFreq, value: 12 MHz}
+- {id: CE_PIT5_CLK.outFreq, value: 12 MHz}
+- {id: CE_SYS_DIV2_CLK.outFreq, value: 24 MHz}
+- {id: CE_SYS_DIV2_MON_CLK.outFreq, value: 24 MHz}
+- {id: CE_SYS_DIV4_CLK.outFreq, value: 12 MHz}
+- {id: CLKOUT0_CLK.outFreq, value: 24 MHz}
+- {id: CLKOUT1_CLK.outFreq, value: 24 MHz}
+- {id: CLKOUT2_CLK.outFreq, value: 24 MHz}
+- {id: CLKOUT3_CLK.outFreq, value: 24 MHz}
+- {id: CLKOUT4_CLK.outFreq, value: 48 MHz}
+- {id: CORE_M33_CLK.outFreq, value: 48 MHz}
+- {id: CORE_PLL_DFS0.outFreq, value: 800 MHz}
+- {id: CORE_PLL_DFS1.outFreq, value: 400 MHz}
+- {id: CORE_PLL_DFS2.outFreq, value: 400 MHz}
+- {id: CORE_PLL_DFS3.outFreq, value: 400 MHz}
+- {id: CORE_PLL_DFS4.outFreq, value: 400 MHz}
+- {id: CORE_PLL_DFS5.outFreq, value: 400 MHz}
+- {id: CORE_PLL_PHI0.outFreq, value: 2000/3 MHz}
+- {id: CTU_CLK.outFreq, value: 48 MHz}
+- {id: DDR_CLK.outFreq, value: 24 MHz}
+- {id: DDR_MON_CLK.outFreq, value: 24 MHz}
+- {id: DDR_PLL_PHI0.outFreq, value: 400 MHz}
+- {id: DIPORT_CLK.outFreq, value: 48 MHz}
+- {id: DMACRC0_CLK.outFreq, value: 48 MHz}
+- {id: DMACRC1_CLK.outFreq, value: 400 MHz}
+- {id: DMACRC4_CLK.outFreq, value: 48 MHz}
+- {id: DMACRC5_CLK.outFreq, value: 24 MHz}
+- {id: DMAMUX0_CLK.outFreq, value: 16 MHz}
+- {id: DMAMUX1_CLK.outFreq, value: 48 MHz}
+- {id: DMAMUX4_CLK.outFreq, value: 16 MHz}
+- {id: DMAMUX5_CLK.outFreq, value: 48 MHz}
+- {id: EDMA0_CLK.outFreq, value: 48 MHz}
+- {id: EDMA1_CLK.outFreq, value: 400 MHz}
+- {id: EDMA3_CLK.outFreq, value: 48 MHz}
+- {id: EDMA4_CLK.outFreq, value: 48 MHz}
+- {id: EDMA5_CLK.outFreq, value: 24 MHz}
+- {id: ENET0_CLK.outFreq, value: 24 MHz}
+- {id: ENET0_EXT_RX.outFreq, value: 20 MHz}
+- {id: ENET0_EXT_TX.outFreq, value: 50 MHz}
+- {id: ENET1_EXT_RX.outFreq, value: 20 MHz}
+- {id: ENET1_EXT_TX.outFreq, value: 50 MHz}
+- {id: ENET_EXT_REF.outFreq, value: 50 MHz}
+- {id: ETH0_PS_TX_CLK.outFreq, value: 48 MHz}
+- {id: ETH0_REF_RMII_CLK.outFreq, value: 48 MHz}
+- {id: ETH0_RX_MII_CLK.outFreq, value: 24 MHz}
+- {id: ETH0_RX_RGMII_CLK.outFreq, value: 48 MHz}
+- {id: ETH0_TX_MII_CLK.outFreq, value: 24 MHz}
+- {id: ETH0_TX_RGMII_CLK.outFreq, value: 48 MHz}
+- {id: ETH1_PS_TX_CLK.outFreq, value: 12 MHz}
+- {id: ETH1_REF_RMII_CLK.outFreq, value: 48 MHz}
+- {id: ETH1_RX_MII_CLK.outFreq, value: 24 MHz}
+- {id: ETH1_RX_RGMII_CLK.outFreq, value: 48 MHz}
+- {id: ETH1_TX_MII_CLK.outFreq, value: 24 MHz}
+- {id: ETH1_TX_RGMII_CLK.outFreq, value: 12 MHz}
+- {id: ETH_TS_CLK.outFreq, value: 48 MHz}
+- {id: ETH_TS_DIV4_CLK.outFreq, value: 12 MHz}
+- {id: FIRCOUT.outFreq, value: 48 MHz}
+- {id: FIRC_MON_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN0_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN10_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN11_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN12_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN13_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN14_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN15_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN16_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN17_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN18_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN19_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN1_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN20_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN21_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN22_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN23_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN2_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN3_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN4_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN5_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN6_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN7_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN8_CLK.outFreq, value: 48 MHz}
+- {id: FLEXCAN9_CLK.outFreq, value: 48 MHz}
+- {id: FRAY0_CLK.outFreq, value: 48 MHz}
+- {id: FRAY1_CLK.outFreq, value: 48 MHz}
+- {id: FXOSCOUT.outFreq, value: 40 MHz}
+- {id: FXOSC_MON_CLK.outFreq, value: 40 MHz}
+- {id: GLB_LBIST_CLK.outFreq, value: 48 MHz}
+- {id: GTM_CLK.outFreq, value: 48 MHz}
+- {id: HSE_SYS_DIV2_CLK.outFreq, value: 24 MHz}
+- {id: IIIC0_CLK.outFreq, value: 16 MHz}
+- {id: IIIC1_CLK.outFreq, value: 48 MHz}
+- {id: IIIC2_CLK.outFreq, value: 16 MHz}
+- {id: LFAST0_EXT_REF.outFreq, value: 20 MHz}
+- {id: LFAST0_PLL_CLK.outFreq, value: 420 MHz}
+- {id: LFAST0_PLL_PH0_CLK.outFreq, value: 420 MHz}
+- {id: LFAST1_EXT_REF.outFreq, value: 20 MHz}
+- {id: LFAST1_PLL_CLK.outFreq, value: 420 MHz}
+- {id: LFAST1_PLL_PH0_CLK.outFreq, value: 420 MHz}
+- {id: LIN0_CLK.outFreq, value: 48 MHz}
+- {id: LIN10_CLK.outFreq, value: 48 MHz}
+- {id: LIN11_CLK.outFreq, value: 48 MHz}
+- {id: LIN1_CLK.outFreq, value: 48 MHz}
+- {id: LIN2_CLK.outFreq, value: 48 MHz}
+- {id: LIN3_CLK.outFreq, value: 48 MHz}
+- {id: LIN4_CLK.outFreq, value: 48 MHz}
+- {id: LIN5_CLK.outFreq, value: 48 MHz}
+- {id: LIN6_CLK.outFreq, value: 48 MHz}
+- {id: LIN7_CLK.outFreq, value: 48 MHz}
+- {id: LIN8_CLK.outFreq, value: 48 MHz}
+- {id: LIN9_CLK.outFreq, value: 48 MHz}
+- {id: MSCDSPI_CLK.outFreq, value: 48 MHz}
+- {id: MSCLIN_CLK.outFreq, value: 24 MHz}
+- {id: NANO_CLK.outFreq, value: 48 MHz}
+- {id: P0_CLKOUT_SRC_CLK.outFreq, value: 48 MHz}
+- {id: P0_CTU_PER_CLK.outFreq, value: 48 MHz}
+- {id: P0_DSPI_CLK.outFreq, value: 48 MHz}
+- {id: P0_DSPI_MSC_CLK.outFreq, value: 48 MHz}
+- {id: P0_EMIOS_LCU_CLK.outFreq, value: 48 MHz}
+- {id: P0_FR_PE_CLK.outFreq, value: 48 MHz}
+- {id: P0_GTM_CLK.outFreq, value: 48 MHz}
+- {id: P0_GTM_NOC_CLK.outFreq, value: 48 MHz}
+- {id: P0_GTM_TS_CLK.outFreq, value: 9.6 MHz}
+- {id: P0_LIN_BAUD_CLK.outFreq, value: 48 MHz}
+- {id: P0_LIN_CLK.outFreq, value: 24 MHz}
+- {id: P0_NANO_CLK.outFreq, value: 48 MHz}
+- {id: P0_PSI5_125K_CLK.outFreq, value: 4 MHz}
+- {id: P0_PSI5_189K_CLK.outFreq, value: 800/551 MHz}
+- {id: P0_PSI5_1US_CLK.outFreq, value: 1 MHz}
+- {id: P0_PSI5_S_BAUD_CLK.outFreq, value: 48 MHz}
+- {id: P0_PSI5_S_CORE_CLK.outFreq, value: 24 MHz}
+- {id: P0_PSI5_S_TRIG0_CLK.outFreq, value: 16000/171 kHz}
+- {id: P0_PSI5_S_TRIG1_CLK.outFreq, value: 16000/171 kHz}
+- {id: P0_PSI5_S_TRIG2_CLK.outFreq, value: 16000/171 kHz}
+- {id: P0_PSI5_S_TRIG3_CLK.outFreq, value: 16000/171 kHz}
+- {id: P0_PSI5_S_UART_CLK.outFreq, value: 48 MHz}
+- {id: P0_PSI5_S_UTIL_CLK.outFreq, value: 1 MHz}
+- {id: P0_PSI5_S_WDOG0_CLK.outFreq, value: 16000/171 kHz}
+- {id: P0_PSI5_S_WDOG1_CLK.outFreq, value: 16000/171 kHz}
+- {id: P0_PSI5_S_WDOG2_CLK.outFreq, value: 16000/171 kHz}
+- {id: P0_PSI5_S_WDOG3_CLK.outFreq, value: 16000/171 kHz}
+- {id: P0_REG_INTF_2X_CLK.outFreq, value: 16 MHz}
+- {id: P0_REG_INTF_CLK.outFreq, value: 16 MHz}
+- {id: P0_SYS_CLK.outFreq, value: 48 MHz}
+- {id: P1_CLKOUT_SRC_CLK.outFreq, value: 400 MHz}
+- {id: P1_DSPI60_CLK.outFreq, value: 48 MHz}
+- {id: P1_DSPI_CLK.outFreq, value: 48 MHz}
+- {id: P1_LFAST0_REF_CLK.outFreq, value: 20 MHz}
+- {id: P1_LFAST1_REF_CLK.outFreq, value: 20 MHz}
+- {id: P1_LIN_BAUD_CLK.outFreq, value: 48 MHz}
+- {id: P1_LIN_CLK.outFreq, value: 24 MHz}
+- {id: P1_NETC_AXI_CLK.outFreq, value: 48 MHz}
+- {id: P1_REG_INTF_CLK.outFreq, value: 48 MHz}
+- {id: P1_SYS_CLK.outFreq, value: 400 MHz}
+- {id: P1_SYS_DIV2_CLK.outFreq, value: 200 MHz}
+- {id: P1_SYS_DIV4_CLK.outFreq, value: 100 MHz}
+- {id: P2_DBG_ATB_CLK.outFreq, value: 48 MHz}
+- {id: P2_MATH_CLK.outFreq, value: 48 MHz}
+- {id: P2_MATH_DIV3_CLK.outFreq, value: 16 MHz}
+- {id: P2_MATH_MON_CLK.outFreq, value: 48 MHz}
+- {id: P2_REG_INTF_CLK.outFreq, value: 16 MHz}
+- {id: P2_SYS_CLK.outFreq, value: 48 MHz}
+- {id: P2_SYS_DIV2_CLK.outFreq, value: 24 MHz}
+- {id: P2_SYS_DIV4_CLK.outFreq, value: 12 MHz}
+- {id: P2_SYS_MON_CLK.outFreq, value: 48 MHz}
+- {id: P3_AES_CLK.outFreq, value: 240 kHz}
+- {id: P3_CAN_PE_CLK.outFreq, value: 48 MHz}
+- {id: P3_CLKOUT_SRC_CLK.outFreq, value: 48 MHz}
+- {id: P3_DBG_TS_CLK.outFreq, value: 48 MHz}
+- {id: P3_REG_INTF_CLK.outFreq, value: 48 MHz}
+- {id: P3_SYS_CLK.outFreq, value: 48 MHz}
+- {id: P3_SYS_DIV2_NOC_CLK.outFreq, value: 24 MHz}
+- {id: P3_SYS_DIV4_CLK.outFreq, value: 12 MHz}
+- {id: P3_SYS_MON1_CLK.outFreq, value: 48 MHz}
+- {id: P3_SYS_MON2_CLK.outFreq, value: 48 MHz}
+- {id: P3_SYS_MON3_CLK.outFreq, value: 48 MHz}
+- {id: P4_CLKOUT_SRC_CLK.outFreq, value: 48 MHz}
+- {id: P4_DSPI60_CLK.outFreq, value: 48 MHz}
+- {id: P4_DSPI_CLK.outFreq, value: 48 MHz}
+- {id: P4_EMIOS_LCU_CLK.outFreq, value: 48 MHz}
+- {id: P4_LIN_BAUD_CLK.outFreq, value: 48 MHz}
+- {id: P4_LIN_CLK.outFreq, value: 24 MHz}
+- {id: P4_PSI5_125K_CLK.outFreq, value: 4 MHz}
+- {id: P4_PSI5_189K_CLK.outFreq, value: 800/551 MHz}
+- {id: P4_PSI5_1US_CLK.outFreq, value: 1 MHz}
+- {id: P4_PSI5_S_BAUD_CLK.outFreq, value: 48 MHz}
+- {id: P4_PSI5_S_CORE_CLK.outFreq, value: 24 MHz}
+- {id: P4_PSI5_S_TRIG0_CLK.outFreq, value: 1 MHz}
+- {id: P4_PSI5_S_TRIG1_CLK.outFreq, value: 1 MHz}
+- {id: P4_PSI5_S_TRIG2_CLK.outFreq, value: 1 MHz}
+- {id: P4_PSI5_S_TRIG3_CLK.outFreq, value: 1 MHz}
+- {id: P4_PSI5_S_UART_CLK.outFreq, value: 48 MHz}
+- {id: P4_PSI5_S_UTIL_CLK.outFreq, value: 1 MHz}
+- {id: P4_PSI5_S_WDOG0_CLK.outFreq, value: 48000/481 kHz}
+- {id: P4_PSI5_S_WDOG1_CLK.outFreq, value: 1 MHz}
+- {id: P4_PSI5_S_WDOG2_CLK.outFreq, value: 1 MHz}
+- {id: P4_PSI5_S_WDOG3_CLK.outFreq, value: 1 MHz}
+- {id: P4_QSPI0_1X_CLK.outFreq, value: 24 MHz}
+- {id: P4_QSPI0_2X_CLK.outFreq, value: 48 MHz}
+- {id: P4_QSPI1_1X_CLK.outFreq, value: 12 MHz}
+- {id: P4_QSPI1_2X_CLK.outFreq, value: 24 MHz}
+- {id: P4_REG_INTF_2X_CLK.outFreq, value: 16 MHz}
+- {id: P4_REG_INTF_CLK.outFreq, value: 16 MHz}
+- {id: P4_SDHC_CLK.outFreq, value: 48 MHz}
+- {id: P4_SDHC_IP_CLK.outFreq, value: 48 MHz}
+- {id: P4_SDHC_IP_DIV2_CLK.outFreq, value: 24 MHz}
+- {id: P4_SYS_CLK.outFreq, value: 48 MHz}
+- {id: P4_SYS_DIV2_CLK.outFreq, value: 24 MHz}
+- {id: P5_AE_CLK.outFreq, value: 8 MHz}
+- {id: P5_CANXL_CHI_CLK.outFreq, value: 48 MHz}
+- {id: P5_CANXL_PE_CLK.outFreq, value: 48 MHz}
+- {id: P5_CLKOUT_SRC_CLK.outFreq, value: 24 MHz}
+- {id: P5_DSPI_CLK.outFreq, value: 48 MHz}
+- {id: P5_LIN_BAUD_CLK.outFreq, value: 48 MHz}
+- {id: P5_LIN_CLK.outFreq, value: 24 MHz}
+- {id: P5_REG_INTF_CLK.outFreq, value: 48 MHz}
+- {id: P5_SYS_CLK.outFreq, value: 24 MHz}
+- {id: P5_SYS_DIV2_CLK.outFreq, value: 12 MHz}
+- {id: P5_SYS_DIV4_CLK.outFreq, value: 6 MHz}
+- {id: P6_REG_INTF_CLK.outFreq, value: 48 MHz}
+- {id: PERIPH_PLL_DFS0.outFreq, value: 800 MHz}
+- {id: PERIPH_PLL_DFS1.outFreq, value: 800 MHz}
+- {id: PERIPH_PLL_DFS2.outFreq, value: 480 MHz}
+- {id: PERIPH_PLL_DFS3.outFreq, value: 21600/43 MHz}
+- {id: PERIPH_PLL_DFS4.outFreq, value: 21600/43 MHz}
+- {id: PERIPH_PLL_DFS5.outFreq, value: 300 MHz}
+- {id: PERIPH_PLL_PHI0.outFreq, value: 1.2 GHz}
+- {id: PERIPH_PLL_PHI1.outFreq, value: 100 MHz}
+- {id: PERIPH_PLL_PHI2.outFreq, value: 120 MHz}
+- {id: PERIPH_PLL_PHI3.outFreq, value: 800/3 MHz}
+- {id: PERIPH_PLL_PHI4.outFreq, value: 200 MHz}
+- {id: PERIPH_PLL_PHI5.outFreq, value: 160 MHz}
+- {id: PERIPH_PLL_PHI6.outFreq, value: 800 MHz}
+- {id: PIT0_CLK.outFreq, value: 16 MHz}
+- {id: PIT1_CLK.outFreq, value: 48 MHz}
+- {id: PIT4_CLK.outFreq, value: 16 MHz}
+- {id: PIT5_CLK.outFreq, value: 48 MHz}
+- {id: PSI5S_0_CLK.outFreq, value: 1 MHz}
+- {id: PSI5S_1_CLK.outFreq, value: 1 MHz}
+- {id: PSI5_0_CLK.outFreq, value: 1 MHz}
+- {id: PSI5_1_CLK.outFreq, value: 1 MHz}
+- {id: QSPI0_CLK.outFreq, value: 24 MHz}
+- {id: QSPI1_CLK.outFreq, value: 12 MHz}
+- {id: RTU0_CORE_CLK.outFreq, value: 48 MHz}
+- {id: RTU0_CORE_DIV2_CLK.outFreq, value: 24 MHz}
+- {id: RTU0_CORE_DIV2_MON1_CLK.outFreq, value: 24 MHz}
+- {id: RTU0_CORE_DIV2_MON2_CLK.outFreq, value: 24 MHz}
+- {id: RTU0_CORE_DIV2_MON3_CLK.outFreq, value: 24 MHz}
+- {id: RTU0_CORE_MON1_CLK.outFreq, value: 48 MHz}
+- {id: RTU0_CORE_MON2_CLK.outFreq, value: 48 MHz}
+- {id: RTU0_REG_INTF_CLK.outFreq, value: 48 MHz}
+- {id: RTU1_CORE_CLK.outFreq, value: 48 MHz}
+- {id: RTU1_CORE_DIV2_CLK.outFreq, value: 24 MHz}
+- {id: RTU1_CORE_DIV2_MON1_CLK.outFreq, value: 24 MHz}
+- {id: RTU1_CORE_DIV2_MON2_CLK.outFreq, value: 24 MHz}
+- {id: RTU1_CORE_DIV2_MON3_CLK.outFreq, value: 24 MHz}
+- {id: RTU1_CORE_MON1_CLK.outFreq, value: 48 MHz}
+- {id: RTU1_CORE_MON2_CLK.outFreq, value: 48 MHz}
+- {id: RTU1_REG_INTF_CLK.outFreq, value: 48 MHz}
+- {id: RXLUT_CLK.outFreq, value: 24 MHz}
+- {id: SDHC0_CLK.outFreq, value: 48 MHz}
+- {id: SINC_CLK.outFreq, value: 16 MHz}
+- {id: SIPI0_CLK.outFreq, value: 400 MHz}
+- {id: SIPI1_CLK.outFreq, value: 400 MHz}
+- {id: SIRCOUT.outFreq, value: 32 kHz}
+- {id: SIUL2_0_CLK.outFreq, value: 48 MHz}
+- {id: SIUL2_1_CLK.outFreq, value: 48 MHz}
+- {id: SIUL2_4_CLK.outFreq, value: 48 MHz}
+- {id: SIUL2_5_CLK.outFreq, value: 48 MHz}
+- {id: SPI0_CLK.outFreq, value: 48 MHz}
+- {id: SPI1_CLK.outFreq, value: 48 MHz}
+- {id: SPI2_CLK.outFreq, value: 48 MHz}
+- {id: SPI3_CLK.outFreq, value: 48 MHz}
+- {id: SPI4_CLK.outFreq, value: 48 MHz}
+- {id: SPI5_CLK.outFreq, value: 48 MHz}
+- {id: SPI6_CLK.outFreq, value: 48 MHz}
+- {id: SPI7_CLK.outFreq, value: 48 MHz}
+- {id: SPI8_CLK.outFreq, value: 48 MHz}
+- {id: SPI9_CLK.outFreq, value: 48 MHz}
+- {id: SRX0_CLK.outFreq, value: 48 MHz}
+- {id: SRX1_CLK.outFreq, value: 16 MHz}
+settings:
+- {id: COREPLL_DFS0.scale, value: '2.5', locked: true}
+- {id: COREPLL_DFS1.scale, value: '5', locked: true}
+- {id: COREPLL_DFS2.scale, value: '5', locked: true}
+- {id: COREPLL_DFS3.scale, value: '5', locked: true}
+- {id: COREPLL_DFS4.scale, value: '5', locked: true}
+- {id: COREPLL_DFS5.scale, value: '5', locked: true}
+- {id: COREPLL_PHI0.scale, value: '3', locked: true}
+- {id: COREPLL_PLLCLKMUX.sel, value: FXOSC_CLK.FXOSCOUT}
+- {id: COREPLL_PREDIV.scale, value: '2', locked: true}
+- {id: CORE_DFS0_PD, value: Power_up}
+- {id: CORE_DFS1_PD, value: Power_up}
+- {id: CORE_DFS2_PD, value: Power_up}
+- {id: CORE_DFS3_PD, value: Power_up}
+- {id: CORE_DFS4_PD, value: Power_up}
+- {id: CORE_DFS5_PD, value: Power_up}
+- {id: CORE_MFD.scale, value: '100', locked: true}
+- {id: CORE_PLLODIV_0_DE, value: Enabled}
+- {id: CORE_PLL_PD, value: Power_up}
+- {id: DDRPLL_PHI0.scale, value: '4', locked: true}
+- {id: DDRPLL_PLLCLKMUX.sel, value: FXOSC_CLK.FXOSCOUT}
+- {id: DDR_MFD.scale, value: '40'}
+- {id: DDR_PLLODIV_0_DE, value: Enabled}
+- {id: DDR_PLL_PD, value: Power_up}
+- {id: LFAST0_PLL_MFD.scale, value: '21', locked: true}
+- {id: LFAST0_PLL_PREDIV.scale, value: '1', locked: true}
+- {id: LFAST1_PLL_MFD.scale, value: '21', locked: true}
+- {id: LFAST1_PLL_PREDIV.scale, value: '1', locked: true}
+- {id: MC_CGM_0_MUX_2_DIV3.scale, value: '48', locked: true}
+- {id: MC_CGM_0_MUX_7_DIV0_Trigger, value: Common}
+- {id: MC_CGM_0_MUX_7_DIV10_Trigger, value: Common}
+- {id: MC_CGM_0_MUX_7_DIV1_Trigger, value: Common}
+- {id: MC_CGM_1_MUX_0.sel, value: COREPLL_DFS1}
+- {id: MC_CGM_4_MUX_2_DIV3.scale, value: '48', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX10_DIV0.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX1_DIV0.scale, value: '3', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX1_DIV1.scale, value: '3', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX2_DIV0.scale, value: '48', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX2_DIV1.scale, value: '12', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX2_DIV25.scale, value: '2'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX2_DIV4.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX2_DIV5.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX3_DIV0.scale, value: '513'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX3_DIV1.scale, value: '513'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX3_DIV2.scale, value: '513'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX3_DIV3.scale, value: '513'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX3_DIV4.scale, value: '513'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX3_DIV5.scale, value: '513'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX3_DIV6.scale, value: '513'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX3_DIV7.scale, value: '513'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX4_DIV0.scale, value: '1'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX4_DIV20.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX6_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX7_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX7_DIV1.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX7_DIV10.scale, value: '1'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX7_DIV50.scale, value: '5'}
+- {id: MODULE_CLOCKS.MC_CGM_0_AUX9_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX10_DIV0.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX11_DIV0.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX11_MUX.sel, value: FXOSC_CLK.FXOSCOUT}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX12_DIV0.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX12_MUX.sel, value: FXOSC_CLK.FXOSCOUT}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX1_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX4_DIV0.scale, value: '1'}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX4_DIV20.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX6_DIV0.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX6_DIV1.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX7_DIV0.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX8_DIV0.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_1_AUX9_DIV0.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_3_AUX1_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_3_AUX2_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_3_AUX2_DIV1.scale, value: '200', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_3_AUX3_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_3_AUX4_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX1_DIV0.scale, value: '3', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX1_DIV1.scale, value: '3', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX2_DIV0.scale, value: '48', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX2_DIV1.scale, value: '12', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX2_DIV25.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX2_DIV4.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX2_DIV5.scale, value: '1'}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX3_DIV0.scale, value: '48', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX3_DIV1.scale, value: '48', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX3_DIV2.scale, value: '48', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX3_DIV3.scale, value: '48', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX3_DIV4.scale, value: '481', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX3_DIV5.scale, value: '48', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX3_DIV6.scale, value: '48', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX3_DIV7.scale, value: '48', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX6_DIV0.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX7_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX7_DIV20.scale, value: '2'}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX8_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX8_DIV20.scale, value: '2'}
+- {id: MODULE_CLOCKS.MC_CGM_4_AUX9_DIV0.scale, value: '1'}
+- {id: MODULE_CLOCKS.MC_CGM_5_AUX1_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_5_AUX2_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_5_AUX2_DIV20.scale, value: '2'}
+- {id: MODULE_CLOCKS.MC_CGM_5_AUX4_DIV0.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_5_AUX5_DIV1.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_5_AUX5_DIV2.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_6_AUX1_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_7_AUX1_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_8_AUX1_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.P0_CLKOUT_SRC_CLK_SEL.sel, value: FIRC_CLK}
+- {id: MODULE_CLOCKS.P1_CLKOUT_SRC_CLK_SEL.sel, value: MC_CGM_1_MUX_0}
+- {id: PERIPHPLL_DFS0.scale, value: '3', locked: true}
+- {id: PERIPHPLL_DFS1.scale, value: '3', locked: true}
+- {id: PERIPHPLL_DFS2.scale, value: '5', locked: true}
+- {id: PERIPHPLL_DFS3.scale, value: 43/9, locked: true}
+- {id: PERIPHPLL_DFS4.scale, value: 43/9, locked: true}
+- {id: PERIPHPLL_DFS5.scale, value: '8', locked: true}
+- {id: PERIPHPLL_MFD.scale, value: '120', locked: true}
+- {id: PERIPHPLL_PHI0.scale, value: '2', locked: true}
+- {id: PERIPHPLL_PHI1.scale, value: '24', locked: true}
+- {id: PERIPHPLL_PHI2.scale, value: '20', locked: true}
+- {id: PERIPHPLL_PHI3.scale, value: '9', locked: true}
+- {id: PERIPHPLL_PHI4.scale, value: '12', locked: true}
+- {id: PERIPHPLL_PHI5.scale, value: '15', locked: true}
+- {id: PERIPHPLL_PHI6.scale, value: '3', locked: true}
+- {id: PERIPHPLL_PLLCLKMUX.sel, value: FXOSC_CLK.FXOSCOUT}
+- {id: PERIPH_DFS0_PD, value: Power_up}
+- {id: PERIPH_DFS1_PD, value: Power_up}
+- {id: PERIPH_DFS2_PD, value: Power_up}
+- {id: PERIPH_DFS3_PD, value: Power_up}
+- {id: PERIPH_DFS4_PD, value: Power_up}
+- {id: PERIPH_DFS5_PD, value: Power_up}
+- {id: PERIPH_PLL_PD, value: Power_up}
+- {id: PLLODIV0_DE, value: Enabled}
+- {id: PLLODIV1_DE, value: Enabled}
+- {id: PLLODIV2_DE, value: Enabled}
+- {id: PLLODIV3_DE, value: Enabled}
+- {id: PLLODIV4_DE, value: Enabled}
+- {id: PLLODIV5_DE, value: Enabled}
+- {id: PLLODIV6_DE, value: Enabled}
+- {id: PREDIV.scale, value: '2', locked: true}
+sources:
+- {id: FXOSC_CLK.FXOSC_CLK.outFreq, value: 40 MHz, enabled: true}
+- {id: external_clocks.enet0_ext_rx.outFreq, value: 20 MHz, enabled: true}
+- {id: external_clocks.enet0_ext_tx.outFreq, value: 50 MHz, enabled: true}
+- {id: external_clocks.enet1_ext_rx.outFreq, value: 20 MHz, enabled: true}
+- {id: external_clocks.enet1_ext_tx.outFreq, value: 50 MHz, enabled: true}
+- {id: external_clocks.enet_ext_ref.outFreq, value: 50 MHz, enabled: true}
+- {id: external_clocks.lfast0_ext_ref_clk.outFreq, value: 20 MHz, enabled: true}
+- {id: external_clocks.lfast1_ext_ref_clk.outFreq, value: 20 MHz, enabled: true}
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+   

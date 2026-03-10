@@ -1,0 +1,8 @@
+
+Name: config/Resource.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424203855851877405378212324636935779979988250128673
+ 8451648890178534410621868177919934396851060913986457
+

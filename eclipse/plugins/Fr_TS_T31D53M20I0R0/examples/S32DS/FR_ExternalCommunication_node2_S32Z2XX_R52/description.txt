@@ -1,0 +1,52 @@
+1. Example Description
+        Transmit and receive the frame between two nodes.
+        The hardware setup for this example is two boards connected together with a Flexray cable. One board will run example for node 1, the other board will run example for node 2. This is because Flexray does not support loopbacking.
+        This example uses for a board (Node 2).
+    1.1 The application software functionality.
+        - Initialize pins to provide the external clock to Tx, Rx signals via the function Port_Init.
+        - Initialize clock to Tx, Rx signals via the function Mcu_Init.
+        - Initialize timeout OsIf_Init.
+        - Initialize Fr module Fr_Init.
+        - Initialize controller, initialize Tx and Rx buffer via the function Fr_ControllerInit.
+        - Invokes the controller CHI command 'ALLOW_COLDSTART via the function Fr_AllowColdstart.
+        - Starts communication to sync with other node in bus via the function Fr_StartCommunication.
+        - Wait POC status is FR_POCSTATE_NORMAL_ACTIVE via the function Fr_GetPOCStatus and check in the loop.
+        - Wait time slot to receive the frame.
+        - Get and verify receive frame via Fr_ReceiveRxLPdu.
+        - Stop communication by the function Fr_AbortCommunication.
+2. Installation steps
+    2.1 Hardware installation
+        2.1.1 Supported boards
+            - S32Z27X-DC PCB 50588 RevA1 SCH RevB (Mini-module)
+            - X-S32X-MB version A PCB 54935 RevX1 SCH RevA  (Mother-board)
+        2.2.2 Connections
+            Using the schematics of the two boards, the used pins are:
+                - PA_15 PAD_015 (P20.7, motherboard) connect to PIN4 - J31 (FlexRay Transmit Enable channel A)
+                - PB_00 PAD_016 (P20.8, motherboard) connect to PIN2 - J31 (FlexRay Transmit channel A)
+                - PB_01 PAD_017 (P20.9, motherboard) connect to PIN6 - J31 (FlexRay Receive channel A)
+            Ensure that the jumpers settings are correct for J33-J31 and J35-36 (default position).
+            Either the CON_PLUGS or the DB9 CONNECTOR(recommended) can be used for FLEXRAY connection.
+        2.2.3 Debugger
+            Use the OpenSDA Interface JTAG CONNECTOR for debugging. (K26_JTAG J138)
+    2.2 Software installation
+        2.2.1 Importing the S32 Design Studio project
+            After opening S32 Design Studio, go to "File -> New -> S32DS Project From Example" and select "Fr_Example_...". Then click on "Finish".
+            The project should now be copied into you current workspace.
+
+3. Generating, building and running the example application
+    3.1 Generating the S32 configuration
+        Before running the example a configuration needs to be generated.  First go to Project Explorer View in S32 DS and select the current project. Select the "S32 Configuration Tool" menu then click on the desired configuration tool (Pins, Cocks, Peripherals etc...). Clicking on any one of those will generate all the components. Make the desired changes(if any) then click on the "S32 Configuration Tool->Update Code" button.
+    3.2 Compiling the application
+        Select the configuration to be built: RAM (Debug_RAM), or FLASH (Debug_FLASH) by left clicking on the downward arrow corresponding to the build button in eclipse.
+        Use Project > Build to build the project.
+        Wait for the build action to be completed before continuing to the next step. Check the compiler console for error messages; upon completion, the *.elf binary file
+        should be created.
+    3.2 Running the application on the board
+        Go to Run and select Debug Configurations. There will be a debug configuration for this project:
+
+        Configuration Name                  Description
+        -------------------------------     -----------------------
+        $(example)_Debug_Ram                Debug the RAM configuration using S32Debugger
+
+        Select the desired debug configuration and click on Launch. Now the perspective will change to the Debug Perspective.
+        Use the controls to control the program flow.

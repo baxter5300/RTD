@@ -1,0 +1,127 @@
+
+Name: generate_PB/Uart_VersionCheck_Src_PB.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422099770551886690992084314600721190097273296922084
+ 5991607178194068692333528078773364261918972243637555
+
+Name: generate_PC/include/Linflexd_Uart_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421664285193300750517636043326406446236245297360174
+ 9818925166443409653701443993104691641101327809324129
+
+Name: generate_swcd/swcd/Uart_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426892722288813426603839750837259131925298818745250
+ 0232802967989710259112210906771481875249608444753824
+
+Name: generate_PB/src/Linflexd_Uart_Ip_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422168966650266234957093423257633818861968016349755
+ 2750150498999323219854505816734406757918748135375411
+
+Name: generate_PC/include/Linflexd_Uart_Ip_Defines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424472547974417173981385863467133408949589475719836
+ 1236108737997332890483719784914557452281848869918772
+
+Name: generate_PB/src/CDD_Uart_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423794518600305386948384579553149919489494069078060
+ 4054950785070152336632970537994480851285517009444403
+
+Name: config/Uart.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423427689962369864258050076410411043755319620957575
+ 5167755040454997868619804946478811430691450367429519
+
+Name: generate_PC/include/CDD_Uart_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 74155374890375068328499242432669292787306208084784222504087
+ 30488474683151019153086225125633777370582303794619279925
+
+Name: generate_PB/src/Uart_Ipw_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423313738813747419037328130757217754046650634947941
+ 6833958669976160717917556549724225841259193805864157
+
+Name: generate_PB/Uart_BaudRate_Comp.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426074971071444697274954266591955133533095234515246
+ 9649364468443669082340069559305360930887726844721772
+
+Name: generate_PC/Uart_BaudRate_Comp.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426653174269458848128216477720086788625082315441073
+ 3145725095345809772259550729991185487103500825289059
+
+Name: generate_PB/include/CDD_Uart_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421153551590655512961331125785658732090028948088294
+ 6209525057608699838454110042067818174990916921948074
+
+Name: generate_PC/include/CDD_Uart_Defines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420870672547621117285982201646925619044465814072177
+ 8654615154946085712133740742623513285805200404597156
+
+Name: generate_PB/Uart_VersionCheck_Inc_PB.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422951838655779405953924081187067980839619272471622
+ 6701234739375688363138272073330561384286087777146077
+
+Name: generate_PC/Uart_VersionCheck_Inc.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594753424760510486660015757421066858881652165195193260
+ 101162304316650754733863874273959367009325519577816202
+
+Name: generate_PB/include/Linflexd_Uart_Ip_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420366895006503866114612313938215763894914698916053
+ 0625155102673628081752355457621873506770745071000728
+
+Name: generate_PC/include/Uart_Ipw_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594753517712964470355528861926845857379641307698089659
+ 562161108100761723374903355681745117191304406762039611
+
+Name: generate_PB/include/Uart_Ipw_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425232463498509491391715980981304379599632787952342
+ 6106588288134433715207690808597185386127478472457611
+

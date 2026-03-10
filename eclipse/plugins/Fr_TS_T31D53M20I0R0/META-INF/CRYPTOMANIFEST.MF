@@ -1,0 +1,85 @@
+
+Name: generate_PB/src/Flexray_Ip_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425597512099684275818696256917252379299804196965663
+ 4718870748031204697798378570168097446963127580396410
+
+Name: generate_PB/include/Fr_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424753728425114537712887907479666011092179398786703
+ 5631081973487442782925029418555564949312367811945730
+
+Name: generate_PC/include/Flexray_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424223531993120519865396688571942171986793704077318
+ 1054330850748804654207916461748058411675385571182150
+
+Name: generate_PB/include/Flexray_Ip_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421858022823176500002901724167031172148908345020502
+ 8770955442148164032275520549187179815269405834332793
+
+Name: generate_swcd/swcd/Fr_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421208647861279978084145303478332812148207292854838
+ 1837755425785558810477834208645784551239592193331256
+
+Name: config/Fr.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420878871022308503942702347068092720217606516434763
+ 8324669753230137656481766635981404311918259300256361
+
+Name: generate_PB/src/Fr_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594753536270860095251558015601503489290566207649570991
+ 073896169476378072298358902113675063354612590641252602
+
+Name: generate_PB/Fr_VersionCheck.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426133004072006145870516624254433554606797292921347
+ 7599489410106120985380892793481399698133223160495543
+
+Name: generate_PB/Fr_SpecChecks.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426340734385161019601568191952326844223967617918752
+ 4835080303623654904989116986005877694723652756599624
+
+Name: generate_PB/Fr_GeneratorUtils.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424374135633982302675201520127925774862716982130851
+ 2232160874607424441021748511252587794232415197309301
+
+Name: generate_PC/Fr_VersionCheck.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422819408316499754752558597904245801254510532726471
+ 0392989801429320416264317649022954991949132549116495
+
+Name: generate_PC/include/Fr_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423665479107856696830943165205788862516319565832032
+ 1529528449257117985428173923063262677687046266424677
+

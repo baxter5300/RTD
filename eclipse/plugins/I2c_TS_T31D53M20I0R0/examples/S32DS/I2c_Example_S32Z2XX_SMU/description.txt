@@ -1,0 +1,57 @@
+1. Example Description
+    The application includes an S32 Design Studio project that configures the I2c driver.
+ 1.1 The aplication software functionality
+        With Platform_Init it initializes the interrupt controller and it applies the interrupt configuration according to the Platform configuration. The interrupt handlers are mapped using calls of  Platform_InstallIrqHandler.
+        The application will initialize two I2C instances, one initialize as master and the other as slave. The master initiate a send transfer on the I2C bus. After the transfer is completed, and both master and slave are idle, the rx buffer of the slave is checked against the master tx buffer, and in case the transfer was successful the checkOk variable will be TRUE.
+            - Mcu_Init, Mcu_InitClock, Mcu_SetMode
+                Initialize the clock sources, the clock tree, and configure the clock gating of the peripherals
+                The clock configuration that is used will enable and use the FIRC as source clock
+            - Port_Init
+                    Initialize all pins using the Port driver.
+            - Platform_Init
+                    Initialize the interrupt controller and apply the interrupt configuration according to the Platform configuration.
+            - I2c_Init
+                    Initialize the I2c Driver.
+            - I2c_StartListening
+                    When called, the slave channel becomes available for starting incoming or outgoing transfers.
+            - I2c_AsyncTransmit
+                    Sends the slave address and enables the interrupts that will send or receive data depending on the direction of the message.
+2. Installation steps
+    2.1 Hardware installation
+        2.1.1 Supported boards
+            - Daughter Card : X-S32Z27X-DC
+            - Motherboard   : X-S32X-MB version A PCB 54935 RevX1 SCH RevA
+        2.2.2 Connections
+            SDA: I3C_0_SDA (PAD_006 - MB pin J37.2) - LPI2C2_SDA (PAD_123 - MB pin P7.15)
+            SCL: I3C_0_SCL (PAD_007 - MB pin J37.5) - LPI2C2_SCL (PAD_122 - MB pin P7.14)
+        2.2.3 Debugger
+            - The debugger must be connected to J129 OpenSDA Debug connector on the board.
+    2.2 Software installation
+        2.2.1 Importing the S32 Design Studio project
+            After opening S32 Design Studio, go to "File -> New -> S32DS Project From Example" and select this example. Then click on "Finish".
+            The project should now be copied into you current workspace.
+3. Generating, building and running the example application
+    3.1 Generating the S32 configuration
+        Procedure:
+        Before running the example a configuration needs to be generated.
+        1. Go to Project Explorer View in S32 DS and Right click on the current project, then click "S32 Configuration Tool" and choose "Open Peripherals"
+        2. Pay attention to any error and warning message. If any configured value is invalid, it will be shown for user
+        3. Make the desired changes (if any) and then click on the "Update Code" button
+
+    3.2 Compiling the application
+        Procedure:
+            1. The project was built RAM in default
+            2. Use Project > Build to build the project
+            3. Wait for the build action to be completed before continuing to the next step. Check the compiler console for error messages; upon completion, the *.elf binary file should be created
+    3.3 Running the application on the board
+        1. Go to Run and select Debug Configurations. There will be a debug configuration for this project
+
+        Configuration Name                  Description
+        -------------------------------     -----------------------
+        $(example)_Debug_RAM_S32Debug       Debug the RAM configuration using S32Debugger
+        $(example)_Debug_FLASH_S32Debug     Debug the FLASH configuration using S32Debugger
+
+        $(example)_Debug_FLASH_PNE | Debug the FLASH configuration using PE Micro Debugger
+        2. Select the desired debug configuration and click on Launch. Now the perspective will change to the Debug Perspective
+        3. Go to tab Debugger, select "Interface" to GDB PEMicro Interface - USB. Select USB device connect to PEMicro Debugger. Click "Apply" to save the configuration. Click "Debug" to start debug the application
+        4. Use the controls to control the program flow.

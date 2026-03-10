@@ -1,0 +1,2248 @@
+<?xml version='1.0'?>
+<datamodel version="3.0"
+           xmlns="http://www.tresos.de/_projects/DataModel2/08/root.xsd"
+           xmlns:a="http://www.tresos.de/_projects/DataModel2/08/attribute.xsd"
+           xmlns:v="http://www.tresos.de/_projects/DataModel2/06/schema.xsd"
+           xmlns:d="http://www.tresos.de/_projects/DataModel2/06/data.xsd">
+<!--
+*   @file    Sinc.xdm
+*   @version 2.0.0
+*
+*   @brief   AUTOSAR Sinc - Tresos Studio plugin schema file
+*   @details This file contains the schema configuration for and Sinc Tresos Studio plugin.
+-->
+<!--
+====================================================================================================
+*   Project              : RTD AUTOSAR 4.7
+*   Platform             : CORTEXM
+*   Peripheral           : SINC
+*   Dependencies         : none
+*
+*   Autosar Version      : 4.7.0
+*   Autosar Revision     : ASR_REL_4_7_REV_0000
+*   Autosar Conf.Variant :
+*   SW Version           : 2.0.0
+*   Build Version        : S32ZE_RTD_2_0_0_D2407_ASR_REL_4_7_REV_0000_20240726
+
+*   Copyright 2021-2024 NXP
+*
+*   NXP Confidential and Proprietary. This software is owned or controlled by NXP and may only be used strictly
+*   in accordance with the applicable license terms.  By expressly accepting
+*   such terms or by downloading, installing, activating and/or otherwise using
+*   the software, you are agreeing that you have read, and that you agree to
+*   comply with and are bound by, such license terms.  If you do not agree to
+*   be bound by the applicable license terms, then you may not retain,
+*   install, activate or otherwise use the software.
+====================================================================================================
+-->
+
+    <d:ctr type="AUTOSAR" factory="autosar"
+        xmlns:ad="http://www.tresos.de/_projects/DataModel2/08/admindata.xsd"
+        xmlns:icc="http://www.tresos.de/_projects/DataModel2/08/implconfigclass.xsd"
+        xmlns:mt="http://www.tresos.de/_projects/DataModel2/11/multitest.xsd" >
+        <d:lst type="TOP-LEVEL-PACKAGES">
+            <!-- /** @implements  Sinc_Object */ -->
+            <d:ctr name="TS_T31D53M20I0R0" type="AR-PACKAGE">
+                <a:a name="UUID" value="ECUC:a104ed8d-c22e-40ef-b536-8e8865c0ca9b"/>
+                <d:lst type="ELEMENTS">
+                    <d:chc name="Sinc" type="AR-ELEMENT" value="MODULE-DEF">
+                        <v:ctr type="MODULE-DEF">
+                            <a:a name="DESC">
+                                <a:v><![CDATA[EN:<html>Configuration of the Sinc (SINC Filter) module.</html>]]>
+                                </a:v>
+                            </a:a>
+                            <a:a name="LOWER-MULTIPLICITY" value="1" />
+                            <a:a name="UPPER-MULTIPLICITY" value="1" />
+                            <a:a name="RELEASE" value="asc:4.7"/>
+                            <a:a name="ADMIN-DATA" type="ADMIN-DATA">
+                                <ad:ADMIN-DATA>
+                                    <ad:LANGUAGE>EN</ad:LANGUAGE>
+                                    <ad:DOC-REVISIONS>
+                                        <ad:DOC-REVISION>
+                                            <ad:REVISION-LABEL>2.0.0</ad:REVISION-LABEL>
+                                            <ad:ISSUED-BY>NXP</ad:ISSUED-BY>
+                                            <ad:DATE>2010-12-03</ad:DATE>
+                                        </ad:DOC-REVISION>
+                                    </ad:DOC-REVISIONS>
+                                </ad:ADMIN-DATA>
+                            </a:a>
+                            <a:a name="POSTBUILDVARIANTSUPPORT" value="true"/>
+                            <a:a name="UUID" value="ECUC:7d33bb27-e65f-4715-8bb0-2e6adb76544e"/>
+
+                            <v:var name="POST_BUILD_VARIANT_USED" type="BOOLEAN">
+                            <a:a name="DESC"
+                                    value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+                            <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                    type="IMPLEMENTATIONCONFIGCLASS">
+                                <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                            </a:a>
+                            <a:a name="LABEL" value="Post Build Variant Used"/>
+                            <a:a name="ORIGIN" value="EB"/>
+                            <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                            <a:da name="DEFAULT" value="false"/>
+                            <a:da name="READONLY" value="FALSE"/>
+                            <a:da name="TOOLTIP"
+                                    value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+                            </v:var>
+
+                            <v:var name="IMPLEMENTATION_CONFIG_VARIANT" type="ENUMERATION">
+                                <a:a name="LABEL" value="Config Variant"/>
+                                <a:a name="UUID" value="ECUC:7299d672-b207-4b0c-b62d-daf3c25a1f58"/>
+                                <a:a name="DESC">
+                                    <a:v>
+                                        <![CDATA[EN:<html>
+                                            VariantPreCompile: Only precompile time configuration parameters. Only one set of parameters.<p/>
+                                            VariantPostBuild: Mix of precompile and postbuild time configuration parameters. Only one set of parameters.<p/>
+                                        </html>]]>
+                                    </a:v>
+                                </a:a>
+                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                </a:a>
+                                <a:da name="DEFAULT" value="VariantPostBuild"/>
+                                <a:da name="RANGE">
+                                    <a:v>VariantPostBuild</a:v>
+                                    <a:v>VariantPreCompile</a:v>
+                                </a:da>
+                            </v:var>
+
+                            <!-- @implements SincGeneralConfiguration_Object -->
+                            <v:ctr name="SincGeneralConfiguration" type="IDENTIFIABLE">
+                              <a:a name="UUID" value="ECUC:8f722fd2-4069-4667-9247-2092f90da676"/>
+                              <a:a name="DESC">
+                                  <a:v><![CDATA[EN:<html><p>Vendor specific: This container contains the global configuration parameters of the Non-Autosar Sinc driver.</p></html>]]>
+                                  </a:v>
+                              </a:a>
+                                <!-- @implements SincDevErrorDetect_Object -->
+                                <v:var name="SincDevErrorDetect" type="BOOLEAN">
+                                    <a:a name="LABEL" value="Sinc Development Error Detection"/>
+                                    <a:a name="DESC">
+                                     <a:v><![CDATA[EN:<html><p>Vendor specific: Switches the Development Error Detection and Notification ON or OFF.</p></html>]]>
+                                     </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                         type="IMPLEMENTATIONCONFIGCLASS">
+                                      <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                      <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:410b0af9-6e93-44a4-b28a-b189582e3235"/>
+                                    <a:da name="DEFAULT" value="false"/>
+                                </v:var>
+                                <v:var name="SincMultiPartitionSupport" type="BOOLEAN">
+                                    <a:a name="DESC">
+                                        <a:v>
+                                            <![CDATA[EN:
+                                                <html>
+                                                Vendor specific: This parameter globally enables the possibility to support MultiPartition.<p/>
+                                                <p>If SincMultiPartitionSupport is disabled, then for all the variants no partition shall be defined.</p>
+                                                <p>If SincMultiPartitionSupport is enabled, at least one EcucPartition needs to be defined (in all variants).</p>
+                                                Note: Implementation Specific Parameter.<p/>
+                                                </html>
+                                            ]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                    </a:a>
+                                    <a:a name="LABEL" value="Sinc MultiPartition Support"/>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false" />
+                                    <a:a name="UUID" value="ECUC:ad4bc092-e7a8-4016-adbe-716fdb2e6f43" />
+                                    <a:da name="DEFAULT" value="false" />
+                                    <a:da name="EDITABLE" type="XPath">
+                                         <a:tst expr="ecu:get('Sinc.MultipartitionSupport')='true'"/>
+                                    </a:da>
+                                    <a:a name="INVALID" type="XPath">
+                                        <a:tst expr="(. = 'true') and not(num:i(count(../SincEcucPartition/*) > 0))"
+                                            true="SincMultiPartitionSupport is only enabled when at least one EcucPartition needs to be defined (in all variants)."/>
+                                    </a:a>
+                                </v:var>
+                                <v:var name="SincModulatorClockOutputDisable0" type="BOOLEAN">
+                                    <a:a name="LABEL" value="Sinc Modulator Clock Output Disable 0"/>
+                                    <a:a name="DESC">
+                                     <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Disable Modulator Clock 0 Output. </h1><p>.
+                                                    False = Modulator Clock 0 Output is disabled regardless of Master Enable is set or not.
+                                                    True = Modulator Clock 0 Output is enabled when Master Enable is set.</p></p></html>]]>
+                                     </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:1ed0b8e4-bda5-4508-a7fe-8f9f070b0706"/>
+                                    <a:da name="DEFAULT" value="false"/>
+                                </v:var>
+                                <v:var name="SincModulatorClockOutputDisable1" type="BOOLEAN">
+                                    <a:a name="LABEL" value="Sinc Modulator Clock Output Disable 1"/>
+                                    <a:a name="DESC">
+                                     <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Disable Modulator Clock 1 Output. </h1><p>.
+                                                    False = Modulator Clock 1 Output is disabled regardless of Master Enable is set or not.
+                                                    True = Modulator Clock 1 Output is enabled when Master Enable is set.</p></p></html>]]>
+                                     </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:c9dc56dd-91f1-4d5b-848a-9925825359fa"/>
+                                    <a:da name="DEFAULT" value="false"/>
+                                </v:var>
+                                <v:var name="SincModulatorClockOutputDisable2" type="BOOLEAN">
+                                    <a:a name="LABEL" value="Sinc Modulator Clock Output Disable 2"/>
+                                    <a:a name="DESC">
+                                     <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Disable Modulator Clock 2 Output. </h1><p>.
+                                                    False = Modulator Clock 2 Output is disabled regardless of Master Enable is set or not.
+                                                    True = Modulator Clock 2 Output is enabled when Master Enable is set.</p></p></html>]]>
+                                     </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:a8ae7baf-39a7-4c30-9a25-8133396b1738"/>
+                                    <a:da name="DEFAULT" value="false"/>
+                                </v:var>
+
+                                <v:var name="SincPrescaleBeforeClockDivider" type="ENUMERATION">
+                                    <a:a name="DESC">
+                                        <a:v>
+                                        <![CDATA[EN:
+                                        <html>
+                                        <h1>Vendor specific: Sinc Prescale Before Clock Divider</h1><p>
+                                        Specifies the clock divider ratio for the modulator clock.
+                                        </p></html>
+                                        ]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="LABEL" value="Sinc Prescale Before Clock Divider"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                    <a:a name="UUID" value="ECUC:624b1d62-041c-11ed-b939-0242ac120002"/>
+                                    <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.SincPrescaleBeforeClockDivider.List')[1]"/>
+                                    <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.SincPrescaleBeforeClockDivider.List')"/>
+                                </v:var>
+
+                                <v:var name="SincModulatorClockDivider" type="INTEGER">
+                                    <a:a name="LABEL" value="Sinc Modulator Clock Divider"/>
+                                    <a:a name="DESC">
+                                        <a:v>
+                                            <![CDATA[EN:
+                                            <html>
+                                            Vendor specific:
+                                            <h1>Sinc Modulator Clock Divider</h1><p>
+                                                Contributes to the modulator-clock divider ratio according to the following expression: Clock divider ratio = MCLKDIV + 1
+                                                Specifies the clock divider ratio for the modulator clock.
+                                                The minimum clock divider ratio is 2, and therefore the minimum valid value of MCLKDIV is 1. MCLKDIV = 0 is prohibited.
+                                                To obtain a 50% duty cycle in the MCLK output, write an odd value to this node.
+                                            </p></html>
+                                            ]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:845e26db-83be-4e0a-afa6-cd92c75ee5b1"/>
+                                    <a:da name="DEFAULT" value="1"/>
+                                    <a:da name="INVALID" type="Range">
+                                        <a:tst expr="&lt;=255"/>
+                                        <a:tst expr="&gt;=1"/>
+                                    </a:da>
+                                </v:var>
+                                <v:var name="SincDisableinDozeorStopmode" type="BOOLEAN">
+                                    <a:a name="LABEL" value="Sinc Disable In Doze or Stop mode"/>
+                                    <a:a name="DESC">
+                                        <a:v>
+                                            <![CDATA[EN:
+                                            <html>
+                                            <h1>Vendor specific: Disable Sinc In Doze or Stop mode</h1><p>
+                                            This is the Implementation Specific parameter.
+                                            <ul>
+                                            <li>True:   Sinc is disabled when enter Doze or Stop mode.</li>
+                                            <li>False:  Sinc continues convert when enter Doze or Stop mode.</li>
+                                            </ul></html>
+                                            ]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                    </a:a> 
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:da name="EDITABLE" type="XPath">
+                                        <a:tst expr="ecu:get('Sinc.DozeModeAvailable')= 1 "/>
+                                    </a:da>
+                                    <a:a name="UUID" value="ECUC:6ee60023-ff5e-4624-92e3-0c2c86c3ea4b"/>
+                                    <a:da name="DEFAULT" value="false"/>
+                                </v:var>
+                                <!-- @implements SincEnableUserModeSupport_Object -->
+                                <v:var name="SincEnableUserModeSupport" type="BOOLEAN">
+                                    <a:a name="LABEL" value="Sinc Enable User Mode Support"/>
+                                    <a:a name="DESC">
+                                    <a:v><![CDATA[EN:<html>
+                                        <h1>Vendor specific: Sinc Enable User Mode Support</h1><p>
+                                        When this parameter is enabled, the Sinc module will adapt to run from User Mode</html>]]>
+                                    </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:40751cd6-8ee0-446f-be15-ffde7311af96"/>
+                                    <a:a name="READONLY" value="true"/>
+                                    <a:da name="DEFAULT" value="false"/>
+                                </v:var>
+
+
+                                <v:var name="SincDeInitApi" type="BOOLEAN">
+                                    <a:a name="LABEL" value="Sinc Deinit API"/>
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html><p>Vendor specific: Adds / removes the service Sinc_Deinit() from the code.</p></html>]]></a:v>
+                                    </a:a>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                        type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:b3a4eb3b-2c28-4741-8088-4a9766a6c1c2"/>
+                                    <a:da name="DEFAULT" value="false"/>
+                                </v:var>
+
+                                <v:var name="SincResultBufferApi" type="BOOLEAN">
+                                    <a:a name="LABEL" value="Sinc Result Buffer API"/>
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html><p>Vendor specific: Adds / removes the service Sinc_SetupResultBuffer() from the code.</p></html>]]></a:v>
+                                    </a:a>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                        type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:9e050be4-68bf-4b9f-9a65-a97c426ca0ea"/>
+                                    <a:da name="DEFAULT" value="false"/>
+                                </v:var>
+
+                                <v:var name="SincStartStopChannelApi" type="BOOLEAN">
+                                    <a:a name="LABEL" value="Sinc Start Stop Channel API"/>
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html><p>Vendor specific: Adds / removes the service Sinc_StartChannelConversion() and Sinc_StopChannelConversion() from the code.</p></html>]]></a:v>
+                                    </a:a>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                        type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:125bd4f3-38e9-46db-b09a-325b42739026"/>
+                                    <a:da name="DEFAULT" value="false"/>
+                                </v:var>
+
+                                <v:var name="SincChanNotifCapability" type="BOOLEAN">
+                                    <a:a name="LABEL" value="Sinc Channel Notification API"/>
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html><p>Vendor specific: Adds / removes the service Sinc_EnableChannelNotifications() and Sinc_DisableChannelNotifications() from the code.</p></html>]]></a:v>
+                                    </a:a>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                        type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:f5878333-a403-463e-b281-6d5a80487a8b"/>
+                                    <a:da name="DEFAULT" value="false"/>
+                                </v:var>
+
+                                <!-- @implements SincEnableDmaMode_Object -->
+                                <v:var name="SincEnableDmaMode" type="BOOLEAN">
+                                    <a:a name="LABEL" value="Sinc Enable DMA support"/>
+                                    <a:a name="DESC">
+                                    <a:v>
+                                      <![CDATA[EN:
+                                          <html>
+                                              <p>Vendor specific: SincEnableDmaMode</p>
+                                              <p>Enables usage of DMA to transfer conversion data from the SINC module.</p>
+                                              <p>Leaving this unchecked will allow the Sinc driver to compile with no dependencies from the Mcl driver.</p>
+                                              Note: Implementation Specific Parameter. <p/>
+                                          </html>
+                                      ]]>
+                                   </a:v>
+                                  </a:a>
+                                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                  </a:a>
+                                  <a:a name="ORIGIN" value="NXP"/>
+                                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                  <a:a name="SCOPE" value="LOCAL"/>
+                                  <a:a name="UUID" value="ECUC:5bf90010-6486-4eaa-bad8-2ad78e399887"/>
+                                  <a:da name="DEFAULT" value="false"/>
+                                </v:var>
+
+                                <!-- SincTimeoutMethod -->
+                                <v:var name="SincTimeoutMethod" type="ENUMERATION">
+                                    <a:a name="LABEL" value="Sinc Timeout Method"/>
+                                    <a:a name="DESC">
+                                        <a:v>
+
+                                            <![CDATA[EN:
+                                                <html>
+                                                    <p>Configures the timeout method. Based on this selection, a certain timeout method from OsIf will be used in the driver.</p>
+                                                    <p>Note: If OSIF_COUNTER_SYSTEM or OSIF_COUNTER_CUSTOM are selected make sure the corresponding timer is enabled in OsIf General configuration.</p>
+                                                </html>
+                                            ]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                         type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:4492634e-9922-4617-95c2-6ae86d865f31"/>
+                                    <a:a name="DEFAULT" value="OSIF_COUNTER_DUMMY"/>
+                                    <a:da name="INVALID" type="XPath">
+                                        <a:tst expr="(node:refs('ASPathDataOfSchema:/TS_T31D53M20I0R0/BaseNXP/OsIfGeneral/OsIfUseCustomTimer') = 'false') and (node:value(.) = 'OSIF_COUNTER_CUSTOM')" true="Custom Timer is not enabled in OsIf (OsIfGeneral/OsIfUseCustomTimer checkbox)"/>
+                                        <a:tst expr="(node:refs('ASPathDataOfSchema:/TS_T31D53M20I0R0/BaseNXP/OsIfGeneral/OsIfUseSystemTimer') = 'false') and (node:value(.) = 'OSIF_COUNTER_SYSTEM')" true="System Timer is not enabled in OsIf (OsIfGeneral/OsIfUseSystemTimer checkbox)"/>
+                                    </a:da>
+                                    <a:da name="RANGE">
+                                        <a:v>OSIF_COUNTER_DUMMY</a:v>
+                                        <a:v>OSIF_COUNTER_SYSTEM</a:v>
+                                        <a:v>OSIF_COUNTER_CUSTOM</a:v>
+                                    </a:da>
+                                </v:var>
+
+                                <!-- SincTimeoutVal -->
+                                <v:var name="SincTimeoutVal" type="INTEGER">
+                                    <a:a name="LABEL" value="Sinc Timeout Value"/>
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html><p>Sinc timeout value</p></html>]]></a:v>
+                                    </a:a>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                         type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="UUID" value="ECUC:8d3661a1-1cfa-4f80-9a01-806d898e025f"/>
+                                    <a:da name="DEFAULT" value="30000"/>
+                                    <a:da name="INVALID" type="Range">
+                                        <a:tst expr="&lt;=4294967295" />
+                                        <a:tst expr="&gt;=0" />
+                                    </a:da>
+                                </v:var>
+
+                                <v:lst name="SincEcucPartition" type="">
+                                  <a:a name="EDITABLE" type="XPath" expr="(../SincMultiPartitionSupport = 'true')"/>
+                                  <a:da name="INVALID" type="XPath">
+                                    <a:tst expr="not(num:i(count(./*) > 0)) and (../../SincGeneralConfiguration/SincMultiPartitionSupport = 'true')
+                                                 or (num:i(count(./*) > 0)) and (../../SincGeneralConfiguration/SincMultiPartitionSupport = 'false')"
+                                    true="Invalid identifier. This list must contain at least one item for generation the configuration structure if SincMultiPartitionSupport is enabled,
+                                                              and empty if SincMultiPartitionSupport disabled."/>
+                                  </a:da>
+
+                                  <v:ref name="SincEcucPartition" type="REFERENCE">
+                                    <a:a name="DESC">
+                                      <a:v>
+                                        <![CDATA[EN:
+                                          <html>
+                                              Vendor specific: Maps the SINC driver to zero or multiple ECUC partitions to make the
+                                              modules API available in this partition. The Sinc driver will operate as
+                                              an independent instance in each of the partitions.<p/>
+                                              Tags: atp.Status=draft<p/>
+                                              Note: Implementation Specific Parameter.<p/>
+                                          </html>
+                                        ]]>
+                                      </a:v>
+                                    </a:a>
+                                    <a:a name="LABEL" value="SincEcucPartition" />
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                      <icc:v class="PreCompile">VariantPreCompile</icc:v>
+                                      <icc:v class="PreCompile">VariantPostBuild</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SCOPE" value="ECU"/>
+                                    <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                    <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/>
+                                    <a:a name="UUID" value="ECUC:6bab5329-8261-42d6-a662-4583817ecd23"/>
+                                    <a:a name="INVALID" type="XPath">
+                                                                            <a:tst expr="text:uniq(node:fallback(../*,''),node:fallback( ., '' ))"
+                                           false ="The partition must be unique in SincEcucPartitionRef list."/>
+                                      <a:tst expr="node:containsValue(as:modconf('Sinc')/SincHWConfig/*/SincHwChannelEcucPartition, node:value(.))"
+                                           false ="The partition referred in SincEcucPartitionRef is not used by any SincChannelEcucPartitionRef."/>
+                                      <a:tst expr="node:containsValue(as:modconf('Os')[1]/OsApplication/*/OsAppEcucPartitionRef, node:value(.))"
+                                           false="The partition referred isn't used by any Os/OsApplication/*/OsAppEcucPartitionRef"/>
+                                    </a:a>
+                                    <a:da name="REF" value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"/>
+                                  </v:ref>
+                                </v:lst>
+                            </v:ctr>
+                            <v:lst name="SincHWConfig" type="MAP">
+                                <a:da name="INVALID" type="XPath">
+                                    <a:tst expr="num:i(count(*))= 0"
+                                    true ="At least one instance must be configured for Sinc module!"/>
+                                    <a:tst expr="num:i(count(*)) &gt;ecu:get('Sinc.NumInstance')"
+                                    true ="Maximum instances available for the selected derivative was exceeded!"/>
+                                </a:da>
+                                <v:ctr name="SincHWConfig" type="IDENTIFIABLE">
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html><p>Vendor specific: Container contains the instance configuration parameter of the SINC driver.</p></html>]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="LABEL" value="Sinc HW Instance"/>
+                                    <a:a name="REQUIRES-INDEX" value="true"/>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                            <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                                            <icc:v mclass="PostBuild">VariantPostBuild</icc:v>
+                                    </a:a>
+                                    <a:a name="UUID" value="ECUC:4ba2b5a5-e5a7-495f-84a7-6db17a5adb20"/>
+                                    <v:var name="SincHwInstance" type="ENUMERATION">
+                                        <a:a name="LABEL" value="Sinc Hardware instance"/>
+                                        <a:a name="DESC">
+                                            <a:v>
+                                                <![CDATA[EN:<html>
+                                                    Vendor specific: Select the hardware Sinc module.
+                                                </html> ]]>
+                                            </a:v>
+                                        </a:a>
+                                        <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                            <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                        </a:a>
+                                        <a:a name="ORIGIN" value="NXP"/>
+                                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                        <a:a name="UUID" value="ECUC:8aba06b9-2edc-4e15-bab1-df0dec6852fd"/>
+                                        <a:da name="INVALID" type="XPath">
+                                            <a:tst expr="text:uniq(../../*/SincHWinstance, .)" false="Duplicate hardware Sinc module."/>
+                                        </a:da>
+                                        <a:da name="DEFAULT" type="XPath" expr="(ecu:list('Sinc.SincHWInstance.List'))[position()-1=node:fallback(node:current()/../@index,'0')]"/>
+                                        <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.SincHWInstance.List')"/>
+                                    </v:var>
+
+                                    <v:lst name="SincChannel" type="MAP">
+                                        <a:da name="MIN" value="1"/>
+                                        <a:da name="MAX" type="XPath" expr="num:i(ecu:get('Sinc.NumChannel'))"/>
+                                        <a:da name="INVALID" type="XPath">
+                                            <a:tst expr="num:i(count(*))= 0"
+                                            true ="At least one channel must be configured for Sinc module!"/>
+                                        </a:da>
+                                        <v:ctr name="SincChannel" type="IDENTIFIABLE">
+                                            <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><p>Vendor specific: This container contains the configuration (parameters) of the Sinc channel.</p></html>]]>
+                                                </a:v>
+                                            </a:a>
+                                            <a:a name="UUID" value="ECUC:b305390a-4f25-448d-ae17-7b7c53d97cc3"/>
+                                            <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                                                <icc:v mclass="PreCompile">VariantPostBuild</icc:v>
+                                            </a:a>
+
+                                            <!-- @implement SincChannellId_Object -->
+                                            <v:var name="SincChannelId" type="INTEGER">
+                                                <a:a name="DESC">
+                                                    <a:v><![CDATA[EN:<html><p>Vendor specific: Logical SINC channel ID.</p><p/></html>]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="LABEL" value="Sinc Channel ID" />
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                                    type="IMPLEMENTATIONCONFIGCLASS">
+                                                <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:49381118-7757-4e01-ae70-84f6802cef4f"/>
+                                                <a:da name="DEFAULT"  type="XPath" expr="node:fallback(node:current()/../@index, num:i(0))"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;ecu:get('Sinc.NumChannel')"/>
+                                                    <a:tst expr="&gt;=0"/>
+                                                </a:da>
+                                                <a:da name="RANGE" type="XPath">
+                                                    <a:tst expr="(. &gt;= 0) and (.&lt; num:i(count(node:current()/../../*)))"
+                                                        false="Value out of range: must be in range 0 to N-1 (N is number of configured channels). Use the 'Calculate Value' button to calculate correct default value."/>
+                                                    <a:tst expr="text:uniq(../../*/SincChannelId, .)"
+                                                        false="Duplicated value: SincChannelId must be unique across all Sinc channels. Use the 'Calculate Value' button to calculate correct default value."/>
+                                                </a:da>
+                                            </v:var>
+
+                                            <v:var name="SincHwChannel" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v><![CDATA[EN:<html><p>Vendor specific: Selects hardware channel.</p><p/></html>]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="LABEL" value="Sinc Hardware Channel" />
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                                    type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:c647ece1-cfa9-483a-8ee0-607e7b0a9802"/>
+                                                <a:da name="DEFAULT"  type="XPath" expr="(ecu:list('Sinc.SincHwChannels'))[position()-1=node:fallback( node:current()/../@index, '0')]"/>
+                                                <a:da name="INVALID" type="XPath">
+                                                    <a:tst expr="text:uniq(node:fallback(../../*/SincHwChannel, 0 ), node:fallback( ., 1 ))"
+                                                        false="Duplicate physical Sinc channel: SincHwChannel must be unique across all Sinc channels. Use the 'Calculate Value' button to calculate correct default value."/>
+                                                </a:da>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.SincHwChannels')"/>
+                                            </v:var>
+
+                                            <v:var name="SincChannelEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc Channel Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Channel Enable. </h1><p>.
+                                                                False = Channel disable.
+                                                                True = Channel enable.</p></p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:a2a16320-c274-4ce8-a6ff-ebfa82775cbc"/>
+                                                <a:da name="DEFAULT" value="true"/>
+                                            </v:var>
+
+                                            <v:var name="SincDmaEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc DMA Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc DMA Enable. </h1><p>.
+                                                                False = Dma disable.
+                                                                True  = Dma enable.</p></p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:3e63fe03-3404-4b55-8e25-e6444231a866"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                                <a:da name="INVALID" type="XPath">
+                                                <a:tst expr="(.='true' and ../../../SincGeneralConfiguration/SincEnableDmaMode = 'false')" true="The SincEnableDmaMode must be enabled when DMA for channel is enabled"/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincPFEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc PF Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc PF Enable. </h1><p>.
+                                                                False = PF disable.
+                                                                True  = PF enable.</p></p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:2c4fc2a1-e61e-4145-a4b5-1088bef75f00"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincFIFOEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc FIFO Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc FIFO Enable. </h1><p>.
+                                                                False = FIFO disable.
+                                                                True  = FIFO enable.</p></p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:8f5c6ceb-fe63-49d2-9f7d-eff954edf723"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincLimitEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc Limit Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Limit Enable. </h1><p>.
+                                                                False = Limit disable.
+                                                                True  = Limit enable.</p></p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:4efe8ec8-2f2d-4366-bc36-f64dc35df843"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincSCDEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc SCD Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc SCD Enable. </h1><p>.
+                                                                False = SCD disable.
+                                                                True  = SCD enable.</p></p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:ec368c09-ade5-4c88-93e6-770943e510c5"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincCADEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc CAD Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc CAD Enable. </h1><p>.
+                                                                False = CAD disable.
+                                                                True  = CAD enable.</p></p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:516b9095-82f6-469e-a45e-42adeff8da4d"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincZCDEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc ZCD Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc ZCD Enable. </h1><p>.
+                                                                False = ZCD disable.
+                                                                True  = ZCD enable.</p></p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:cfee78d7-50ca-40e2-8ff7-5a91dcc94884"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincChannelNotificationEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc Channel Notification Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Channel Notification Enable. </h1><p>.
+                                                                Enables notification for the channel.</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:ff1018fc-bd8a-474e-9667-6dc38b4a5649"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincConversionCompleteInterruptEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc Conversion Complete Interrupt Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: SincC Conversion Complete Interrupt Enable. </h1><p>.
+                                                                Enables the Conversion Complete interrupt for PF channel</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                </a:da>
+                                                <a:da name="INVALID" type="XPath">
+                                                <a:tst expr="(.='true' and ../SincDmaEnable = 'true')" true="Conversion Complete Interrupt must be disabled when using DMA"/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:1fbdd02d-8904-4654-968b-69b590aaeac3"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincDataOutputReadyInterruptEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc Data Output Ready Interrupt Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Data Output Ready Interrupt Enable. </h1><p>.
+                                                                Enables the Data Output Ready interrupt for PF channel </p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                </a:da>
+                                                <a:da name="INVALID" type="XPath">
+                                                <a:tst expr="(.='true' and ../SincDmaEnable = 'true')" true="Data Output Ready Interrupt must be disabled when using DMA"/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:2d159e49-cd00-4149-bcaf-8d25e0bf8d0a"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincZCDInterruptEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc ZCD Interrupt Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Zero Cross Detected Interrupt Enable. </h1><p>.
+                                                                Enables the Zero Cross Detected interrupt for filter channel</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                    <a:tst expr="../SincZCDEnable"/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:6fb6b921-80b8-42e7-b91d-39ce63d16e1c"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincSCDInterruptEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc SCD Interrupt Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc SCD Interrupt Enable. </h1><p>.
+                                                                Enables the Short Circuit Detected interrupt for filter channel</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                    <a:tst expr="../SincSCDEnable"/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:ef6f3fe2-9564-43ac-8cc9-da5708f29c9e"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincWindowLimitInterruptEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc Window Limit Interrupt Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Window Limit Interrupt Enable. </h1><p>.
+                                                                Enables the Window Limit interrupt for filter channel</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                    <a:tst expr="../SincLimitEnable"/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:0d2120fc-b3ea-4bd2-8486-903fa7eeef2e"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincLowLimitInterruptEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc Low Limit Interrupt Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Low Limit Interrupt Enable. </h1><p>.
+                                                                Enables the Low Limit interrupt for filter channel</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                    <a:tst expr="../SincLimitEnable"/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:6ceb5412-324d-4049-b806-3dec50509d7b"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincHighLimitInterruptEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc High Limit Interrupt Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc High Limit Interrupt Enable. </h1><p>.
+                                                                Enables the High Limit interrupt for filter channel</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                    <a:tst expr="../SincLimitEnable"/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:07e8473c-a583-4e96-9152-7355de3c4f16"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincFIFOUnderflowInterruptEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc FIFO Underflow Interrupt Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc FIFO Underflow Interrupt Enable. </h1><p>.
+                                                                Enables the FIFO Underflow interrupt for PF channel</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                    <a:tst expr="../SincFIFOEnable"/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:a9ff493f-2473-453a-a671-fbdec675240e"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincFIFOOverflowInterruptEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc FIFO Overflow Interrupt Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc FIFO Overflow Interrupt Enable. </h1><p>.
+                                                                Enables the FIFO Overflow interrupt for PF channel</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                    <a:tst expr="../SincFIFOEnable"/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:63513e9a-977b-484e-bdb9-24140ec2f3f9"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincCADInterruptEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc CAD Interrupt Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc CAD Interrupt Enable. </h1><p>.
+                                                                Enables the Clock Absence interrupt for filter channel</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                    <a:tst expr="../SincCADEnable"/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:afd75b0f-bd88-4ecc-ba3a-9e9f25fc0f7a"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincSaturationInterruptEnable" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc Saturation Interrupt Enable"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Saturation Interrupt Enable. </h1><p>.
+                                                                Enables the Saturation interrupt for PF channel</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                    <a:tst expr="../SincPFEnable"/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:279b7887-19b5-406d-a42b-d1bd2fad6d4a"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincChannelIdNotification" type="FUNCTION-NAME">
+                                                <a:a name="LABEL" value="Sinc Channel Notification"/>
+                                                <a:a name="DESC">
+                                                <a:v>
+                                                    <![CDATA[
+                                                        <html><h1>Vendor specific: SincChannelIdNotification</h1><p>Callback notification for the Sinc Channel function</p></html>
+                                                    ]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:220c6066-e239-4fc5-27cd-5cc22cdbfb9e"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                </a:da>
+                                                <a:da name="DEFAULT" value="NULL_PTR"/>
+                                                <a:da name="INVALID" type="XPath">
+                                                <a:tst expr="text:match(normalize-space(.),'^[_a-zA-Z][_0-9a-zA-Z]*$')"
+                                                    false="Invalid name of the SincChannelIdNotification. The name must be valid C function name, NULL_PTR, or NULL."/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincChannelIdSampleNotification" type="FUNCTION-NAME">
+                                                <a:a name="LABEL" value="Sinc Channel Samples Notification"/>
+                                                <a:a name="DESC">
+                                                <a:v>
+                                                    <![CDATA[
+                                                        <html><h1>Vendor specific: SincChannelIdSampleNotification</h1><p>Samples notification for the Sinc Channel function</p></html>
+                                                    ]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:220c6066-e239-4fc5-27cd-5cc22cdbfb8e"/>
+                                                <a:da name="EDITABLE" type="Bound">
+                                                    <a:tst expr="../../../SincGeneralConfiguration/SincResultBufferApi"/>
+                                                    <a:tst expr="../SincChannelNotificationEnable"/>
+                                                </a:da>
+                                                <a:da name="DEFAULT" value="NULL_PTR"/>
+                                                <a:da name="INVALID" type="XPath">
+                                                <a:tst expr="text:match(normalize-space(.),'^[_a-zA-Z][_0-9a-zA-Z]*$')"
+                                                    false="Invalid name of the SincChannelIdSampleNotification. The name must be valid C function name, NULL_PTR, or NULL."/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:ref name="SincDmaChannelId" type="REFERENCE">
+                                            <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><p>Vendor specific: ID of the DMA channel used to transfer the data.</p></html>]]></a:v>
+                                            </a:a>
+                                            <a:a name="SCOPE" value="LOCAL"/>
+                                            <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                            <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/>
+                                            <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                                type="IMPLEMENTATIONCONFIGCLASS">
+                                                <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                <icc:v mclass="PostBuild">VariantPostBuild</icc:v>
+                                                <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                                            </a:a>
+                                            <a:a name="OPTIONAL" value="true"/>
+                                            <a:a name="ORIGIN" value="NXP"/>
+                                            <a:a name="LABEL" value="Sinc Select Dma Channel"/>
+                                            <a:a name="UUID" value="ECUC:39c2f3ec-ee67-4c55-8f61-0c72ace41ac8"/>
+                                            <a:da name="REF" value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Mcl/MclConfig/dmaLogicChannel_Type"/>
+                                            <a:a name="EDITABLE" type="XPath" expr="../SincDmaEnable"/>
+                                            <a:da name="INVALID" type="XPath">
+                                                <a:tst expr="not(node:refvalid(.)) and (../SincDmaEnable)" true="Invalid XPath or empty reference. Need to select Dma Channel when DMA is enabled for channel"/>
+                                            </a:da>
+                                            </v:ref>
+                                            <v:var name="SincFifoDmaBuffer" type="LINKER-SYMBOL">
+                                            <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><p>Vendor specific: Pointer to the Data Buffer (destination for conversion results) when SincDmaEnable is enabled.</p></html>]]></a:v>
+                                            </a:a>
+                                            <a:a name="SCOPE" value="LOCAL"/>
+                                            <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                            <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                                type="IMPLEMENTATIONCONFIGCLASS">
+                                                <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                            </a:a>
+                                            <a:a name="LABEL" value="Sinc DMA Fifo Buffer Pointer"/>
+                                            <a:a name="ORIGIN" value="NXP"/>
+                                            <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                            <a:a name="UUID" value="ECUC:0a30b416-11a7-433f-923f-4fd262c2a849"/>
+                                            <a:da name="DEFAULT" type="XPath" expr="concat('SincDmaFifo', string(node:fallback(node:current()/../SincChannelId,'0')))"/>
+                                            <a:da name="INVALID" type="XPath">
+                                                <a:tst expr=".=''" true = "Invalid value: empty buffer name."/>
+                                                <a:tst expr="text:uniq(../../../SincChannel/*[SincDmaEnable = 'true']/SincFifoDmaBuffer, .)" false= "Dma User Fifo Buffer must be unique within its parent list!"/>
+                                            </a:da>
+                                            <a:a name="EDITABLE" type="XPath" expr="../SincDmaEnable"/>
+                                            </v:var>
+                                            <v:var name="SincDmaChannelNotification" type="FUNCTION-NAME">
+                                                <a:a name="LABEL" value="Sinc Dma Channel Notification"/>
+                                                <a:a name="DESC">
+                                                <a:v>
+                                                    <![CDATA[
+                                                        <html><h1>Vendor specific: SincDmaChannelNotification</h1><p>DMA notification for the SINC channel when DMA finishes transferring data.</p></html>
+                                                    ]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:fb983021-77af-495c-8c00-9cefa2debc59"/>
+                                                <a:a name="EDITABLE" type="XPath" expr="../SincDmaEnable"/>
+                                                <a:da name="DEFAULT" value="NULL_PTR"/>
+                                                <a:da name="INVALID" type="XPath">
+                                                <a:tst expr="text:match(normalize-space(.),'^[_a-zA-Z][_0-9a-zA-Z]*$')"
+                                                    false="Invalid name of the SincDmaChannelNotification. The name must be valid C function name, NULL_PTR, or NULL."/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincPFConversionMode" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc PF Conversion Mode</h1><p>
+                                                        Specifies the conversion mode as described in the following:.
+                                                        <ul>
+                                                        <li>Single:     One conversion that follows an edge- or level-triggering event.</li>
+                                                        <li>Continuous: Multiple conversions that follow a triggering event. A new triggering event cancels and restarts conversion.</li>
+                                                        <li>Always:     Multiple conversions that follow the first triggering event. SINC ignores the next triggering event.</li>
+                                                        <li>Fixed:      Fixed number conversions that follow the first triggering event. A new triggering event cancels and restarts conversion.</li>
+                                                        </ul>
+                                                        </p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc PF Conversion Mode"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:a7cbe0e7-c8f0-4ccd-a8ac-e058177a5168"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.PFConversionMode.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.PFConversionMode.List')"/>
+                                            </v:var>
+                                            <v:var name="SincPFOrder" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc PF Order</h1><p>Order of the Primary Filter of the channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc PF Order"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:6600ea2e-6419-420d-a69f-92a88698e54c"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.PFOrder.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.PFOrder.List')"/>
+                                            </v:var>
+                                            <v:var name="SincPFOSR" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc PF OSR"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html><h1>Vendor specific: Sinc PF OSR Value</h1><p>PF OSR Value</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:8bdb110b-061e-4774-a502-fdfafc92dc30"/>
+                                                <a:da name="DEFAULT" value="1"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=2047"/>
+                                                    <a:tst expr="&gt;=1"/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincZeroCrossOption" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Zero Cross Option</h1><p>Specifies the type of zero crossing that SINC detects</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Zero Cross Option"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:2f19e795-5d3b-4e63-a1ee-205dc6ca8b43"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.ZeroCrossOption.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.ZeroCrossOption.List')"/>
+                                            </v:var>
+                                            <v:var name="SincInputTriggerLevelType" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Input Trigger Level Type</h1><p>Input Trigger Level Type of the channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Input Trigger Level Type"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:8d44221f-a96b-425c-b36b-b5e361390bcf"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.InputTriggerLevelType.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.InputTriggerLevelType.List')"/>
+                                            </v:var>
+                                            <v:var name="SincInputBitSelect" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Input Bit Select</h1><p>InputTriggerSelect and InputClockSelect that the shared option means that the value for the field comes from the hardware channel before the current one. E.g. if the current channel is SINC_2 and the InputBitSelect is set to SHARED, then the current channel will share the InputBitSelect with channel SINC_1.</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Input Bit Select"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:befb3e44-323e-45dc-8e9d-a8cb8e30c647"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.InputBitSelect.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.InputBitSelect.List')"/>
+                                            </v:var>
+                                            <v:var name="SincInputTriggerSelect" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Input Trigger Select</h1><p>Input Trigger Select of the channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Input Trigger Select"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:bc428790-ea75-4192-9a4a-ae76eb8113c9"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.InputTriggerSelect.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.InputTriggerSelect.List')"/>
+                                            </v:var>
+                                            <v:var name="SincInputClockSelect" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Input Clock Select</h1><p>Input Clock Select of the channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Input Clock Select"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:1a5d7219-6fb1-482b-b09e-65fe061a7361"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.InputClockSelect.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.InputClockSelect.List')"/>
+                                            </v:var>
+                                            <v:var name="SincInputClockEdgeSelect" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Input Clock Edge Select</h1><p>Input Clock Edge Select of the channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Input Clock Edge Select"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:37a2b59e-8298-4fdb-b92a-84b527f4babf"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.InputClockEdgeSelect.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.InputClockEdgeSelect.List')"/>
+                                            </v:var>
+                                            <v:var name="SincInputBitFormat" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Input Bit Format</h1><p>Input Bit Format of the channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Input Bit Format"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:63d0ffee-e6f1-4ce7-bbc2-abf67812d226"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.InputBitFormat.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.InputBitFormat.List')"/>
+                                            </v:var>
+                                            <v:var name="SincFifoWatermark" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc Fifo Watermark"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html><h1>Vendor specific: Sinc Fifo Watermark</h1><p>Watermark for the channel's FIFO</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:8c74abe8-3639-4923-8576-f99ae4e4da7d"/>
+                                                <a:da name="DEFAULT" value="0"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=15"/>
+                                                    <a:tst expr="&gt;=0"/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincResultDataFormat" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Result Data Format</h1><p>Result Data Format of the channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Result Data Format"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:0105b8be-a9fd-4a01-a5f2-d7fed293ac74"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.ResultDataFormat.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.ResultDataFormat.List')"/>
+                                            </v:var>
+                                            <v:var name="SincDirectionToShiftTheData" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Direction To Shift The Data</h1><p>Specifies the direction to shift the data of the channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Direction To Shift The Data"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:b144cc1b-4904-4ba9-8d11-12762dceecad"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.DirectionToShiftTheData.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.DirectionToShiftTheData.List')"/>
+                                            </v:var>
+                                            <v:var name="SincBitsToBeShifted" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc Number Of Bits To Shift The Data"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html><h1>Vendor specific: Sinc Number Of Bits To Shift The Data</h1><p>
+                                                            Specifies number of bits to shift the data of the channel
+                                                        </p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:a3105834-e18b-4cb2-8fe4-efd7e5157d88"/>
+                                                <a:da name="DEFAULT" value="0"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=15"/>
+                                                    <a:tst expr="&gt;=0"/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincHighLimitBreakSignal" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc High Limit Break Signal"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc High Limit Break Signal. </h1><p>.
+                                                                Enables the automatic assertion of the BREAK_HIGH signal when SINC detects a high-limit event on the associated channel.</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="XPath">
+                                                    <a:tst expr="ecu:get('Sinc.BreakSignalAvailable')= 1 "/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:23167db2-83ea-4074-b325-42344efc7543"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincLowLimitBreakSignal" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc Low Limit Break Signal"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Low Limit Break Signal. </h1><p>.
+                                                                Enables the automatic assertion of the BREAK_LOW signal when SINC detects a Low-limit event on the associated channel.</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="XPath">
+                                                    <a:tst expr="ecu:get('Sinc.BreakSignalAvailable')= 1 "/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:ba75f370-5b2f-4ef3-8a2a-fd9a73cb90a5"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincWindowLimitBreakSignal" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc Window Limit Break Signal"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc Window Limit Break Signal. </h1><p>.
+                                                                Enables the automatic assertion of the BREAK_WIN signal when SINC detects a window-limit event on the associated channel.</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="XPath">
+                                                    <a:tst expr="ecu:get('Sinc.BreakSignalAvailable')= 1 "/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:d6dfc12d-05f5-4192-b202-10072f4ed5ed"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincSCDBreakSignal" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc SCD Break Signal"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc SCD Break Signal. </h1><p>.
+                                                                Enables BREAK_SCD signal assertion when a SCD event is detected by the SINC channel.</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="XPath">
+                                                    <a:tst expr="ecu:get('Sinc.BreakSignalAvailable')= 1 "/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:b9420125-b2f4-4a4b-8ae3-7c849829c981"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincCADBreakSignal" type="BOOLEAN">
+                                                <a:a name="LABEL" value="Sinc CAD Break Signal"/>
+                                                <a:a name="DESC">
+                                                <a:v><![CDATA[EN:<html><h1>Vendor specific: Sinc CAD Break Signal. </h1><p>.
+                                                                Enables BREAK_CAD signal assertion when a CAD event is detected by the SINC channel.</p></html>]]>
+                                                </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:da name="EDITABLE" type="XPath">
+                                                    <a:tst expr="ecu:get('Sinc.BreakSignalAvailable')= 1 "/>
+                                                </a:da>
+                                                <a:a name="UUID" value="ECUC:3c77d524-fdf3-4ef8-ba50-087f08a3e19b"/>
+                                                <a:da name="DEFAULT" value="false"/>
+                                            </v:var>
+                                            <v:var name="SincCADLimitThreshold" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc CAD Limit Threshold"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        Vendor specific:
+                                                        <h1>Sinc CAD Limit Threshold</h1><p>
+                                                            This is the Implementation Specific parameter.
+                                                            <ul>
+                                                            <li>0:   Disables CAD.</li>
+                                                            <li>All other values:  Threshold value.</li>
+                                                            </ul></html>
+                                                        </p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:954fe660-2468-408c-b826-cbc1fa8e5f39"/>
+                                                <a:da name="DEFAULT" value="0"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=15"/>
+                                                    <a:tst expr="&gt;=0"/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincLimitDetectionOption" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Limit Detection Option</h1><p>Limit Detection Option used by the SINC channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Limit Detection Option"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:428ed377-ecf4-45d5-b4d3-8c7e15fa547e"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.LimitDetectionOption.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.LimitDetectionOption.List')"/>
+                                            </v:var>
+                                            <v:var name="SincSCDOption" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc SCD Option</h1><p>SCD Option used by the SINC channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc SCD Option"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:ecba3717-839e-4b21-aa1b-687f57d96fb4"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.SCDOption.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.SCDOption.List')"/>
+                                            </v:var>
+                                            <v:var name="SincSCDConversionMode" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc SCD Conversion Mode</h1><p>SCD Conversion Mode used by the SINC channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc SCD Conversion Mode"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:e8aeb27e-27b8-41f7-8798-2c02ca2b486e"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.SCDConversionMode.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.SCDConversionMode.List')"/>
+                                            </v:var>
+                                            <v:var name="SincSCDLimitThreshold" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc SCD Limit Threshold"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html><h1>Vendor specific: SCD Limit Threshold</h1><p>
+                                                            This is the Implementation Specific parameter.
+                                                            <ul>
+                                                            <li>0:   Disables SCD.</li>
+                                                            <li>All other values:  Threshold value.</li>
+                                                            </ul></html>
+                                                        </p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:fd917bf0-2d58-411b-ad9a-ed48b480925e"/>
+                                                <a:da name="DEFAULT" value="0"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=255"/>
+                                                    <a:tst expr="&gt;=0"/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincSignOfTheBIAS" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Sign Of The BIAS</h1><p>Specifies the sign of the BIAS used by the SINC channel (bit 23 of CnBIAS[BIAS]).</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Sign Of The BIAS"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:5c73bec6-b1f4-48bc-8172-94226cad04f9"/>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.SignOfTheBIAS.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.SignOfTheBIAS.List')"/>
+                                            </v:var>
+                                            <v:var name="SincBiasValue" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc Bias Value"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html><h1>Vendor specific: Sinc Bias Value</h1><p>BIAS value used by the SINC channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:52526cbe-c7f9-4b1b-92dd-7330277d0cf3"/>
+                                                <a:da name="DEFAULT" value="0"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=8388607"/>
+                                                    <a:tst expr="&gt;=0"/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincLowLimitThreshold" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc Low Limit Threshold"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html><h1>Vendor specific: Sinc Low Limit Threshold</h1><p>Low Limit Threshold value used by the SINC channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:dfc75f4b-c669-4481-bd68-8c60ca330104"/>
+                                                <a:da name="DEFAULT" value="0"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=16777215"/>
+                                                    <a:tst expr="&gt;=0"/>
+                                                </a:da>
+                                                <a:da name="INVALID" type="XPath">
+                                                    <a:tst expr="(. &lt; ../SincHightLimitThreshold) or (../SincLimitEnable = 'false')" false="Low Limit Threshold must be lower than high Limit Threshold."/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincHightLimitThreshold" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc High Limit Threshold"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html><h1>Vendor specific: Sinc High Limit Threshold</h1><p>High Limit Threshold value used by the SINC channel</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:a1fde173-d595-4fcf-a366-46239eaa734c"/>
+                                                <a:da name="DEFAULT" value="0"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=16777215"/>
+                                                    <a:tst expr="&gt;=0"/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincMultipurposeData" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc Multipurpose Data"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html><h1>Vendor specific: Sinc Multipurpose Data</h1><p>Specifies the value of CnMPDATA[MPDATA] for the SINC channel. The content of this register depends on Input Bit Format configuration(CnCFR[IBFMT]): if Manchester is selected, bits 0-10 contain the Manchester threshold value, if Parallel is selected, bits 15-0 contain the parallel 16-bit data and if Serial is selected, then bits 31-0 contain the serial data.</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:f07d7240-00ec-480d-8098-245448c4b9d8"/>
+                                                <a:da name="DEFAULT" value="0"/>
+                                                <a:a name="READONLY" value="true"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=4294967295" />
+                                                    <a:tst expr="&gt;=0" />
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincPulseTriggerMuxSelect" type="ENUMERATION">
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html>
+                                                        <h1>Vendor specific: Sinc Pulse Trigger Mux Select used by the SINC channel.</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="LABEL" value="Sinc Pulse Trigger Mux Select"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="UUID" value="ECUC:4d40ba7e-718a-40c4-be76-c3744e8fa188"/>
+                                                <a:da name="EDITABLE" type="XPath">
+                                                    <a:tst expr="ecu:get('Sinc.PulseTriggerFeatureAvailable')= 1 "/>
+                                                </a:da>
+                                                <a:da name="DEFAULT" type="XPath" expr="ecu:list('Sinc.PulseTriggerMuxSelect.List')[1]"/>
+                                                <a:da name="RANGE" type="XPath" expr="ecu:list('Sinc.PulseTriggerMuxSelect.List')"/>
+                                            </v:var>
+                                            <v:var name="SincInputModulatorBitstreamDelay" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc Input Modulator Bitstream Delay"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html><h1>Vendor specific: Sinc Input Modulator Bitstream Delay</h1><p>Input Modulator Bitstream Delay for sampling modulator bitstreams after an EMCLK edge, in prescale clock cycles, used by the SINC channel (CnACFR[IBDLY]). A value of 0 disables this delay. Must be lower than the width of EMCLK.</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:ff22011d-335a-4a9a-9971-64c3abf4f340"/>
+                                                <a:da name="DEFAULT" value="0"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=15"/>
+                                                    <a:tst expr="&gt;=0"/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincHPFDCRemoverAlphaCoefficient" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc HPF DC Remover Alpha Coefficient"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html><h1>Vendor specific: Sinc HPF DC Remover Alpha Coefficient used by the SINC channel (CnACFR[HPFA]). A value of 0 disables HPF.</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:31ac60f2-4600-472f-ad8e-b0d5ee259b1e"/>
+                                                <a:da name="DEFAULT" value="0"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=15"/>
+                                                    <a:tst expr="&gt;=0"/>
+                                                </a:da>
+                                            </v:var>
+                                            <v:var name="SincNumberSamples" type="INTEGER">
+                                                <a:a name="LABEL" value="Sinc Number Of Samples"/>
+                                                <a:a name="DESC">
+                                                    <a:v>
+                                                        <![CDATA[EN:
+                                                        <html><h1>Vendor specific: Sinc Number Of Samples</h1><p>Number of samples to collect before triggering a notification. This is also the size of the buffer given to Sinc_SetupResultBuffer.</p></html>
+                                                        ]]>
+                                                    </a:v>
+                                                </a:a>
+                                                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                                                </a:a>
+                                                <a:a name="ORIGIN" value="NXP"/>
+                                                <a:a name="SCOPE" value="LOCAL"/>
+                                                <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                                <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                                <a:a name="UUID" value="ECUC:04b8a29d-621d-402c-9443-a05a09c224e1"/>
+                                                <a:da name="DEFAULT" value="1"/>
+                                                <a:da name="INVALID" type="Range">
+                                                    <a:tst expr="&lt;=4294967295"/>
+                                                    <a:tst expr="&gt;=1"/>
+                                                </a:da>
+                                                <a:da name="INVALID" type="XPath">
+                                                    <a:tst expr="
+                                                                node:when(
+                                                                            ../SincDmaEnable = 'true',
+                                                                            (node:value(.) mod num:i(node:value(../SincFifoWatermark)+1)) = '0',
+                                                                            'true'
+                                                                        )" 
+                                                            false="In Dma mode, this value must be divisible by (SincFifoWatermark +1)"
+                                                    />
+                                                </a:da>
+                                            </v:var>
+                                        </v:ctr>
+                                    </v:lst>
+                                    <v:ref name="SincHwChannelEcucPartition" type="REFERENCE">
+                                        <a:a name="DESC">
+                                        <a:v>
+                                            <![CDATA[EN:
+                                                <html>
+                                                    Vendor specific: Maps one single SINC channel to zero or one ECUC partitions.
+                                                    The ECUC partition referenced is a subset of the ECUC partitions
+                                                    where the SINC driver is mapped to.<p/>
+                                                    Tags: atp.Status=draft<p/>
+                                                    Note: Implementation Specific Parameter.<p/>
+                                                </html>
+                                            ]]>
+                                        </a:v>
+                                        </a:a>
+                                            <a:a name="LABEL" value="SINC Hardware Partition Reference" />
+                                            <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                                <icc:v class="PreCompile">VariantPreCompile</icc:v>
+                                                <icc:v class="PreCompile">VariantPostBuild</icc:v>
+                                            </a:a>
+                                            <a:a name="ORIGIN" value="NXP"/>
+                                            <a:a name="OPTIONAL" value="true"/>
+                                            <a:a name="SCOPE" value="ECU"/>
+                                            <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                                            <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/>
+                                            <a:a name="UUID" value="ECUC:b87bdc67-b623-4393-b05e-92c692bca444"/>
+                                            <a:a name="INVALID" type="XPath">
+                                                <a:tst expr="(node:value(../../../SincGeneralConfiguration/SincMultiPartitionSupport) = 'true')"
+                                                    false="SincMultiPartitionSupport node must be enabled"/>
+                                                <a:tst expr="node:containsValue(../../../SincGeneralConfiguration/SincEcucPartition/*, node:value(.))"
+                                                    false="The ECUC partition referenced by SincHwChannelEcucPartition shall be a subset of of the ECUC partitions referenced by SincEcucPartition."/>
+                                        </a:a>
+                                            <a:da name="REF" value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"/>
+                                    </v:ref>
+                            </v:ctr>    
+                            </v:lst>    
+
+                            <!-- /** @implements CommonPublishedInformation_Object */ -->
+                            <v:ctr name="CommonPublishedInformation" type="IDENTIFIABLE">
+                                <a:a name="DESC">
+                                    <a:v><![CDATA[EN:<html>Common container, aggregated by all modules. It contains published information about vendor and versions.</html>]]>
+                                    </a:v>
+                                </a:a>
+                                <a:a name="UUID" value="ECUC:993c0058-e0ca-4ddd-9bde-0d61b4781f46"/>
+
+                                <v:var name="ArReleaseMajorVersion" type="INTEGER_LABEL">
+                                    <a:a name="LABEL" value="Ar Release Major Version" />
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html>Major version number of AUTOSAR specification on which the appropriate implementation is based on.<p/></html>]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="UUID" value="ECUC:41960f98-e8ba-4b12-98ed-8bb8acd26fd8"/>
+                                    <a:da name="DEFAULT" value="4"/>
+                                    <a:da name="INVALID" type="Range">
+                                        <a:tst expr="&gt;=4"/>
+                                        <a:tst expr="&lt;=4"/>
+                                    </a:da>
+                                </v:var>
+
+                                <v:var name="ArReleaseMinorVersion" type="INTEGER_LABEL">
+                                    <a:a name="LABEL" value="Ar Release Minor Version" />
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html>Minor version number of AUTOSAR specification on which the appropriate implementation is based on.<p/></html>]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="UUID" value="ECUC:e9455f41-1a92-4796-b703-dec07313f75a"/>
+                                    <a:da name="DEFAULT" value="7"/>
+                                    <a:da name="INVALID" type="Range">
+                                        <a:tst expr="&gt;=7"/>
+                                        <a:tst expr="&lt;=7"/>
+                                    </a:da>
+                                </v:var>
+
+                                <v:var name="ArReleaseRevisionVersion" type="INTEGER_LABEL">
+                                    <a:a name="LABEL" value="Ar Release Revision Version" />
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html>Revision version number of AUTOSAR specification on which the appropriate implementation is based on.<p/></html>]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="UUID" value="ECUC:8367bb42-509e-4bb3-b637-72e126d18ceb"/>
+                                    <a:da name="DEFAULT" value="0"/>
+                                    <a:da name="INVALID" type="Range">
+                                        <a:tst expr="&gt;=0"/>
+                                        <a:tst expr="&lt;=0"/>
+                                    </a:da>
+                                </v:var>
+
+                                <v:var name="ModuleId" type="INTEGER_LABEL">
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html>Module ID of this module from Module List.</html>]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="UUID" value="ECUC:57c766ef-bd9a-46a1-b3b8-b2babfc50b0c"/>
+                                    <a:da name="DEFAULT" value="255"/>
+                                    <a:da name="INVALID" type="Range">
+                                        <a:tst expr="&gt;=255"/>
+                                        <a:tst expr="&lt;=255"/>
+                                    </a:da>
+                                </v:var>
+
+                                <v:var name="SwMajorVersion" type="INTEGER_LABEL">
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html>Major version number of the vendor specific implementation of the module. The numbering is vendor specific.</html>]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="UUID" value="ECUC:c6f10ce4-05f4-4b1f-b303-cc11d36d2fc8"/>
+                                    <a:da name="DEFAULT" value="2"/>
+                                    <a:da name="INVALID" type="Range">
+                                        <a:tst expr="&gt;=2"/>
+                                        <a:tst expr="&lt;=2"/>
+                                    </a:da>
+                                </v:var>
+
+                                <v:var name="SwMinorVersion" type="INTEGER_LABEL">
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html>Minor version number of the vendor specific implementation of the module. The numbering is vendor specific.</html>]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="UUID" value="ECUC:d4d53d48-7a3a-40d3-8407-7eae11b14150"/>
+                                    <a:da name="DEFAULT" value="0"/>
+                                    <a:da name="INVALID" type="Range">
+                                        <a:tst expr="&gt;=0"/>
+                                        <a:tst expr="&lt;=0"/>
+                                    </a:da>
+                                </v:var>
+
+                                <v:var name="SwPatchVersion" type="INTEGER_LABEL">
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html>Patch level version number of the vendor specific implementation of the module. The numbering is vendor specific.</html>]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="UUID" value="ECUC:669ba326-1b74-45bf-a341-7cb55fad67b9"/>
+                                    <a:da name="DEFAULT" value="0"/>
+                                    <a:da name="INVALID" type="Range">
+                                        <a:tst expr="&gt;=0"/>
+                                        <a:tst expr="&lt;=0"/>
+                                    </a:da>
+                                </v:var>
+
+                                <v:var name="VendorApiInfix" type="STRING_LABEL">
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html>
+                                         In driver modules which can be instantiated several times on a single ECU, BSW00347 requires that the name of APIs is extended by the VendorId and a vendor specific name.
+                                         This parameter is used to specify the vendor specific name. In total, the implementation specific name is generated as follows:
+                                         &lt;ModuleName&gt;_&gt;VendorId&gt;_&lt;VendorApiInfix&gt;&lt;Api name from SWS&gt;.
+                                         E.g.  assuming that the VendorId of the implementor is 123 and the implementer chose a VendorApiInfix of &quot;v11r456&quot; a api name Can_Write defined in the SWS will translate to Can_123_v11r456Write.
+                                         This parameter is mandatory for all modules with upper multiplicity &gt; 1. It shall not be used for modules with upper multiplicity =1.</html>]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="UUID" value="ECUC:13b4aba8-5727-48bd-b109-7fb321852ea7"/>
+                                    <a:da name="DEFAULT" value=""/>
+                                     <a:da name="READONLY" value="true"/>
+                                </v:var>
+
+                                <v:var name="VendorId" type="INTEGER_LABEL">
+                                    <a:a name="DESC">
+                                        <a:v><![CDATA[EN:<html>Vendor ID of the dedicated implementation of this module according to the AUTOSAR vendor list.</html>]]>
+                                        </a:v>
+                                    </a:a>
+                                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                        <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                                        <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                                    </a:a>
+                                    <a:a name="ORIGIN" value="NXP"/>
+                                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                                    <a:a name="SCOPE" value="LOCAL"/>
+                                    <a:a name="UUID" value="ECUC:962b16d0-ad38-4645-9443-25c254e29c29"/>
+                                    <a:da name="DEFAULT" value="43"/>
+                                    <a:da name="INVALID" type="Range">
+                                        <a:tst expr="&gt;=43"/>
+                                        <a:tst expr="&lt;=43"/>
+                                    </a:da>
+                                </v:var>
+                            </v:ctr>
+                        </v:ctr>
+                    </d:chc>
+
+                    <d:chc name="Sinc_EcuParameterDefinition" type="AR-ELEMENT" value="ECU_PARAMETER_DEFINITION">
+                        <d:ctr type="AR-ELEMENT">
+                            <a:a name="UUID" value="ECUC:adb9a39b-4993-4664-996b-4c1f7d88d567"/>
+                            <a:a name="DEF" value="ASPath:/AR_PACKAGE_SCHEMA/ECU_PARAMETER_DEFINITION"/>
+                            <d:lst name="MODULE_REF">
+                                <d:ref type="MODULE_REF" value="ASPath:/TS_T31D53M20I0R0/Sinc"/>
+                            </d:lst>
+                        </d:ctr>
+                    </d:chc>
+                    <d:chc name="Sinc_ModuleDescription" type="AR-ELEMENT" value="BSW_MODULE_DESCRIPTION">
+                        <d:ctr type="AR-ELEMENT">
+                            <a:a name="DEF" value="ASPath:/AR_PACKAGE_SCHEMA/BSW_MODULE_DESCRIPTION"/>
+                            <d:var name="MODULE_ID" type="INTEGER" >
+                                <a:a name="EDITABLE" value="false"/>
+                                <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:ref type="RECOMMENDED_CONFIGURATION" >
+                                <a:a name="EDITABLE" value="false"/>
+                                <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:ref>
+                            <d:ref type="PRE_CONFIGURED_CONF" >
+                                <a:a name="EDITABLE" value="false"/>
+                                <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:ref>
+                            <d:ref type="VENDOR_SPECIFIC_MODULE_DEF" value="ASPath:/TS_T31D53M20I0R0/Sinc"/>
+                        </d:ctr>
+                    </d:chc>
+                </d:lst>
+            </d:ctr>
+        </d:lst>
+    </d:ctr>
+</datamodel>

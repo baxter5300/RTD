@@ -1,0 +1,318 @@
+LOCAL &load_to
+LOCAL &elf_file
+LOCAL &load_params
+LOCAL &core_no
+LOCAL &multicore
+LOCAL &core_list
+LOCAL &part_number
+LOCAL &custom_param
+LOCAL &cores_trace_init
+
+ENTRY &load_to &elf_file &load_params &core_no &multicore &core_list &custom_param &cores_trace_init
+
+&custom_param=STRing.UPpeR("&custom_param")
+&param_SHDC=(STRing.SCAN("&custom_param","SHDC",0)!=-1)
+&param_HSE=(STRing.SCAN("&custom_param","HSE",0)!=-1)
+&param_REMAP_CE=(STRing.SCAN("&custom_param","CE_REMAP",0)!=-1)
+&param_REMAP_SMU=(STRing.SCAN("&custom_param","SMU_REMAP",0)!=-1)
+
+&part_number="S32Z270"
+
+sys.down
+
+ON.ERROR.continue
+JTAG.PIN NRESET 0
+JTAG.PIN NTRST 0
+WAIT 10ms
+JTAG.PIN NRESET 1
+JTAG.PIN NTRST 1
+WAIT 10ms
+on.ERROR.DEFault
+
+sys.cpu S32S250-M33-SMU
+SYStem.config.debugporttype JTAG
+SYStem.Option TRST off
+ETM.off
+SYStem.JtagClock 40MHz
+sys.Option DUALPORT on
+sys.memaccess DAP
+Trace.DISable
+ETM.OFF
+ITM.OFF
+STM.OFF
+
+Break.CONFIG.METHOD Program OnChip
+Break.CONFIG.METHOD Write OnChip
+Break.CONFIG.METHOD Read OnChip
+
+sys.mode prepare
+wait 2000ms
+
+;MDM-AP for CM7 & M33
+Data.Set DP:0x1C100D0 %LE %Long 0xF0F000F0
+;MDM-AP for RTUs
+Data.Set DP:0x1C100c0 %LE %Long 0x3cf3cf00
+Data.Set DP:0x1C100c8 %LE %Long 0x3cf3cf00
+
+IF ((&param_SHDC==TRUE())||(&param_HSE==TRUE()))
+(
+    &param_REMAP_SMU=FALSE()
+    &param_REMAP_CE=FALSE()
+)
+
+IF &param_REMAP_SMU==TRUE()
+(
+;remap SMU RAM 2 and SMU RAM3 using SMU_SRSG_S
+;Assuming target offset is set by default
+    Data.Set EAXI:0x45064108 %Long 0yXXXXXXXXXXXXXXXXXXXX11XXXXXXXXX1
+)
+
+
+;Do not initialize SRAM when chip has loaded HSE firmware and boot from SDHC
+IF &param_SHDC!=TRUE()
+(
+    IF &param_HSE!=TRUE()
+    (
+        ;;SMU SRAMCTL_0
+        Data.Set EAXI:0x45260008 %LE %Long 0x2503FFFF
+        Data.Set EAXI:0x45260004 %LE %Long 0x25000000
+        Data.Set EAXI:0x45260000 %LE %Long 0x101
+    )
+
+    ;;SMU SRAMCTL_1
+    Data.Set EAXI:0x45264008 %LE %Long 0x2507FFFF
+    Data.Set EAXI:0x45264004 %LE %Long 0x25040000
+    Data.Set EAXI:0x45264000 %LE %Long 0x101
+
+IF &param_REMAP_SMU!=TRUE()
+(
+    ;;SMU SRAMCTL_2
+    Data.Set EAXI:0x45268008 %LE %Long 0x250BFFFF
+    Data.Set EAXI:0x45268004 %LE %Long 0x25080000
+    Data.Set EAXI:0x45268000 %LE %Long 0x101
+
+    ;;SMU SRAMCTL_3
+    Data.Set EAXI:0x4526C008 %LE %Long 0x250FFFFF
+    Data.Set EAXI:0x4526C004 %LE %Long 0x250C0000
+    Data.Set EAXI:0x4526C000 %LE %Long 0x101
+)
+ELSE
+(
+    ;;SMU SRAMCTL_2
+    Data.Set EAXI:0x45268008 %LE %Long 0x1F87FFFF
+    Data.Set EAXI:0x45268004 %LE %Long 0x1F840000
+    Data.Set EAXI:0x45268000 %LE %Long 0x101
+
+    ;;SMU SRAMCTL_3
+    Data.Set EAXI:0x4526C008 %LE %Long 0x1F83FFFF
+    Data.Set EAXI:0x4526C004 %LE %Long 0x1F800000
+    Data.Set EAXI:0x4526C000 %LE %Long 0x101
+)
+
+    ;wait for SRAM initialization
+    wait 10ms
+)
+
+;Writing loop to self instruction to memory
+D.S eaxi:0x25000000 %LE %Long 0
+D.S eaxi:0x25000004 %LE %Long 0x25000025
+D.S eaxi:0x25000024 %LE %Long 0xFFFEF7FF
+
+D.S eaxi:0x4190014C %LE %Long 0x25000000  ;;0x25044408 0x3410d908       	 ; (MC_ME_PRTN0_CORE0_ADDR in MC_ME. MC_ME base address: 0x41900000)
+
+D.S eaxi:0x41900140 %LE %Long 0x1                 ; (MC_ME_PRTN0_CORE0_PCONF -> CCE in MC_ME)
+D.S eaxi:0x41900144 %LE %Long 0x1                 ; (MC_ME_PRTN0_CORE0_PUPD in MC_ME)
+D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+wait 10ms
+
+GOSUB CheckCpuName
+sys.cpu &part_number-M33-SMU
+
+sys.a
+break
+TrOnchip.Set MMERR OFF
+
+IF "&load_params"=="NEXUS_INIT"
+(
+    IF Analyzer()
+    (
+        ; Initialize OFFCHIP trace (ETM)
+        ; Connect JTAG of LA-7843 cable to S32Z/E board
+        GOSUB Trace_offchip_pTrace
+    )
+    ELSE
+    (
+        ; Initialize ONCHIP trace (ETM, ETR)
+        ; Connect LA-7988 cable to S32Z/E board and JTAG of LA-7843 cable to preprocessor of LA-7988 cable
+        GOSUB Trace_onchip_ETR
+    )
+)
+
+data.load.elf &elf_file
+
+R.S PC _start
+
+GOSUB LogChipVersion
+
+ENDDO
+
+CheckCpuName:
+(
+    PRIVATE &SIUL2_4 &family &number &flashsize
+    &SIUL2_4 = 0x42520000
+    IF ((data.long(EAXI:&SIUL2_4+0x4)&0xFFFF0000)==0x4D0E0000)
+    (
+        &family="S32Z"
+    )
+    ELSE
+    (
+        &family="S32E"
+    )
+
+    &flashsize = data.long(EAXI:&SIUL2_4+0x8)&0xFF
+    IF (&flashsize==0xC0)
+    (
+        &number="279"
+    )
+    ELSE IF (&flashsize==0x80)
+    (
+        &number="278"
+    )
+    ELSE
+    (
+        &number="270"
+    )
+
+    &part_number="&family&number"
+
+    RETURN
+)
+
+LogChipVersion:
+(
+    &path_to_siliconversion_logfile=""
+    &path_to_siliconversion_logdir=""
+    &siliconversion=""
+
+    ; Returns the name of the directory where the current PRACTICE program came from as a string.
+    &path_to_siliconversion_logdir=OS.PPD()
+    &path_to_siliconversion_logfile="&path_to_siliconversion_logdir"+"\"+"siliconversion.log"
+
+    ; Read SIUL2_4 MIDR1 register
+    &SIUL2_MIDR1_REG=Data.Long(eaxi:0x42520004)
+
+    &SIUL2_MIDR1_Major_Value=FORMAT.Decimal(1,((&SIUL2_MIDR1_REG&0x000000F0)>>4)+1)
+    &SIUL2_MIDR1_Minor_Value=FORMAT.Decimal(1,(&SIUL2_MIDR1_REG&0x0000000F))
+    &siliconversion="&SIUL2_MIDR1_Major_Value"+"."+"&SIUL2_MIDR1_Minor_Value"
+
+    ; Open Trace Param Log to append the system params
+    OPEN  #5  &path_to_siliconversion_logfile /Create
+    WRITE #5  "&siliconversion"
+    CLOSE #5
+
+    RETURN
+)
+
+Trace_onchip_ETR:
+(
+    ; ETR
+    PER.Set.simple EAPB:0x11F0118 %Long 0x26000000 ; APP SRAM Base address = 0x26000000
+    PER.Set.simple EAPB:0x11F0004 %Long 0x30000 ; APP SRAM Size/4 = 0x30000
+
+    Trace.METHOD ONCHIP
+    Trace.TraceCONNECT ETR3
+    Trace.OFF
+    Trace.AutoInit ON
+    ITM.DataTrace CorrelatedData
+    ITM.ON
+    ETM.Trace ON
+    ETM.DataTrace ON
+    ETM.COND ALL
+    ETM.TimeStampsTrace ON
+    ETM.TimeStamps ON
+    ETM.TImeMode AsyncTimeStamps
+    ETM.ON
+    PER.Set.simple EDAP:0x01450000 %Long 0x00000003 ; Enable Timestamp
+
+    RETURN
+)
+
+Trace_offchip_pTrace:
+(
+    ; Supported lane counts is 2 and lane speeds is 5000
+    ETM.OFF
+    TRACEPORT.LaneSpeed 5000Mbps
+    TRACEPORT.LaneCount 2Lane
+
+    ; Unlock ATP CoreSight component
+    Data.Set EAPB:0x01190FB0 %Long 0xC5ACCE55
+    ; Aurora input clock configuration
+    Data.Set EAPB:0x01190444 %Long 0x0000000A       ; RXICE = RXCB = 1
+    ; Configure LVDS TX IO output PAD configuration
+    Data.Set EAPB:0x01190440 %Long 0x0000C007       ; TX_TREF_EN = CREF_EN = TXAMODE = 1, TX_CONF = 0b1100
+
+    WAIT 20ms
+    ; 100MHz provided by the tool must be present now,
+    ; otherwise the following sequence will fail
+
+    ; Configure PLL Divider (PLLDIV) Register: Configure MFID, RDIV and ODIV1
+    Data.Set EAPB:0x01190008 %Long 0xC012032        ; MFID = 0b110010, RDIV = 2, ODIV1 = 1
+
+    ; Clock output to TPIU may have been muxed with FIRC (after reset de-assertion) to complete auto-discovery. Before
+    ; configuring PLL, switch from default FIRC clock to PLL output (PLL CLK/10).
+    Data.Set EAPB:0x01190480 %Long 0yXX1XxxxxXXXXxxxxXXXXxxxxXXXXxxxx
+    Data.Set EAPB:0x01190480 %Long 0yXX11xxxxXXXXxxxxXXXXxxxxXXXXxxxx
+    Data.Set EAPB:0x01190480 %Long 0yXX01xxxxXXXXxxxxXXXXxxxxXXXXxxxx
+
+    ; Toggle PLL power down to ensure the PLL gets locked
+    Data.Set EAPB:0x01190000 %Long 0x80000000
+    Data.Set EAPB:0x01190000 %Long 0x00000000
+
+    WAIT 20ms
+
+    ; Enable pad output buffers from TX-0 to TX-1
+    Data.Set EAPB:0x01190448 %Long 0x3
+
+    Trace.METHOD Analyzer
+    Trace.OFF               ; Make sure, that the reference clock is enabled.
+
+    ; Wait for PLL lock
+    WAIT (Data.Long(EAPB:0x01190004)&0x0000004)==0x0000004 1s
+    IF (Data.Long(EAPB:0x01190004)&0x0000004)!=0x0000004
+    (
+      PRINT %ERROR "Aurora PLL doesn't lock!"
+      ENDDO
+    )
+    ; Configure lane count and TPIU mode
+    Data.Set EAPB:0x01190480 %Long 0x14000312     ; NUM_LANE = 2lans, TPIUCM = Normal mode, DBYTER = DBITR = Enable, TPIU_CLK_SEL = AURORA_CLK clock
+
+    ; AURORA_PLL = (MFID * 2 * RefClock) / (RDIV * ODIV1) = (50 * 2 * 100MHz) / (2 * 1) = 5000MHz
+    ; AURORA_CLK = AURORA_DIV10_CLK = 5000MHz / 10 = 500MHz
+    ; Enable Aurora Phy
+    Data.Set EAPB:0x01190488 %Long 0x2
+    WAIT 10ms
+
+    ; Configure Aurora Link Control register
+    Data.Set EAPB:0x01190308 %Long 0x00000000
+    ; Aurora Trace Port Enable
+    Data.Set EAPB:0x01190488 %Long 0x00000003
+
+    WAIT Analyzer.ISCHANNELUP() 100ms
+    IF !Analyzer.ISCHANNELUP()
+    (
+      PRINT %ERROR "Aurora channel training failed"
+    )
+
+    TPIU.PortMode Continuous
+    ETM.Trace ON
+    ETM.DataTrace ON
+    ETM.COND ALL
+    ETM.ON
+
+    Trace.METHOD Analyzer
+    Trace.AutoInit ON
+
+    RETURN
+)

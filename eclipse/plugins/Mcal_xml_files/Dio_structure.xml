@@ -1,0 +1,26 @@
+<Modules>
+	<Module
+		ModuleName="Dio"
+		SoftwareVersion="2.0.0"
+		AutosarVersion="4.7.0"
+		SwVersionSuffix="D2407"
+		VendorId="43"
+		VendorApiInfix=""
+		ModuleID="120"
+		TsEncodingString="TS_T31D53M20I0R0"
+		SchemaFilePath="eclipse/plugins/Dio_TS_T31D53M20I0R0/config/Dio.xdm"
+		ASPath="TS_T31D53M20I0R0/Dio"
+		PreConfigurationFile=""
+		RecConfigurationFile=""
+		AntGeneratorFile=""
+		IncludeFolder="eclipse/plugins/Dio_TS_T31D53M20I0R0/include">
+			<StaticCFiles>eclipse/plugins/Dio_TS_T31D53M20I0R0/src/Dio.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Dio_TS_T31D53M20I0R0/src/Dio_Ipw.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Dio_TS_T31D53M20I0R0/src/Siul2_Dio_Ip.c</StaticCFiles>
+			<GeneratedCFiles>src/Dio_Cfg.c</GeneratedCFiles>
+			<GeneratorFolder></GeneratorFolder>
+			<GeneratorPCFolder>eclipse/plugins/Dio_TS_T31D53M20I0R0/generate_PC</GeneratorPCFolder>
+			<GeneratorPBFolder></GeneratorPBFolder>
+			<GeneratorLTFolder></GeneratorLTFolder>
+	</Module>
+</Modules>

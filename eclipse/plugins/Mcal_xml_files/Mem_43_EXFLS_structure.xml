@@ -1,0 +1,31 @@
+<Modules>
+	<Module
+		ModuleName="Mem"
+		SoftwareVersion="2.0.0"
+		AutosarVersion="4.7.0"
+		SwVersionSuffix="D2407"
+		VendorId="43"
+		VendorApiInfix="EXFLS"
+		ModuleID="91"
+		TsEncodingString="TS_T31D53M20I0R0"
+		SchemaFilePath="eclipse/plugins/Mem_43_EXFLS_TS_T31D53M20I0R0/config/Mem_43_EXFLS.xdm"
+		ASPath="Mem_43_EXFLS_TS_T31D53M20I0R0/Mem"
+		PreConfigurationFile=""
+		RecConfigurationFile=""
+		AntGeneratorFile=""
+		IncludeFolder="eclipse/plugins/Mem_43_EXFLS_TS_T31D53M20I0R0/include">
+			<StaticCFiles>eclipse/plugins/Mem_43_EXFLS_TS_T31D53M20I0R0/src/Mem_43_EXFLS.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Mem_43_EXFLS_TS_T31D53M20I0R0/src/Mem_43_EXFLS_Ipw.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Mem_43_EXFLS_TS_T31D53M20I0R0/src/Qspi_Ip.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Mem_43_EXFLS_TS_T31D53M20I0R0/src/Qspi_Ip_Controller.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Mem_43_EXFLS_TS_T31D53M20I0R0/src/Qspi_Ip_Hyperflash.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Mem_43_EXFLS_TS_T31D53M20I0R0/src/Qspi_Ip_Sfdp.c</StaticCFiles>
+			<GeneratedCFiles>src/Mem_43_EXFLS_Cfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Mem_43_EXFLS_Ipw_Cfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Qspi_Ip_Cfg.c</GeneratedCFiles>
+			<GeneratorFolder></GeneratorFolder>
+			<GeneratorPCFolder>eclipse/plugins/Mem_43_EXFLS_TS_T31D53M20I0R0/generate_PC</GeneratorPCFolder>
+			<GeneratorPBFolder></GeneratorPBFolder>
+			<GeneratorLTFolder></GeneratorLTFolder>
+	</Module>
+</Modules>

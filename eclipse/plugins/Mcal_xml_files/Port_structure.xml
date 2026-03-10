@@ -1,0 +1,28 @@
+<Modules>
+	<Module
+		ModuleName="Port"
+		SoftwareVersion="2.0.0"
+		AutosarVersion="4.7.0"
+		SwVersionSuffix="D2407"
+		VendorId="43"
+		VendorApiInfix=""
+		ModuleID="124"
+		TsEncodingString="TS_T31D53M20I0R0"
+		SchemaFilePath="eclipse/plugins/Port_TS_T31D53M20I0R0/config/Port.xdm"
+		ASPath="TS_T31D53M20I0R0/Port"
+		PreConfigurationFile=""
+		RecConfigurationFile="eclipse/plugins/Port_TS_T31D53M20I0R0/config_ext/PortRecConfiguration_JtagPins.xdm"
+		AntGeneratorFile="eclipse/plugins/Port_TS_T31D53M20I0R0/ant_generator.xml"
+		IncludeFolder="eclipse/plugins/Port_TS_T31D53M20I0R0/include">
+			<StaticCFiles>eclipse/plugins/Port_TS_T31D53M20I0R0/src/Port.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Port_TS_T31D53M20I0R0/src/Port_Ipw.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Port_TS_T31D53M20I0R0/src/Siul2_Port_Ip.c</StaticCFiles>
+			<GeneratedCFiles>src/Port_Cfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Port_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Siul2_Port_Ip_PBcfg.c</GeneratedCFiles>
+			<GeneratorFolder></GeneratorFolder>
+			<GeneratorPCFolder>eclipse/plugins/Port_TS_T31D53M20I0R0/generate_PC</GeneratorPCFolder>
+			<GeneratorPBFolder>eclipse/plugins/Port_TS_T31D53M20I0R0/generate_PB</GeneratorPBFolder>
+			<GeneratorLTFolder></GeneratorLTFolder>
+	</Module>
+</Modules>

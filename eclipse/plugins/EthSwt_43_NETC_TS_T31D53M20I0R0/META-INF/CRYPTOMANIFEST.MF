@@ -1,0 +1,85 @@
+
+Name: generate_PC/include/Netc_EthSwt_Ip_Cfg_Defines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425991060571085382047590276315852406676543199259005
+ 0706004536887692840072831307170878711107370636913586
+
+Name: generate_PB/src/Netc_EthSwt_Ip_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773968825201952353065114414911466423381124663982716
+ 558801892861056149643178948252615391788252565698542151
+
+Name: generate_PC/include/Netc_EthSwt_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420194232293507934513588078150696461850067781712555
+ 7755270503125637689316233853667326574849097091886011
+
+Name: generate_PB/include/Netc_EthSwt_Ip_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426162836054219300190772446545159160347911646878069
+ 1324349662853675477181607621599970720347411829889045
+
+Name: generate_swcd/swcd/EthSwt_43_NETC_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426886878833802697454125257245583445233245844361292
+ 9498478438767434238576489916284353838779154312453615
+
+Name: config/EthSwt_43_NETC.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594752554859299592828374407164234787813222919563789532
+ 814387985147394822959141464095332363706431782117801034
+
+Name: generate_PC/include/EthSwt_43_NETC_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594752569812410701174800814344574777512910256817325828
+ 236387824279204135841335841513825778767908451540991698
+
+Name: generate_PC/include/EthSwt_43_NETC_Ipw_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421567592360648103016967371856161953836061779802673
+ 9779916767084258810972348174379927027554625022754328
+
+Name: generate_PB/src/EthSwt_43_NETC_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421782043272268413064339172741445458918362397868189
+ 3242978820702456504570347287787960793634149560282599
+
+Name: generate_PB/include/EthSwt_43_NETC_Ipw_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594742422031720949565176114605797110011950024589087992
+ 047127377103336778490407150396964621032763204758998229
+
+Name: generate_PB/include/EthSwt_43_NETC_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422379620036420442680899797202828129803810463111205
+ 0467052920182572733652596350040547147447262234579504
+
+Name: generate_PB/src/EthSwt_43_NETC_Ipw_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594747700386318069850403495960129944496166518117041429
+ 578286586045892574642606221243192712794401591376140903
+

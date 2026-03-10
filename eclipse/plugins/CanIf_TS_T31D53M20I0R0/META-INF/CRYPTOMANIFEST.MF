@@ -1,0 +1,36 @@
+
+Name: generate_PB/include/CanIf_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773970816727390593311984531815368428649841105570925
+ 736227943162970976393066155671189806182033665771043714
+
+Name: generate_PC/include/CanIf_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421771272384421750374292151258763578215370996274342
+ 1259244454839578009999753755781108832472074729779628
+
+Name: config/CanIf.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423751806139496242159944874105107766131207128383935
+ 6366363415957022988577483223160875459239714383965082
+
+Name: generate_PB/src/CanIf_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420988406219931226906594756551755489604974470001920
+ 6831052314522404752397351529225808832448064759444950
+
+Name: generate_PC/src/CanIf_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424030355317758255114813509270064978089304860879468
+ 3083845230879062892665220510238058356687763734827180
+

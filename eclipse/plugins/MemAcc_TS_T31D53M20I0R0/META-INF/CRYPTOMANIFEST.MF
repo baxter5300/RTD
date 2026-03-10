@@ -1,0 +1,64 @@
+
+Name: generate_PB/src/MemAcc_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424179084218058277518903157320521924230182391062492
+ 5837630757136863633819429210986003964539417219529435
+
+Name: generate_swcd/swcd/MemAcc_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426342675707786223411908349804707591710193111713808
+ 1060106306868870662067085544631669672680324962399766
+
+Name: config/MemAcc.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422778905164533328316919185913356804853174915349199
+ 2269586824920554010340241923592724340534752452590597
+
+Name: generate_PC/include/MemAcc_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422757886635596780725260791868450758554483504169607
+ 0512809989772132840616232406580548854210452775285788
+
+Name: generate_PC/MemAcc_VersionCheck.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425493664970841171257977068511095754709138028225133
+ 4607623829275024072625891934669443833289756106823319
+
+Name: generate_PC/src/MemAcc_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424710206241771752630870190748578426709566662147424
+ 5884611428644140420628500353069459426893520659890206
+
+Name: generate_PC/include/MemAcc_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425806790256525636038160316825376897971529013949258
+ 7784461516755218498375330719111126627027691043754540
+
+Name: generate_PB/include/MemAcc_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420152600801726633419884604398222803405030454203266
+ 1695954255490134325588539593685501839121444149301037
+
+Name: generate_PB/MemAcc_VersionCheck.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594741454632412563294311904317124685890091307711886923
+ 318946043192413396399138733159712518333868842817850589
+

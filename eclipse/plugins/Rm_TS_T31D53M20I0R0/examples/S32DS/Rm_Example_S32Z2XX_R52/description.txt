@@ -1,0 +1,72 @@
+1. Example Description
+    This application demonstrates the usage of Resource Manager HLD.
+    The application includes an S32DS project that configures the Rm driver.
+    1.1 The application software functionality
+            - Call Mcu_Init, Mcu_InitClock, Mcu_SetMode to initialize Clock
+            - Call Rm_Init to configure DMA MUX, XRDC, MSCM, XBIC, SEMA42:
+            + DMAMUX : Config 1 slot always on and enable period trigger feature.
+            + XRDC and SEMA42: Config 2 domains: Domain0 (CM7_0) and Domain1 (DMA) and provide both of them access to SRAM with Semaphore validation enable.
+            + XRDC also configures some memory regions and peripherals with specified permission for testing.
+            + MSCM : Configure interrupt routing for PIT0 and no routing for PIT1
+            + XBIC : Config 1 XBIC instance for testing.
+            - Call Platform_Init to setup ISR for DMA and PIT interrupt
+            - Call Mcl_Init to initialize DMA, configrue TRIGMUX
+            - Call GPT_Init to initialize PIT, support for trigger DMA feature.
+            - Check for DMA MUX and SEMA42:
+            + Config source and destination address for DMA transfer, start request transfer to DMA
+            + Try to lock gate 1 of Sema42 instance 0 with Domain0, DMA can not transfer.
+            + Reset all Sema42 gates
+            + Start timer to trigger an interrupt to DMAMUX
+            + Waiting for DMA transfer.
+            + Verify DMA transfer successfully.
+            - Check for MSCM :
+            + Check interrupt from PIT channel 0 (DMAMUX part)
+            + Start timer PIT1 to trigger an interrupt and confirm the interrupt was not route to the core (the PIT1 handler will not be called).
+            - Check for XRDC :
+            + Try to write data to register of Memory NO ACCESS
+            + Verify detail error is recorded by XRDC.
+            + Try to write data to register of the first PDAC.
+            + Verify detail error is recorded by XRDC.
+            - Check for VIRT_WRAPPER :
+            + Rm_Init configures Virt Wrapper with MSCR 1 access by VIRT_WRAP_PDAC1 and MSCR 2 access by VIRT_WRAP_PDAC2.
+            + Also configures XRDC to have access right for VIRT_WRAP_PDAC1 peripheral and to have not access VIRT_WRAP_PDAC2 peripheral.
+            + Try to write to MSCR 1 from VIRT_WRAP_PDAC1.
+            + Verify that MSCR 1 from IP_SIUL2_BASE (PDAC0) has been synchronized.
+            + Try to write to MSCR 2 from VIRT_WRAP_PDAC2 to trigger and an exception. XRDC should capture error and error address inside hardfault handlers
+            + Verify detail error for XRDC
+2. Installation steps
+    2.1 Hardware installation
+        2.1.1 Supported boards
+            - Mother board: X-S32X-MB version A PCB 54935 RevX1 SCH RevA
+            - Daughter card: S32Z27X-DC PCB 50588 RevA1 SCH RevB
+            - Silicon: P32Z280ABCMJF 0P91J CTAA2406B (E5) (Cut 2.0)
+        2.1.2 Connections
+            - Powered board through power Adapter 12V
+        2.1.3 Debugger
+            - The debugger must be connected to J129 20-pin Arm JTAG connector.
+    2.2 Software installation
+        - Make sure that all RTD plugins are already installed in the S32DS plugins directory
+3. How to run
+    3.1 Importing the project into the workspace
+        After opening S32 Design Studio, go to "File -> New -> S32DS Project From Example" and select "Rm_Example_S32Z2XX_R52". Then click on "Finish".
+        The project should now be copied into you current workspace.
+        Wait for the S32 Configuration was initialized and ready.
+    3.2 Generating the S32 configuration
+        The example will run without an active configuration, however if any changes are required, a configuration needs to be generated.
+        The initial configuration will have the same settings as the default example settings.
+        Right click on the current project, then click "S32 Configuration Tool" choose "Open Peripherals".
+        Pay attention to any error and warning message. If any configured value is invalid, they will be shown for user.
+        Make the desired changes (if any) then click "Update Code".
+    3.3 Building the project
+            Select the configuration to be built: RAM (Debug_RAM) by left clicking on the downward arrow corresponding to the build button in eclipse.
+            Use Project > Build to build the project.
+            Wait for the build action to be completed before continuing to the next step. Check the compiler console for error messages; upon completion, the *.elf binary file should be created.
+    3.4 Running the project
+            Go to Run and select Debug Configurations. There will be a debug configuration for this project:
+
+            Configuration Name                       Description
+            -------------------------------          -----------------------
+            Rm_Example_S32Z2XX_R52_Debug_RAM_PNE       Debug the RAM configuration using PEmicro probe
+
+            Select the desired debug configuration and click on Launch. Now the perspective will change to the Debug Perspective.
+            Use the controls to control the program flow.

@@ -1,0 +1,120 @@
+
+Name: generate_PC/include/Siul2_Port_Ip_Defines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426423693606522759387280819959903162912601391071741
+ 3264842211281411280926785706767755793396783545310006
+
+Name: generate_PC/src/Port_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594749456451141633721225617199047787276452611067373160
+ 883026876574707283684710519252796094328048654597629989
+
+Name: generate_PB/Port_S32ZE_Resource.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594745102359104987581895988262170083338655076605266951
+ 114931498526293846466439655157537826276333289092435257
+
+Name: generate_PB/src/Port_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421827712443415995942912867250556844846567366014034
+ 1329331471919543611957123784217528800339360756656553
+
+Name: generate_PB/Port_VersionCheck_Inc.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425169322958959188811012281463104696653976299682849
+ 0222922018426415400604627014458732418479733364982723
+
+Name: generate_PC/include/Port_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423662671411377950296603539000425473429736334242534
+ 9959806443343509361386289645034911000069794882841198
+
+Name: generate_PB/src/Siul2_Port_Ip_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420975148180370411709528768138392613844048220505120
+ 5226181035224392993942976309196889986491291767171713
+
+Name: generate_PC/Port_S32ZE_Resource.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426005491732026511611828184956318779472147646918614
+ 3304070385891890496644545207899457842269604577640934
+
+Name: generate_PC/include/Siul2_Port_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422782132767975318010671507331312329683363171604616
+ 7421216120980030556334789351344019777436593673476161
+
+Name: generate_swcd/swcd/Port_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423557104352758184478409919001722049204362640186976
+ 1649485160478635894730501492956683631293090447855910
+
+Name: generate_PB/Port_VersionCheck_Src_PB.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422958917691135962591187398494364757766087519147897
+ 6246697266991634279043895659900248905057928522549777
+
+Name: config/Port.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421693193016446165048038504051374850844136959713366
+ 7486117511562384068686725307688943494896041534969561
+
+Name: generate_PC/Port_VersionCheck_Inc.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426457720190500497485555800601580916812554787001104
+ 3213998211258470634242067026354861109910307001491691
+
+Name: config_ext/PortRecConfiguration_JtagPins.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421688751515965142246384694696304913068014361575390
+ 9442348388601572908837772713149388054847834216421137
+
+Name: generate_PB/include/Port_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424781665365018378295180907639984666360766407972910
+ 9227458322787505900198446916429058082151645709491668
+
+Name: generate_PC/Port_VersionCheck_Src.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423626681780459561517403076488147221554396278853514
+ 3266969878102737122842464680809211249524119865267078
+
+Name: generate_PB/include/Siul2_Port_Ip_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425995432923671543648718979319470037361597501965819
+ 4930713405572066271842511403773808550008569304572270
+

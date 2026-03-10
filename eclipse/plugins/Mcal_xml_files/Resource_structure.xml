@@ -1,0 +1,25 @@
+<Modules>
+	<Module
+		ModuleName="Resource"
+		SoftwareVersion="2.0.0"
+		AutosarVersion="4.7.0"
+		SwVersionSuffix="D2407"
+		VendorId="43"
+		VendorApiInfix=""
+		ModuleID="0"
+		TsEncodingString="TS_T31D53M20I0R0"
+		SchemaFilePath="eclipse/plugins/Resource_TS_T31D53M20I0R0/config/Resource.xdm"
+		ASPath="TS_T31D53M20I0R0/Resource"
+		PreConfigurationFile=""
+		RecConfigurationFile=""
+		AntGeneratorFile="eclipse/plugins/Resource_TS_T31D53M20I0R0/ant_generator.xml"
+		IncludeFolder="">
+			<GeneratorFolder></GeneratorFolder>
+			<GeneratorPCFolder></GeneratorPCFolder>
+			<GeneratorPBFolder></GeneratorPBFolder>
+			<GeneratorLTFolder></GeneratorLTFolder>
+			<SubDerivatePropertiesFile>CORTEXM_S32Z2XXM33_s32e2xx_bga975</SubDerivatePropertiesFile>
+			<SubDerivatePropertiesFile>CORTEXM_S32Z2XXM33_s32z2xx_bga400</SubDerivatePropertiesFile>
+			<SubDerivatePropertiesFile>CORTEXM_S32Z2XXM33_s32z2xx_bga594</SubDerivatePropertiesFile>
+	</Module>
+</Modules>

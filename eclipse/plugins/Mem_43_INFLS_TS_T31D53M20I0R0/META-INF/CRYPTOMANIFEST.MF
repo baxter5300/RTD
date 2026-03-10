@@ -1,0 +1,57 @@
+
+Name: generate_PC/include/C55_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421294443518862639697427094424612355452062175988241
+ 6581599565927351474232859889229362850983266695468418
+
+Name: generate_PC/Mem_43_INFLS_VersionCheck.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422227467376104550003640107137247301207087574846726
+ 2825732466206078005335926593777115801419800167173631
+
+Name: generate_PC/src/C55_Ip_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426390609106358281572612438416547645812318939485631
+ 3761858739381368369869272676167601446261618389299482
+
+Name: generate_PC/include/Mem_43_INFLS_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423275912459827315778149991779444516260862080501259
+ 8692224369023481271394099175154896706743155834773835
+
+Name: generate_PC/src/Mem_43_INFLS_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421313473395358947147469108242538187796081427108367
+ 9200788293227190279839705479195640833441518280480373
+
+Name: generate_PC/include/Mem_43_INFLS_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425335889603809141572548579274872551595844408663356
+ 4909766558624194250178144880047620298684557346413672
+
+Name: config/Mem_43_INFLS.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422402391011347219944341075539512569785761327589476
+ 7234138579668230128355765313426285835730969047265883
+
+Name: generate_swcd/swcd/Mem_43_INFLS_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594754028145907910360832604238974994985173954914388789
+ 774034058053114409210925879873092229935104564291646375
+

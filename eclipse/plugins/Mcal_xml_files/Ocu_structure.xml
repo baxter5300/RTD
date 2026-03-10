@@ -1,0 +1,32 @@
+<Modules>
+	<Module
+		ModuleName="Ocu"
+		SoftwareVersion="2.0.0"
+		AutosarVersion="4.7.0"
+		SwVersionSuffix="D2407"
+		VendorId="43"
+		VendorApiInfix=""
+		ModuleID="125"
+		TsEncodingString="TS_T31D53M20I0R0"
+		SchemaFilePath="eclipse/plugins/Ocu_TS_T31D53M20I0R0/config/Ocu.xdm"
+		ASPath="TS_T31D53M20I0R0/Ocu"
+		PreConfigurationFile=""
+		RecConfigurationFile=""
+		AntGeneratorFile="eclipse/plugins/Ocu_TS_T31D53M20I0R0/ant_generator.xml"
+		IncludeFolder="eclipse/plugins/Ocu_TS_T31D53M20I0R0/include">
+			<StaticCFiles>eclipse/plugins/Ocu_TS_T31D53M20I0R0/src/Emios_Ocu_Ip.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Ocu_TS_T31D53M20I0R0/src/Emios_Ocu_Ip_Irq.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Ocu_TS_T31D53M20I0R0/src/Etimer_Ocu_Ip.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Ocu_TS_T31D53M20I0R0/src/Etimer_Ocu_Ip_Irq.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Ocu_TS_T31D53M20I0R0/src/Ocu.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Ocu_TS_T31D53M20I0R0/src/Ocu_Ipw.c</StaticCFiles>
+			<GeneratedCFiles>src/Emios_Ocu_Ip_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Etimer_Ocu_Ip_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Ocu_Ipw_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Ocu_PBcfg.c</GeneratedCFiles>
+			<GeneratorFolder></GeneratorFolder>
+			<GeneratorPCFolder>eclipse/plugins/Ocu_TS_T31D53M20I0R0/generate_PC</GeneratorPCFolder>
+			<GeneratorPBFolder>eclipse/plugins/Ocu_TS_T31D53M20I0R0/generate_PB</GeneratorPBFolder>
+			<GeneratorLTFolder></GeneratorLTFolder>
+	</Module>
+</Modules>

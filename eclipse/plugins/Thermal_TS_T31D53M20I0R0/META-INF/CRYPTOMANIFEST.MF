@@ -1,0 +1,106 @@
+
+Name: generate_PC/Thermal_VersionCheck_Src.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424429133814760038861946984940949318804792060455168
+ 0806186376092973633218642122408644997728663751162157
+
+Name: generate_PC/include/Tmu_Ip_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425520896142250680196712849963733649887761677820182
+ 0758147719098768438261910147038095366738276427787880
+
+Name: generate_PB/Thermal_VersionCheck_Inc.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420780782491014193143935416487828962443009269465157
+ 1241386602319396042564150571536698362065512364692572
+
+Name: generate_PB/src/Tmu_Ip_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594747478080883723091483500399516534522887867469911837
+ 576066164569633915555313466366440653647808137336770951
+
+Name: generate_PC/Thermal_VersionCheck_Inc.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421114004972078830233713577909665277546456709563898
+ 8976642707069934956498186371720496934417180729585578
+
+Name: config/Thermal.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421975497977876375338099159061837150465394666256421
+ 4025173311551246283815218187411596404567505113252114
+
+Name: generate_PC/src/CDD_Thermal_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425445901665988966895239370291455818142883406414666
+ 1924305653575577938995367350724699855354423569041316
+
+Name: generate_PB/include/Tmu_Ip_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424084825015041456492534782018491254322291071032058
+ 9729459390552314449572304564631825361283198596872680
+
+Name: generate_PB/Thermal_VersionCheck_Src.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594749791256748632404397668652823187807055580607426331
+ 636222703872195578543228653117439810545117355327886855
+
+Name: generate_swcd/swcd/Thermal_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594749301827526109153014960726213068126868354865703718
+ 679436213853388141849734165286436180309926538292056941
+
+Name: generate_PB/include/CDD_Thermal_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426556751911676324768977677860055426204399871111086
+ 0676828548316994863054957725452670080492858924448458
+
+Name: generate_PC/include/CDD_Thermal_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425554806036009953063070202647177592929122263614569
+ 5164018817760428358275475662842410427389175860248040
+
+Name: generate_PC/include/CDD_Thermal_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422677166897162754574832689115764397942021706578547
+ 9640747333061589162933635613904028682066180231108513
+
+Name: generate_PC/include/Tmu_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424060545632757476083986500410155898147241687954696
+ 1231554531024596856787676059870037401728638740196500
+
+Name: generate_PB/src/CDD_Thermal_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421720604566798518561718886212929230674997033225104
+ 0107194002644501712545249426949219778477383559229430
+

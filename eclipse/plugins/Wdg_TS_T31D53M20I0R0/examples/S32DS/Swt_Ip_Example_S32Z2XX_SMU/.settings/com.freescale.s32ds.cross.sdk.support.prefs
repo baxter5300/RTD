@@ -1,0 +1,2 @@
+com.freescale.s32ds.cross.sdk.support.attachedSDKs=$(platform_sdk_name)_S32Z280_M33_0_$(platform_sdk_version)_PATH|Debug_RAM|Release_RAM
+eclipse.preferences.version=1

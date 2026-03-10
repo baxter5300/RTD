@@ -1,0 +1,134 @@
+
+Name: generate_PC/include/Dspi_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 44189296923909340237758026883377970626773883360564787464467
+ 0108515788945049721572972253565840383158250560999
+
+Name: generate_PB/Spi_VersionCheck_Inc_PB.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 74155374890372543765430922059404232569307126922573665897308
+ 48651317406322236688378342655646531789687120323305366987
+
+Name: generate_PC/Spi_VersionCheck_Inc.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424589781142902686386127842105367059066867599088091
+ 7262888105735637442288634121817512481472970738740347
+
+Name: generate_PB/Spi_RegOperations.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425933057029160374273068315378924575597282552274916
+ 3947708897601105962751707721750995010884031695839364
+
+Name: generate_PC/include/Spi_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422351124018763560775159568923019133181739883716818
+ 9677435342950744661359674528383032293999305217641785
+
+Name: generate_PB/include/Dspi_Ip_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421683585408437996351556483764865480848149587957971
+ 3653758527421331623787981801732819320984127105660141
+
+Name: generate_PB/Spi_VersionCheck_Src_PB.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423823441102438086915891927216395420133124818145038
+ 1187040156615216122668878251356650056824601657334809
+
+Name: generate_PB/include/Spi_Ipw_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594751921992543090549288534709824759018646262043669175
+ 569346898678777787386086561170929796818136303509080886
+
+Name: generate_PB/src/Spi_Ip_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426728028529666721306365849851375773599601825619762
+ 8337879151968651419317212350320363164398526230987046
+
+Name: generate_PC/Spi_RegOperations.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421532392525489236468439132870699569355207690389039
+ 2929942931952326987813706167739719427792667804374625
+
+Name: generate_PB/src/Spi_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594755746336558331671343475528258487907020470956404928
+ 413106201967875711280234033325800340944949842525549092
+
+Name: generate_PC/include/Spi_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421487565925068981053177016369470841869470642542296
+ 9782126172402258470121203245462548235788657415223449
+
+Name: generate_PC/include/Spi_Ipw_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425853646622535856362337610795083040356554491322280
+ 2712448954888679969011234442954015315238470729871664
+
+Name: generate_PB/include/Spi_Ip_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423663055234448187447751124956059315830443317734773
+ 9570631535168171003513719495257180181207937561659712
+
+Name: generate_swcd/swcd/Spi_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773966301486848694925806832932974290176308047485514
+ 263317675071963327815074571630369888414051080535507675
+
+Name: config/Spi.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426517370319771767781617059796114309605804058963426
+ 9877725428511136097330534722108420824227324565686179
+
+Name: generate_PB/src/Spi_Ipw_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422215054455409470103603211037386409944200354072971
+ 3918353309523556349406597820349301649359009330716474
+
+Name: generate_PB/include/Spi_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423987684351169109581496973300208856389015868581673
+ 4900333353730882940851754994831558438444300557825063
+
+Name: generate_PB/src/Dspi_Ip_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594750198797572379540957149794927083597738793815445303
+ 725312980827658037281032612019304844225792925397698333
+

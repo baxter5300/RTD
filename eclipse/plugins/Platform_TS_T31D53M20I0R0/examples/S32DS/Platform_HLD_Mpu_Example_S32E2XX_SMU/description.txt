@@ -1,0 +1,69 @@
+1. Example Description
+    This application demonstrates the usage of MPU Platform HLD.
+    The application includes an S32DS project that configures the Platform driver.
+    1.1 The application software functionality
+                - Declare variables
+                - Call Mcu_Init, Mcu_InitClock, Mcu_SetMode to initialize Clock
+                - Call APIs of Mcl plugin to clean, disable cache
+                - Call Platform_Init to initialize 4 regions, with 4 regions configured as follows:
+
+*       Region  Description    Start       End           Size[KB]  Type       Inner Cache Policy     Outer Cache Policy    Shareable    Executable    Privileged Access    Unprivileged Access
+*       ------  -----------    ----------  ----------    --------  ------     -------------------    ------------------    ---------    ----------    -----------------    -------------------
+*       0       INST_SRAM      0x25000000  0x2507FFFF    512       Normal     Wr-Through/Allocate    None                  No           Yes           Read                 Read
+*       1       DATA_SRAM      0x25080000  0x250BFFFF    256       Normal     Write-Back/Allocate    Write-Back/Allocate   No           No            Read/Write           Read/Write
+*       2       NOCACHE_SRAM   0x250C0000  0x250FBFFF    240       Normal     None                   None                  No           No            Read/Write           Read/Write
+*       3       SHARED_SRAM    0x250FC000  0x250FFFFF    16        Normal     None                   None                  Yes          No            Read/Write           Read/Write
+
+                - 1. Write access to SHARED_SRAM Region
+                        - Write 0x1A value to middle location of SHARED_SRAM region
+                        - Verification Point: Expect no MemManage Fault
+                - 2. Change access permission for SHARED_SRAM region and write data to SHARED_SRAM region
+                        - Call Platform_Mpu_M33_SetRegionConfig to change permission access (MPU_M33_PRIV_R_UNPRIV_R) for the SHARED_SRAM Region (MPU Region 3)
+                        - Write 0x2B value to middle location of SHARED_SRAM region
+                        - Verification Point: Expect to enter MemManage Fault
+                - 3. Disable MPU for SHARED_SRAM region and write data to SHARED_SRAM region
+                        - Call Platform_Mpu_M33_EnableRegion to disable MPU for SHARED_SRAM region.The MPU background region is used as a default memory map.
+                        - Write 0x3C value to middle location of SHARED_SRAM region
+                        - Verification Point: Expect no MemManage Fault
+                - 4. Enable MPU for SHARED_SRAM region and write data to SHARED_SRAM region
+                        - Call Platform_Mpu_M33_EnableRegion to enable MPU for SHARED_SRAM region.
+                        - Write 0x4D value to middle location of SHARED_SRAM region
+                        - Verification Point: Expect no MemManage Fault
+                - Exit example
+2. Installation steps
+    2.1 Hardware installation
+        2.1.1 Supported boards
+            - S32E2XX DC PCB 50913 Rev X1 SCH  RevA
+        2.1.2 Supported Silicon
+            - P32E278ADCK0MxxT P65C 27x27 S32E278
+        2.1.3 Connections
+            - NA.
+        2.1.4 Debugger
+            - S32Debugger
+            - The debugger must be connected to JTAG Cortex Debug connector
+    2.2 Software installation
+        Make sure that all RTD plugins are already installed in the S32DS plugins directory
+3. How to run
+    3.1 Importing the project into the workspace
+        After opening S32 Design Studio, go to "File -> New -> S32DS Project From Example" and select "Platform_HLD_Mpu_S32E2XX_R52". Then click on "Finish".
+        The project should now be copied into you current workspace.
+        Wait for the S32 Configuration was initialized and ready.
+    3.2 Generating the S32 configuration
+        The example will run without an active configuration, however if any changes are required, a configuration needs to be generated.
+        The initial configuration will have the same settings as the default example settings.
+        Right click on the current project, then click "S32 Configuration Tool" choose "Open Peripherals".
+        Pay attention to any error and warning message. If any configured value is invalid, they will be shown for user.
+        Make the desired changes (if any) then click "Update Code".
+    3.3 Building the project
+            Select the configuration to be built: RAM (Debug_RAM), or FLASH (Debug_FLASH) by left clicking on the downward arrow corresponding to the build button in eclipse.
+            Use Project > Build to build the project.
+            Wait for the build action to be completed before continuing to the next step. Check the compiler console for error messages; upon completion, the *.elf binary file should be created.
+    3.4 Running the project
+            Go to Run and select Debug Configurations. There will be a debug configuration for this project:
+
+            Configuration Name                                        Description
+            -------------------------------                           -----------------------
+            Platform_HLD_Mpu_Example_S32E2XX_SMU_debug_flash_pemicro          Debug the FLASH configuration using PEmicro probe
+
+            Select the desired debug configuration and click on Launch. Now the perspective will change to the Debug Perspective.
+            Use the controls to control the program flow.

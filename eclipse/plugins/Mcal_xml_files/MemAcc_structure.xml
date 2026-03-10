@@ -1,0 +1,26 @@
+<Modules>
+	<Module
+		ModuleName="MemAcc"
+		SoftwareVersion="2.0.0"
+		AutosarVersion="4.7.0"
+		SwVersionSuffix="D2407"
+		VendorId="43"
+		VendorApiInfix=""
+		ModuleID="41"
+		TsEncodingString="TS_T31D53M20I0R0"
+		SchemaFilePath="eclipse/plugins/MemAcc_TS_T31D53M20I0R0/config/MemAcc.xdm"
+		ASPath="TS_T31D53M20I0R0/MemAcc"
+		PreConfigurationFile=""
+		RecConfigurationFile=""
+		AntGeneratorFile="eclipse/plugins/MemAcc_TS_T31D53M20I0R0/ant_generator.xml"
+		IncludeFolder="eclipse/plugins/MemAcc_TS_T31D53M20I0R0/include">
+			<StaticCFiles>eclipse/plugins/MemAcc_TS_T31D53M20I0R0/src/MemAcc.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/MemAcc_TS_T31D53M20I0R0/src/MemAcc_Sema4.c</StaticCFiles>
+			<GeneratedCFiles>src/MemAcc_Cfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/MemAcc_PBcfg.c</GeneratedCFiles>
+			<GeneratorFolder></GeneratorFolder>
+			<GeneratorPCFolder>eclipse/plugins/MemAcc_TS_T31D53M20I0R0/generate_PC</GeneratorPCFolder>
+			<GeneratorPBFolder>eclipse/plugins/MemAcc_TS_T31D53M20I0R0/generate_PB</GeneratorPBFolder>
+			<GeneratorLTFolder></GeneratorLTFolder>
+	</Module>
+</Modules>

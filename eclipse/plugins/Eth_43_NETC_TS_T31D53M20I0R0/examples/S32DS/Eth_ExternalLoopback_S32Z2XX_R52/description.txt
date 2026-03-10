@@ -1,0 +1,128 @@
+1. Example Description
+    This application will transmit with port 0 of the Switch 35 frames to the PHY which is set in Loopback mode.
+    It will send back the packets, which will be received using port 2 of the switch.  
+                                    ┌─────────┐
+                                    │         │
+      ┌─────────────────────────┐   │  ENETC  │
+      │                         │   │         │
+      │          Switch         │   │ ┌─────┐ │
+      │                      ┌──┼───┼─┤PSI 0│ │
+      │                  ┌───▼──┤   │ └─────┘ │
+      │  ┌───────────────┤Port 2│   │         │
+      │  │               │      │   │ ┌─────┐ │
+      │  │  ┌────────────►      ├───┼─►VSI 1│ │
+      │  │  │            └──────┤   │ └─────┘ │
+      │  │  │                   │   │         │
+      │  │  │                   │   │  ....   │
+      │  │  │                   │   │         │
+      │ ┌▼──┴──┐   ┌─────┐      │   │ ┌─────┐ │
+      │ │Port 0│   │Port1│      │   │ │VSI 7│ │
+      └─┴┬──▲──┴───┴─────┴──────┘   │ └─────┘ │
+         |  |                       │         │
+       ┌─▼──┴─┐                     └─────────┘
+       |  PHY |
+       ┴───▲──┴
+        │  │                                
+        └──┘                       
+     Port 0 - enabled
+     Port 1 - disabled
+     Port 2 - enabled
+     Learning disabled, empty FDB table
+     
+    The Ethernet Transceiver(PHY) is configured in Loopback mode using the MDIO. The code snippet for this action is the following:
+
+    /* Bit 15 in register 0 - bit reset*/
+    RESET_PHY_VALUE = 0x8000
+    /* Bit 14 in register 0 - bit loopback mode*/
+    /* Bit 8 in register 0 - bit duplex mode*/
+    /* Bit 6 in register 0 - bit speed*/
+    LOOPBACK_PHY_VALUE = 0x4140
+    /* Bit 2 in register 1 - bit link status*/
+    LINK_PHY_VALUE = 0x0004
+
+
+    /* Reset the transceiver */
+    (void)Netc_EthSwt_Ip_WriteTrcvRegister( 0U, 7U, 0U, RESET_PHY_VALUE);
+    do
+    {
+        /* Setting the transceiver in Loopback Mode */
+	    (void)Netc_EthSwt_Ip_ReadTrcvRegister( 0U, 7U, 0U, &RegValReg0);
+    } while ((RESET_PHY_VALUE & RegValReg0) != 0U);
+
+    (void)Netc_EthSwt_Ip_WriteTrcvRegister( 0U, 7U, 0U, LOOPBACK_PHY_VALUE);
+
+
+	/* Waiting the transceiver in Loopback Mode */
+	while (!TrcvLoopbackEnabled)
+	{
+		(void)Netc_EthSwt_Ip_ReadTrcvRegister( 0U, 7U, 0U, &RegValReg0);
+		if ((RegValReg0 & (LOOPBACK_PHY_VALUE)) == LOOPBACK_PHY_VALUE)
+		{
+			TrcvLoopbackEnabled = TRUE;
+		}
+	}
+
+    /* Waiting the transceiver Link active */
+	while (!TrcvLinkStatus)
+	{
+		(void)Netc_EthSwt_Ip_ReadTrcvRegister( 0U, 7U, 1U, &RegValReg1);
+		if ((RegValReg1 & (LINK_PHY_VALUE)) == LINK_PHY_VALUE)
+		{
+			TrcvLinkStatus = TRUE;
+		}
+	}
+
+     PSI0 MAC address - 66 55 44 33 22 11
+     VSI1 MAC address - 66 55 44 33 22 22
+     Promiscuous mode disabled for both
+
+     Frame sent by PSI0 and received by VSI1
+
+        dstMac        srcMAC    ethType  Payload
+     ┌────────────┬────────────┬────────┬───────┐
+     │665544332222│665544332211│ 8B8C   │ AA55A5│
+     └────────────┴────────────┴────────┴───────┘
+    1.1 The application software functionality
+        - Mcu_Init, Mcu_InitClock, Mcu_DistributePllClock: Initialize the clock
+        - OsIf_Init: Initialize timeout
+        - EthSwt_43_NETC_Init: Enable switch ports used (0 and 2) and put Port 0 in loopback.
+        - Eth_43_NETC_Init: Initialize Tx and Rx buffers
+        - Enable controllers used(PSI0 and VSI1)
+        - Enable transmit on controller PSI0 via the function Eth_43_NETC_SetControllerMode
+        - Enable receive on controller VSI1 via the function Eth_43_NETC_SetControllerMode
+        - Borrow transmit area to load frame via the function Eth_ProvideTxBuffer
+        - Transmit frame using PSI0
+        - Wait for frame to be transmitted by PSI0
+        - Wait for frame to be received by VSI1
+        - Verify Switch Port counters to check operation status.
+2. Installation steps
+    2.1 Hardware installation
+        2.1.1 Supported boards
+            - S32Z27X-DC PCB 50588 RevA2 SCH RevB2
+        2.2.2 Connections
+            N/A
+        2.2.3 Debugger
+            The debugger must be connected to J129 20-pin JTAG Cortex Debug connector.
+    2.2 Software installation
+        2.2.1 Importing the S32 Design Studio project
+            After opening S32 Design Studio, go to "File -> New -> S32DS Project From Example" and select "Eth_ExternalLoopback_S32Z2XX_R52". Then click on "Finish".
+            The project should now be copied into you current workspace.
+
+3. Generating, building and running the example application
+    3.1 Generating the S32 configuration
+        Before running the example a configuration needs to be generated.  First go to Project Explorer View in S32 DS and select the current project. Select the "S32 Configuration Tool" menu then click on the desired configuration tool (Pins, Cocks, Peripherals etc...). Clicking on any one of those will generate all the components. Make the desired changes(if any) then click on the "S32 Configuration Tool->Update Code" button.
+    3.2 Compiling the application
+        Select the configuration to be built: RAM (Debug_RAM), or FLASH (Debug_FLASH) by left clicking on the downward arrow corresponding to the build button in eclipse. 
+        Use Project > Build to build the project.
+        Wait for the build action to be completed before continuing to the next step. Check the compiler console for error messages; upon completion, the *.elf binary file
+        should be created.
+    3.3 Running the application on the board
+        Go to Run and select Debug Configurations. There will be a debug configuration for this project:
+        
+        Configuration Name                  Description
+        -------------------------------     -----------------------
+        $(example)_Debug_Ram                Debug the RAM configuration using S32Debugger
+        
+        Select the desired debug configuration and click on Launch. Now the perspective will change to the Debug Perspective.
+        Use the controls to control the program flow.
+        

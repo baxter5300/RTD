@@ -1,0 +1,80 @@
+1. Example Description
+    This is a simple application which shows the usage of Linflexd_Uart driver.
+    1.1 The application software functionality
+            - Clock_Ip_Init();
+                    Initialize the Clock used by the application using the Mcu driver.
+            - IntCtrl_Ip_Init();
+            - IntCtrl_Ip_ConfigIrqRouting();
+                    Install the ISR for the Uart
+            - Uart_Setup_Pins();
+                    Initialize pins
+            - Linflexd_Uart_Ip_Init();
+                    Initialize LINFlexD module for UART usage
+            - Linflexd_Uart_Ip_Deinit();
+                    Deinitialize LINFlexD module
+            - Linflexd_Uart_Ip_AsyncSend();
+                    Send Uart data
+            - Linflexd_Uart_Ip_GetReceiveStatus();
+                    Get receive status of Uart
+            - Linflexd_Uart_Ip_GetTransmitStatus();
+                    Get transmit status of Uart
+            - Linflexd_Uart_Ip_AsyncReceive();
+                    Receive Uart data
+        The purpose of this example is to highlight the usage of UART driver implemented over LINFLEXD module on S32Z2XX CPU.
+            - The welcome message is sent via UART: "This example is an simple echo using Linflexd UART
+                                                        The board will greet you if you send 'Hello'
+                                                        Now you can begin typing:"
+            - User shall send "Hello" string. If the board receives the user's string, then the "Hello World!" string shall be sent again.
+        The application only takes into account the first 5 characters sent from the console at a time; anything after that will be discarded.
+
+2. Installation steps
+    2.1 Hardware installation
+        2.1.1 Supported boards
+            - Daughter card: S32Z27X-DC PCB 50588 RevA1 SCH RevB
+                             S32Z27X-DC PCB 50588 RevA2 SCH RevB2
+            - Mother Board: X-S32X-MB version A PCB 54935 RevX1 SCH RevA
+            - Silicon: P32Z280ABCMJF 0P91J CTAA2406B (E5) (Cut 2.0)
+            - 1 Power Adapters 12V
+            - 1 microUSB cable
+            - 1 Personal Computer
+            - 1 S32Debugger: PE micro debugger
+        2.2.2 Connections
+            No pin connections are needed for this application; it uses LINFlexD instance 0, which is internally connected to the serial-to-USB module on the board (UART0 USB port - J119).
+            A terminal interface (termite/putty etc) needs to be opened on the host computer and connected to the USB port communicating with the board.
+        2.2.3 Debugger
+            The debugger must be connected to JTAG Cortex Debug connector.
+    2.2 Software installation
+        2.2.1 Importing the S32 Design Studio project
+            After opening S32 Design Studio, go to "File -> New -> S32DS Project From Example" and select this example. Then click on "Finish".
+            The project should now be copied into you current workspace.
+        2.2.2 Configure Terminal software
+            Open the terminal interface software and configure as below:
+            - Select correct COM Port
+            - Select Baudrate of 115200
+            - Select 8 data bits
+            - Select even parity bit
+            - Select 1 stop bits
+            - Select Append LF on Transmitted Text
+
+3. Generating, building and running the example application
+    3.1 Importing the project into the workspace
+        After opening S32 Design Studio, go to "File -> New -> S32DS Project From Example" and select "Linflexd_Uart_Ip_Example_S32Z2XX_R52". Then click on "Finish".
+        The project should now be copied into you current workspace.
+        Wait for the S32 Configuration was initialized and ready.
+    3.2 Generating the S32 configuration
+        The example will run without an active configuration, however if any changes are required, a configuration needs to be generated.
+        The initial configuration will have the same settings as the default example settings.
+        Right click on the current project, then click "S32 Configuration Tool" choose "Open Peripherals".
+        Pay attention to any error and warning message. If any configured value is invalid, they will be shown for user.
+        Make the desired changes (if any) then click "Update Code".
+    3.3 Building the project
+        Select the configuration to be built: RAM (Debug_RAM) by left clicking on the downward arrow corresponding to the build button in eclipse.
+        Wait for the build action to be completed before continuing to the next step. Check the compiler console for error messages; upon completion, Linflexd_Uart_Ip_Example_S32Z2XX_R52.elf binary file
+        should be created.
+    3.4 Running the project
+        Go to \b Run and select \b Debug Configurations. See in left side, left click to "Linflexd_Uart_Ip_Example_S32Z2XX_R52_Debug_RAM_S32Debug"
+        Go to tab Debugger, select "Interface" to S32 Debug Probe - USB
+        Select USB device connect to S32 Probe Debugger
+        Click "Apply" to save the configuration.
+        Click "Debug" to start debug the application.
+        Use the controls to control the program flow.

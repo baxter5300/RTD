@@ -1,0 +1,71 @@
+
+Name: generate_PB/Ocotp_VersionCheck.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420902148576177204090336152365735954606706390530134
+ 0046483083272799329221036160735225173023906530188597
+
+Name: generate_PC/src/Ocotp_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422272574530586621384498972080690466805517034217964
+ 1671740312532740078967953416305895445311695216068828
+
+Name: generate_PC/include/Ocotp_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594746130143525729821088706023637772595740662524287783
+ 038270556817587119400503003006334151193172008672541440
+
+Name: generate_PB/src/Ocotp_Ip_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425171248913450746932483361600474537278459098948014
+ 1175885943542894479402445611787427414511278303709819
+
+Name: generate_PC/Ocotp_VersionCheck.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426558494393237389979213057508331283797603230231174
+ 6737686528482448763794839693923822670635319618839034
+
+Name: generate_PB/include/Ocotp_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594742102561521702916419365088238874853434331355838672
+ 425255789882418617868566329193133095503532235762777053
+
+Name: generate_PC/include/Ocotp_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421331351633114488877892850921354218985945177579312
+ 8877055393405642139769403628498396180980029087268510
+
+Name: generate_swcd/swcd/Ocotp_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425927065097355656802781734663036155635730027080348
+ 7621275176078917640686131526928921915442189045579068
+
+Name: config/Ocotp.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426821745980551307393815782810628584183095978874068
+ 9989514271096610939440456911385170488000434968242147
+
+Name: generate_PB/src/Ocotp_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423923237441069842880892920676677234734176350341886
+ 9552180362622987365969624461810916120912423653952354
+

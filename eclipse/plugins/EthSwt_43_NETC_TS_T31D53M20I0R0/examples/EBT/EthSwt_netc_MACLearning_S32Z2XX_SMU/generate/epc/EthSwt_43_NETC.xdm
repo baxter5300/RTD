@@ -1,0 +1,1931 @@
+<?xml version='1.0'?>
+<datamodel version="7.0" 
+           xmlns="http://www.tresos.de/_projects/DataModel2/16/root.xsd" 
+           xmlns:a="http://www.tresos.de/_projects/DataModel2/16/attribute.xsd" 
+           xmlns:v="http://www.tresos.de/_projects/DataModel2/06/schema.xsd" 
+           xmlns:d="http://www.tresos.de/_projects/DataModel2/06/data.xsd">
+
+  <d:ctr type="AUTOSAR" factory="autosar" 
+         xmlns:ad="http://www.tresos.de/_projects/DataModel2/08/admindata.xsd" 
+         xmlns:cd="http://www.tresos.de/_projects/DataModel2/08/customdata.xsd" 
+         xmlns:f="http://www.tresos.de/_projects/DataModel2/14/formulaexpr.xsd" 
+         xmlns:icc="http://www.tresos.de/_projects/DataModel2/08/implconfigclass.xsd" 
+         xmlns:mt="http://www.tresos.de/_projects/DataModel2/11/multitest.xsd"  
+         xmlns:variant="http://www.tresos.de/_projects/DataModel2/11/variant.xsd">
+    <d:lst type="TOP-LEVEL-PACKAGES">
+      <d:ctr name="EthSwt_43_NETC" type="AR-PACKAGE">
+        <d:lst type="ELEMENTS">
+          <d:chc name="EthSwt" type="AR-ELEMENT" value="MODULE-CONFIGURATION">
+            <d:ctr type="MODULE-CONFIGURATION">
+              <a:a name="DEF" 
+                   value="ASPath:/EthSwt_43_NETC_TS_T31D53M20I0R0/EthSwt"/>
+              <d:var name="POST_BUILD_VARIANT_USED" type="BOOLEAN" value="true">
+                <a:a name="IMPORTER_INFO" value="@DEF"/>
+              </d:var>
+              <d:var name="IMPLEMENTATION_CONFIG_VARIANT" type="ENUMERATION" 
+                     value="VariantPreCompile"/>
+              <d:ctr name="CommonPublishedInformation" type="IDENTIFIABLE">
+                <d:var name="ArReleaseMajorVersion" type="INTEGER" value="4">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="ArReleaseMinorVersion" type="INTEGER" value="7">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="ArReleaseRevisionVersion" type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="ModuleId" type="INTEGER" value="89">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="SwMajorVersion" type="INTEGER" value="2"/>
+                <d:var name="SwMinorVersion" type="INTEGER" value="0"/>
+                <d:var name="SwPatchVersion" type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="VendorApiInfix" type="STRING" value="NETC">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="VendorId" type="INTEGER" value="43">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+              </d:ctr>
+              <d:lst name="EthSwtConfig" type="MAP">
+                <d:ctr name="EthSwtConfig_0" type="IDENTIFIABLE">
+                  <d:var name="EthSwtIdx" type="INTEGER" value="0">
+                    <a:a name="IMPORTER_INFO">
+                      <a:v>@DEF</a:v>
+                      <a:v>@CALC</a:v>
+                    </a:a>
+                  </d:var>
+                  <d:var name="EthSwtMaxDynamicEntries" type="INTEGER" value="0">
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                  <d:var name="EthSwtArlTableEntryTimeout" type="FLOAT" 
+                         value="300.0">
+                    <a:a name="ENABLE" value="false"/>
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                  <d:var name="EthSwtClockSynchronizationSupport" 
+                         type="BOOLEAN" value="false">
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                  <d:var name="EthSwtDropDoubleTagged" type="BOOLEAN" 
+                         value="false">
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                  <d:var name="EthSwtEnableSharedLearning" type="BOOLEAN" 
+                         value="false">
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                  <d:var name="EthSwtCustomVlanEtherType1" type="STRING" 
+                         value="88A8">
+                    <a:a name="ENABLE" value="false"/>
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                  <d:var name="EthSwtCustomVlanEtherType2" type="STRING" 
+                         value="88A8">
+                    <a:a name="ENABLE" value="false"/>
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                  <d:ref name="EthSwtManagementEthCtrlRef" type="REFERENCE" >
+                    <a:a name="ENABLE" value="false"/>
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:ref>
+                  <d:ref name="EthSwtManagementPortRef" type="REFERENCE" >
+                    <a:a name="ENABLE" value="false"/>
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:ref>
+                  <d:ref name="EthSwtConfigEcucPartitionRef" type="REFERENCE" >
+                    <a:a name="ENABLE" value="false"/>
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:ref>
+                  <d:var name="EthSwtMacLearning" type="ENUMERATION" 
+                         value="HW_DISABLED">
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                  <d:var name="EthSwtForwardingOptions" type="ENUMERATION" 
+                         value="NO_FDB_LOOKUP_FLOOD_FRAME">
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                  <d:ref name="EthSwtModuleReferenceClock" type="REFERENCE" >
+                    <a:a name="ENABLE" value="false"/>
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:ref>
+                  <d:ref name="EthSwtExternalReferenceClock" type="REFERENCE" >
+                    <a:a name="ENABLE" value="false"/>
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:ref>
+                  <d:var name="EthSwt1588ClockSourceOptions" type="ENUMERATION" 
+                         value="ETHSWT_REFERENCE_CLOCK_DISABLED">
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                  <d:ctr name="EthSwtDemEventParameterRefs" type="IDENTIFIABLE">
+                    <a:a name="ENABLE" value="false"/>
+                    <d:ref name="ETHSWT_E_ACCESS" type="REFERENCE" >
+                      <a:a name="ENABLE" value="false"/>
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:ref>
+                    <d:ref name="ETHSWT_E_SYNCPORT2PHY" type="REFERENCE" >
+                      <a:a name="ENABLE" value="false"/>
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:ref>
+                  </d:ctr>
+                  <d:ctr name="EthSwtNvm" type="IDENTIFIABLE">
+                    <a:a name="ENABLE" value="false"/>
+                    <d:ref name="EthSwtConfigurationNvmBlockDescriptorRef" 
+                           type="REFERENCE" >
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:ref>
+                    <d:ref name="EthSwtTableNvmBlockDescriptorRef" 
+                           type="REFERENCE" >
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:ref>
+                  </d:ctr>
+                  <d:ctr name="EthSwtSpi" type="IDENTIFIABLE">
+                    <a:a name="ENABLE" value="true"/>
+                    <d:lst name="EthSwtSpiSequence" type="MAP">
+                      <d:ctr name="EthSwtSpiSequence_0" type="IDENTIFIABLE">
+                        <d:var name="EthSwtSpiAccessSynchronous" type="BOOLEAN" 
+                               value="false">
+                          <a:a name="ENABLE" value="true"/>
+                        </d:var>
+                        <d:lst name="EthSwtSpiSequenceName"/>
+                      </d:ctr>
+                    </d:lst>
+                  </d:ctr>
+                  <d:lst name="EthSwtIngressPortFilter" type="MAP"/>
+                  <d:lst name="EthSwtFlowMetering" type="MAP"/>
+                  <d:ctr name="EthSwtStreamGating" type="IDENTIFIABLE">
+                    <d:lst name="EthSwtStreamGateInstance" type="MAP"/>
+                    <d:lst name="EthSwtStreamGateControlList" type="MAP"/>
+                  </d:ctr>
+                  <d:lst name="EthSwtPort" type="MAP">
+                    <d:ctr name="EthSwtPort_0" type="IDENTIFIABLE">
+                      <d:var name="EthSwtPortIdx" type="INTEGER" value="0"/>
+                      <d:var name="EthSwtPortMaxDynamicEntries" type="INTEGER" 
+                             value="0">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortEnable" type="BOOLEAN" value="true">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortEnablePruning" type="BOOLEAN" 
+                             value="true">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortEnableLoopback" type="BOOLEAN" 
+                             value="true"/>
+                      <d:var name="EthSwtPortEnableMagicPacketDetection" 
+                             type="BOOLEAN" value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortDisableSFDCheck" type="BOOLEAN" 
+                             value="true"/>
+                      <d:var name="EthSwtPortDisallowMacStationMove" 
+                             type="BOOLEAN" value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortMacAddress" type="STRING" 
+                             value="22:33:44:55:66:77">
+                        <a:a name="ENABLE" value="true"/>
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortDuplexMode" type="ENUMERATION" 
+                             value="FULL_DUPLEX">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:ref name="EthSwtPortTrcvRef" type="REFERENCE" >
+                        <a:a name="ENABLE" value="false"/>
+                      </d:ref>
+                      <d:var name="EthSwtTrcvVendorIdAndApiInfix" type="STRING" 
+                             value="">
+                        <a:a name="ENABLE" value="false"/>
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortMacLayerSpeed" type="ENUMERATION" 
+                             value="ETH_MAC_LAYER_SPEED_1G">
+                        <a:a name="ENABLE" value="true"/>
+                      </d:var>
+                      <d:var name="EthSwtPortMacLayerSubType" 
+                             type="ENUMERATION" value="REDUCED">
+                        <a:a name="ENABLE" value="true"/>
+                      </d:var>
+                      <d:var name="EthSwtPortMacLayerType" type="ENUMERATION" 
+                             value="ETHSWT_PORT_MAC_LAYER_TYPE_XGMII">
+                        <a:a name="ENABLE" value="true"/>
+                      </d:var>
+                      <d:var name="EthSwtPortPhysicalLayerType" 
+                             type="ENUMERATION" value="ETHSWT_PORT_100BASE_T1">
+                        <a:a name="ENABLE" value="true"/>
+                        <a:a name="IMPORTER_INFO">
+                          <a:v>@DEF</a:v>
+                          <a:v>@CALC</a:v>
+                        </a:a>
+                      </d:var>
+                      <d:var name="EthSwtPortRole" type="ENUMERATION" 
+                             value="ETHSWT_UP_LINK_PORT">
+                        <a:a name="ENABLE" value="false"/>
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortTimeStampSupport" type="BOOLEAN" 
+                             value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtEthVendorIdAndApiInfix" type="STRING" 
+                             value="">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:lst name="EthSwtPortPredefinedMacAddresses"/>
+                      <d:ctr name="EthSwtPortEgress" type="IDENTIFIABLE">
+                        <d:ctr name="EthSwtPortEgressPreemption" 
+                               type="IDENTIFIABLE">
+                          <a:a name="ENABLE" value="false"/>
+                          <d:var name="EthSwtPortEgressPreemptTC0" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC1" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC2" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC3" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC4" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC5" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC6" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC7" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                        </d:ctr>
+                        <d:ctr name="EthSwtPortEgressDrToDeiMapping" 
+                               type="IDENTIFIABLE">
+                          <a:a name="ENABLE" value="false"/>
+                          <d:var name="EthSwtPortEgressDeiValueForDr0" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressDeiValueForDr1" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressDeiValueForDr2" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressDeiValueForDr3" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                        </d:ctr>
+                        <d:ref name="EthSwtPortEgressPcpToPcpProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:ref name="EthSwtPortEgressQosToVlanProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:ref name="EthSwtPortEgressLastSchedulerRef" 
+                               type="REFERENCE" >
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:var name="EthSwtPortEgressAllowCutThroughFrames" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:lst name="EthSwtPortFifo" type="MAP">
+                          <d:ctr name="EthSwtPortFifo_0" type="IDENTIFIABLE">
+                            <d:var name="EthSwtPortEgressFifoIdx" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var name="EthSwtPortFifoMaxSdu" type="INTEGER" 
+                                   value="2000">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortFifoLength" type="INTEGER" 
+                                   value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortFifoMinimumLength" 
+                                   type="INTEGER" value="0">
+                              <a:a name="ENABLE" value="false"/>
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:lst name="EthSwtPortFifoTrafficClassAssignment"/>
+                          </d:ctr>
+                        </d:lst>
+                        <d:lst name="EthSwtPortScheduler" type="MAP">
+                          <d:ctr name="EthSwtPortScheduler_0" 
+                                 type="IDENTIFIABLE">
+                            <d:var name="EthSwtPortSchedulerAlgorithm" 
+                                   type="ENUMERATION" 
+                                   value="ETHSWT_SCHEDULER_DEFICIT_ROUND_ROBIN"/>
+                            <d:var name="EthSwtPortSchedulerNumberOfWBFSQueues" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPortSchedulerOverheadAccountingLength" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortSchedulerWBFSQueue0Weight" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortSchedulerWBFSQueue1Weight" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortSchedulerWBFSQueue2Weight" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortSchedulerWBFSQueue3Weight" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortSchedulerWBFSQueue4Weight" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortSchedulerWBFSQueue5Weight" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortSchedulerWBFSQueue6Weight" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortSchedulerWBFSQueue7Weight" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:lst name="EthSwtPortSchedulerPredecessor" 
+                                   type="MAP">
+                              <d:ctr name="EthSwtPortSchedulerPredecessor_0" 
+                                     type="IDENTIFIABLE">
+                                <d:var 
+                                       name="EthSwtPortSchedulerPredecessorOrder" 
+                                       type="INTEGER" value="0">
+                                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                                </d:var>
+                                <d:ref name="EthSwtPortEgressPredecessorRef" 
+                                       type="REFERENCE" 
+                                       value="ASPath:/EthSwt_43_NETC/EthSwt/EthSwtConfig_0/EthSwtPort_0/EthSwtPortEgress/EthSwtPortFifo_0"/>
+                              </d:ctr>
+                            </d:lst>
+                          </d:ctr>
+                        </d:lst>
+                        <d:lst name="EthSwtPortShaper" type="MAP">
+                          <d:ctr name="EthSwtPortShaper_0" type="IDENTIFIABLE">
+                            <d:var name="EthSwtPortShaperIdleSlope" 
+                                   type="INTEGER" value="0">
+                              <a:a name="ENABLE" value="false"/>
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:ref name="EthSwtPortEgressPredecessorFifoRef" 
+                                   type="REFERENCE" 
+                                   value="ASPath:/EthSwt_43_NETC/EthSwt/EthSwtConfig_0/EthSwtPort_0/EthSwtPortEgress/EthSwtPortFifo_0"/>
+                          </d:ctr>
+                        </d:lst>
+                        <d:ctr name="EthSwtPortEgressTimeAwareShaper" 
+                               type="IDENTIFIABLE">
+                          <d:var name="EthSwtPortPPDUByteCountOverhead" 
+                                 type="INTEGER" value="20">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortMACSecByteCountOverhead" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var 
+                                 name="EthSwtPortTimeGateSchedulingAdvanceTimeOffsetReg" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:ctr 
+                                 name="EthSwtPortTimeGateSchedulingTableConfigData" 
+                                 type="IDENTIFIABLE">
+                            <a:a name="ENABLE" value="false"/>
+                            <d:var 
+                                   name="EthSwtPortEgressAdministrativeBaseTime" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPortEgressAdministrativeCycleTime" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPortEgressAdministrativeCycleTimeExtension" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:lst name="EthSwtPortGateControlList" type="MAP"/>
+                          </d:ctr>
+                        </d:ctr>
+                      </d:ctr>
+                      <d:ctr name="EthSwtPortIngress" type="IDENTIFIABLE">
+                        <d:var name="EthSwtPortIngressEnableVlan" 
+                               type="BOOLEAN" value="false"/>
+                        <d:var name="EthSwtPortIngressDefaultIpv" 
+                               type="INTEGER" value="0">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDefaultDr" type="INTEGER" 
+                               value="0">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:ref name="EthSwtPortIngressVlanToIpvProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:ref name="EthSwtPortIngressPcpToPcpProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:var name="EthSwtPortIngressDefaultPriority" 
+                               type="INTEGER" value="0">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDefaultVlan" 
+                               type="INTEGER" value="1">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDropUntagged" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDropSingleTagged" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDropPriorityTagged" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressVlanModification" 
+                               type="INTEGER" value="">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO">
+                            <a:v>@CALC</a:v>
+                            <a:v>@DEF</a:v>
+                          </a:a>
+                        </d:var>
+                        <d:var name="EthSwtPortTrafficClassAssignment" 
+                               type="INTEGER" value="0">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressAllowCutThroughFrames" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:lst name="EthSwtPortPolicer" type="MAP">
+                          <d:ctr name="EthSwtPortPolicer_0" type="IDENTIFIABLE">
+                            <d:var name="EthSwtPortRatePolicedByteCount" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortRatePolicedPriority" 
+                                   type="INTEGER" value="1">
+                              <a:a name="ENABLE" value="true"/>
+                            </d:var>
+                            <d:var name="EthSwtPortRatePolicedTimeInterval" 
+                                   type="FLOAT" value="0.0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortRateViolationAction" 
+                                   type="ENUMERATION" value="DROP_FRAME">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:lst name="EthSwtPortRateVlanMembershipRef"/>
+                            <d:var name="EthSwtPortMaxLengthOfFrames" 
+                                   type="INTEGER" value="1518">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                          </d:ctr>
+                        </d:lst>
+                        <d:lst name="EthSwtPriorityRegeneration" type="MAP">
+                          <d:ctr name="EthSwtPriorityRegeneration_0" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_1" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_2" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="2">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="2">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_3" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="3">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="3">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_4" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="4">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="4">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_5" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="5">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="5">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_6" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="6">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="6">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_7" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="7">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="7">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                        </d:lst>
+                        <d:lst name="EthSwtPriorityTrafficClassAssignment" 
+                               type="MAP"/>
+                      </d:ctr>
+                      <d:lst name="EthSwtPortVlanMembership" type="MAP"/>
+                    </d:ctr>
+                    <d:ctr name="EthSwtPort_1" type="IDENTIFIABLE">
+                      <d:var name="EthSwtPortIdx" type="INTEGER" value="1">
+                        <a:a name="IMPORTER_INFO">
+                          <a:v>@DEF</a:v>
+                          <a:v>@CALC</a:v>
+                        </a:a>
+                      </d:var>
+                      <d:var name="EthSwtPortMaxDynamicEntries" type="INTEGER" 
+                             value="0">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortEnable" type="BOOLEAN" 
+                             value="false"/>
+                      <d:var name="EthSwtPortEnablePruning" type="BOOLEAN" 
+                             value="true">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortEnableLoopback" type="BOOLEAN" 
+                             value="true"/>
+                      <d:var name="EthSwtPortEnableMagicPacketDetection" 
+                             type="BOOLEAN" value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortDisableSFDCheck" type="BOOLEAN" 
+                             value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortDisallowMacStationMove" 
+                             type="BOOLEAN" value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortMacAddress" type="STRING" 
+                             value="22:33:44:55:66:78">
+                        <a:a name="ENABLE" value="true"/>
+                      </d:var>
+                      <d:var name="EthSwtPortDuplexMode" type="ENUMERATION" 
+                             value="FULL_DUPLEX">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:ref name="EthSwtPortTrcvRef" type="REFERENCE" >
+                        <a:a name="ENABLE" value="false"/>
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:ref>
+                      <d:var name="EthSwtTrcvVendorIdAndApiInfix" type="STRING" 
+                             value="">
+                        <a:a name="ENABLE" value="false"/>
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortMacLayerSpeed" type="ENUMERATION" 
+                             value="ETH_MAC_LAYER_SPEED_1G">
+                        <a:a name="ENABLE" value="true"/>
+                      </d:var>
+                      <d:var name="EthSwtPortMacLayerSubType" 
+                             type="ENUMERATION" value="REDUCED">
+                        <a:a name="ENABLE" value="true"/>
+                      </d:var>
+                      <d:var name="EthSwtPortMacLayerType" type="ENUMERATION" 
+                             value="ETHSWT_PORT_MAC_LAYER_TYPE_XGMII">
+                        <a:a name="ENABLE" value="true"/>
+                        <a:a name="IMPORTER_INFO">
+                          <a:v>@DEF</a:v>
+                          <a:v>@CALC</a:v>
+                        </a:a>
+                      </d:var>
+                      <d:var name="EthSwtPortPhysicalLayerType" 
+                             type="ENUMERATION" value="ETHSWT_PORT_100BASE_TX">
+                        <a:a name="ENABLE" value="true"/>
+                        <a:a name="IMPORTER_INFO">
+                          <a:v>@DEF</a:v>
+                          <a:v>@CALC</a:v>
+                        </a:a>
+                      </d:var>
+                      <d:var name="EthSwtPortRole" type="ENUMERATION" 
+                             value="ETHSWT_UP_LINK_PORT">
+                        <a:a name="ENABLE" value="false"/>
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortTimeStampSupport" type="BOOLEAN" 
+                             value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtEthVendorIdAndApiInfix" type="STRING" 
+                             value="">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:lst name="EthSwtPortPredefinedMacAddresses"/>
+                      <d:ctr name="EthSwtPortEgress" type="IDENTIFIABLE">
+                        <d:ctr name="EthSwtPortEgressPreemption" 
+                               type="IDENTIFIABLE">
+                          <a:a name="ENABLE" value="false"/>
+                          <d:var name="EthSwtPortEgressPreemptTC0" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC1" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC2" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC3" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC4" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC5" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC6" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC7" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                        </d:ctr>
+                        <d:ctr name="EthSwtPortEgressDrToDeiMapping" 
+                               type="IDENTIFIABLE">
+                          <a:a name="ENABLE" value="false"/>
+                          <d:var name="EthSwtPortEgressDeiValueForDr0" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressDeiValueForDr1" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressDeiValueForDr2" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressDeiValueForDr3" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                        </d:ctr>
+                        <d:ref name="EthSwtPortEgressPcpToPcpProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:ref name="EthSwtPortEgressQosToVlanProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:ref name="EthSwtPortEgressLastSchedulerRef" 
+                               type="REFERENCE" >
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:var name="EthSwtPortEgressAllowCutThroughFrames" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:lst name="EthSwtPortFifo" type="MAP">
+                          <d:ctr name="EthSwtPortFifo_0" type="IDENTIFIABLE">
+                            <d:var name="EthSwtPortEgressFifoIdx" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var name="EthSwtPortFifoMaxSdu" type="INTEGER" 
+                                   value="2000">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortFifoLength" type="INTEGER" 
+                                   value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortFifoMinimumLength" 
+                                   type="INTEGER" value="0">
+                              <a:a name="ENABLE" value="false"/>
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:lst name="EthSwtPortFifoTrafficClassAssignment"/>
+                          </d:ctr>
+                        </d:lst>
+                        <d:lst name="EthSwtPortScheduler" type="MAP"/>
+                        <d:lst name="EthSwtPortShaper" type="MAP"/>
+                        <d:ctr name="EthSwtPortEgressTimeAwareShaper" 
+                               type="IDENTIFIABLE">
+                          <d:var name="EthSwtPortPPDUByteCountOverhead" 
+                                 type="INTEGER" value="20">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortMACSecByteCountOverhead" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var 
+                                 name="EthSwtPortTimeGateSchedulingAdvanceTimeOffsetReg" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:ctr 
+                                 name="EthSwtPortTimeGateSchedulingTableConfigData" 
+                                 type="IDENTIFIABLE">
+                            <a:a name="ENABLE" value="false"/>
+                            <d:var 
+                                   name="EthSwtPortEgressAdministrativeBaseTime" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPortEgressAdministrativeCycleTime" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPortEgressAdministrativeCycleTimeExtension" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:lst name="EthSwtPortGateControlList" type="MAP"/>
+                          </d:ctr>
+                        </d:ctr>
+                      </d:ctr>
+                      <d:ctr name="EthSwtPortIngress" type="IDENTIFIABLE">
+                        <d:var name="EthSwtPortIngressEnableVlan" 
+                               type="BOOLEAN" value="false"/>
+                        <d:var name="EthSwtPortIngressDefaultIpv" 
+                               type="INTEGER" value="0">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDefaultDr" type="INTEGER" 
+                               value="0">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:ref name="EthSwtPortIngressVlanToIpvProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:ref name="EthSwtPortIngressPcpToPcpProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:var name="EthSwtPortIngressDefaultPriority" 
+                               type="INTEGER" value="0">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDefaultVlan" 
+                               type="INTEGER" value="1">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDropUntagged" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDropSingleTagged" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDropPriorityTagged" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressVlanModification" 
+                               type="INTEGER" value="">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO">
+                            <a:v>@CALC</a:v>
+                            <a:v>@DEF</a:v>
+                          </a:a>
+                        </d:var>
+                        <d:var name="EthSwtPortTrafficClassAssignment" 
+                               type="INTEGER" value="0">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressAllowCutThroughFrames" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:lst name="EthSwtPortPolicer" type="MAP">
+                          <d:ctr name="EthSwtPortPolicer_2" type="IDENTIFIABLE">
+                            <d:var name="EthSwtPortRatePolicedByteCount" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortRatePolicedPriority" 
+                                   type="INTEGER" value="1">
+                              <a:a name="ENABLE" value="true"/>
+                            </d:var>
+                            <d:var name="EthSwtPortRatePolicedTimeInterval" 
+                                   type="FLOAT" value="0.0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortRateViolationAction" 
+                                   type="ENUMERATION" value="DROP_FRAME">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:lst name="EthSwtPortRateVlanMembershipRef"/>
+                            <d:var name="EthSwtPortMaxLengthOfFrames" 
+                                   type="INTEGER" value="1518">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                          </d:ctr>
+                        </d:lst>
+                        <d:lst name="EthSwtPriorityRegeneration" type="MAP">
+                          <d:ctr name="EthSwtPriorityRegeneration_0" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_1" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_2" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="2">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="2">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_3" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="3">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="3">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_4" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="4">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="4">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_5" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="5">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="5">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_6" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="6">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="6">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_7" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="7">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="7">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                        </d:lst>
+                        <d:lst name="EthSwtPriorityTrafficClassAssignment" 
+                               type="MAP"/>
+                      </d:ctr>
+                      <d:lst name="EthSwtPortVlanMembership" type="MAP"/>
+                    </d:ctr>
+                    <d:ctr name="EthSwtPort_2" type="IDENTIFIABLE">
+                      <d:var name="EthSwtPortIdx" type="INTEGER" value="2">
+                        <a:a name="IMPORTER_INFO">
+                          <a:v>@DEF</a:v>
+                          <a:v>@CALC</a:v>
+                        </a:a>
+                      </d:var>
+                      <d:var name="EthSwtPortMaxDynamicEntries" type="INTEGER" 
+                             value="0">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortEnable" type="BOOLEAN" value="true"/>
+                      <d:var name="EthSwtPortEnablePruning" type="BOOLEAN" 
+                             value="true">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortEnableLoopback" type="BOOLEAN" 
+                             value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortEnableMagicPacketDetection" 
+                             type="BOOLEAN" value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortDisableSFDCheck" type="BOOLEAN" 
+                             value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortDisallowMacStationMove" 
+                             type="BOOLEAN" value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortMacAddress" type="STRING" 
+                             value="22:33:44:55:66:79">
+                        <a:a name="ENABLE" value="true"/>
+                      </d:var>
+                      <d:var name="EthSwtPortDuplexMode" type="ENUMERATION" 
+                             value="FULL_DUPLEX">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:ref name="EthSwtPortTrcvRef" type="REFERENCE" >
+                        <a:a name="ENABLE" value="false"/>
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:ref>
+                      <d:var name="EthSwtTrcvVendorIdAndApiInfix" type="STRING" 
+                             value="">
+                        <a:a name="ENABLE" value="false"/>
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortMacLayerSpeed" type="ENUMERATION" 
+                             value="ETH_MAC_LAYER_SPEED_1G">
+                        <a:a name="ENABLE" value="true"/>
+                        <a:a name="IMPORTER_INFO">
+                          <a:v>@DEF</a:v>
+                          <a:v>@CALC</a:v>
+                        </a:a>
+                      </d:var>
+                      <d:var name="EthSwtPortMacLayerSubType" 
+                             type="ENUMERATION" value="REDUCED">
+                        <a:a name="ENABLE" value="true"/>
+                        <a:a name="IMPORTER_INFO">
+                          <a:v>@DEF</a:v>
+                          <a:v>@CALC</a:v>
+                        </a:a>
+                      </d:var>
+                      <d:var name="EthSwtPortMacLayerType" type="ENUMERATION" 
+                             value="ETHSWT_PORT_MAC_LAYER_TYPE_XGMII">
+                        <a:a name="ENABLE" value="true"/>
+                        <a:a name="IMPORTER_INFO">
+                          <a:v>@DEF</a:v>
+                          <a:v>@CALC</a:v>
+                        </a:a>
+                      </d:var>
+                      <d:var name="EthSwtPortPhysicalLayerType" 
+                             type="ENUMERATION" value="ETHSWT_PORT_100BASE_T1">
+                        <a:a name="ENABLE" value="true"/>
+                        <a:a name="IMPORTER_INFO">
+                          <a:v>@DEF</a:v>
+                          <a:v>@CALC</a:v>
+                        </a:a>
+                      </d:var>
+                      <d:var name="EthSwtPortRole" type="ENUMERATION" 
+                             value="ETHSWT_UP_LINK_PORT">
+                        <a:a name="ENABLE" value="false"/>
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtPortTimeStampSupport" type="BOOLEAN" 
+                             value="false">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:var name="EthSwtEthVendorIdAndApiInfix" type="STRING" 
+                             value="">
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:var>
+                      <d:lst name="EthSwtPortPredefinedMacAddresses"/>
+                      <d:ctr name="EthSwtPortEgress" type="IDENTIFIABLE">
+                        <d:ctr name="EthSwtPortEgressPreemption" 
+                               type="IDENTIFIABLE">
+                          <a:a name="ENABLE" value="false"/>
+                          <d:var name="EthSwtPortEgressPreemptTC0" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC1" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC2" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC3" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC4" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC5" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC6" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressPreemptTC7" 
+                                 type="BOOLEAN" value="false">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                        </d:ctr>
+                        <d:ctr name="EthSwtPortEgressDrToDeiMapping" 
+                               type="IDENTIFIABLE">
+                          <a:a name="ENABLE" value="false"/>
+                          <d:var name="EthSwtPortEgressDeiValueForDr0" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressDeiValueForDr1" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressDeiValueForDr2" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortEgressDeiValueForDr3" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                        </d:ctr>
+                        <d:ref name="EthSwtPortEgressPcpToPcpProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:ref name="EthSwtPortEgressQosToVlanProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:ref name="EthSwtPortEgressLastSchedulerRef" 
+                               type="REFERENCE" >
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:var name="EthSwtPortEgressAllowCutThroughFrames" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:lst name="EthSwtPortFifo" type="MAP">
+                          <d:ctr name="EthSwtPortFifo_0" type="IDENTIFIABLE">
+                            <d:var name="EthSwtPortEgressFifoIdx" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var name="EthSwtPortFifoMaxSdu" type="INTEGER" 
+                                   value="2000">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortFifoLength" type="INTEGER" 
+                                   value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortFifoMinimumLength" 
+                                   type="INTEGER" value="0">
+                              <a:a name="ENABLE" value="false"/>
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:lst name="EthSwtPortFifoTrafficClassAssignment"/>
+                          </d:ctr>
+                        </d:lst>
+                        <d:lst name="EthSwtPortScheduler" type="MAP"/>
+                        <d:lst name="EthSwtPortShaper" type="MAP"/>
+                        <d:ctr name="EthSwtPortEgressTimeAwareShaper" 
+                               type="IDENTIFIABLE">
+                          <d:var name="EthSwtPortPPDUByteCountOverhead" 
+                                 type="INTEGER" value="20">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var name="EthSwtPortMACSecByteCountOverhead" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:var 
+                                 name="EthSwtPortTimeGateSchedulingAdvanceTimeOffsetReg" 
+                                 type="INTEGER" value="0">
+                            <a:a name="IMPORTER_INFO" value="@DEF"/>
+                          </d:var>
+                          <d:ctr 
+                                 name="EthSwtPortTimeGateSchedulingTableConfigData" 
+                                 type="IDENTIFIABLE">
+                            <a:a name="ENABLE" value="false"/>
+                            <d:var 
+                                   name="EthSwtPortEgressAdministrativeBaseTime" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPortEgressAdministrativeCycleTime" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPortEgressAdministrativeCycleTimeExtension" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:lst name="EthSwtPortGateControlList" type="MAP"/>
+                          </d:ctr>
+                        </d:ctr>
+                      </d:ctr>
+                      <d:ctr name="EthSwtPortIngress" type="IDENTIFIABLE">
+                        <d:var name="EthSwtPortIngressEnableVlan" 
+                               type="BOOLEAN" value="false"/>
+                        <d:var name="EthSwtPortIngressDefaultIpv" 
+                               type="INTEGER" value="0">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDefaultDr" type="INTEGER" 
+                               value="0">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:ref name="EthSwtPortIngressVlanToIpvProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:ref name="EthSwtPortIngressPcpToPcpProfileRef" 
+                               type="REFERENCE" >
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:ref>
+                        <d:var name="EthSwtPortIngressDefaultPriority" 
+                               type="INTEGER" value="0">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDefaultVlan" 
+                               type="INTEGER" value="1">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDropUntagged" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDropSingleTagged" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressDropPriorityTagged" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressVlanModification" 
+                               type="INTEGER" value="">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO">
+                            <a:v>@CALC</a:v>
+                            <a:v>@DEF</a:v>
+                          </a:a>
+                        </d:var>
+                        <d:var name="EthSwtPortTrafficClassAssignment" 
+                               type="INTEGER" value="0">
+                          <a:a name="ENABLE" value="false"/>
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:var name="EthSwtPortIngressAllowCutThroughFrames" 
+                               type="BOOLEAN" value="false">
+                          <a:a name="IMPORTER_INFO" value="@DEF"/>
+                        </d:var>
+                        <d:lst name="EthSwtPortPolicer" type="MAP">
+                          <d:ctr name="EthSwtPortPolicer_2" type="IDENTIFIABLE">
+                            <d:var name="EthSwtPortRatePolicedByteCount" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortRatePolicedPriority" 
+                                   type="INTEGER" value="1">
+                              <a:a name="ENABLE" value="true"/>
+                            </d:var>
+                            <d:var name="EthSwtPortRatePolicedTimeInterval" 
+                                   type="FLOAT" value="0.0">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:var name="EthSwtPortRateViolationAction" 
+                                   type="ENUMERATION" value="DROP_FRAME">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                            <d:lst name="EthSwtPortRateVlanMembershipRef"/>
+                            <d:var name="EthSwtPortMaxLengthOfFrames" 
+                                   type="INTEGER" value="1518">
+                              <a:a name="IMPORTER_INFO" value="@DEF"/>
+                            </d:var>
+                          </d:ctr>
+                        </d:lst>
+                        <d:lst name="EthSwtPriorityRegeneration" type="MAP">
+                          <d:ctr name="EthSwtPriorityRegeneration_0" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="0">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_1" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="1">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_2" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="2">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="2">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_3" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="3">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="3">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_4" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="4">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="4">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_5" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="5">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="5">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_6" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="6">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="6">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                          <d:ctr name="EthSwtPriorityRegeneration_7" 
+                                 type="IDENTIFIABLE">
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationIngressPriority" 
+                                   type="INTEGER" value="7">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                            <d:var 
+                                   name="EthSwtPriorityRegenerationRegeneratedPriority" 
+                                   type="INTEGER" value="7">
+                              <a:a name="IMPORTER_INFO">
+                                <a:v>@DEF</a:v>
+                                <a:v>@CALC</a:v>
+                              </a:a>
+                            </d:var>
+                          </d:ctr>
+                        </d:lst>
+                        <d:lst name="EthSwtPriorityTrafficClassAssignment" 
+                               type="MAP"/>
+                      </d:ctr>
+                      <d:lst name="EthSwtPortVlanMembership" type="MAP"/>
+                    </d:ctr>
+                  </d:lst>
+                  <d:lst name="EthSwtVlanToIpvMappingProfiles" type="MAP"/>
+                  <d:lst name="EthSwtQosToVlanMappingProfiles" type="MAP"/>
+                  <d:lst name="EthSwtPcpToPcpMappingProfiles" type="MAP"/>
+                  <d:lst name="EthSwtKeyConstruction" type="MAP"/>
+                  <d:lst name="EthSwtStreamIdentification" type="MAP"/>
+                  <d:lst name="EthSwtSequenceTag" type="MAP"/>
+                  <d:lst name="EthSwtSequenceRecovery" type="MAP"/>
+                  <d:lst name="EthSwtIngressStreamTable" type="MAP"/>
+                  <d:lst name="EthSwtIngressStreamFilterTable" type="MAP"/>
+                  <d:lst name="EthSwtIngressStreamCountTable" type="MAP"/>
+                  <d:lst name="EthSwtEgressTreatment" type="MAP"/>
+                  <d:lst name="EthSwtFrameModification" type="MAP"/>
+                </d:ctr>
+              </d:lst>
+              <d:ctr name="EthSwtGeneral" type="IDENTIFIABLE">
+                <d:var name="EthSwtIndex" type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtNumberOfSwitches" type="INTEGER" value="1">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtTimeoutMethod" type="ENUMERATION" 
+                       value="OSIF_COUNTER_SYSTEM">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtTimeoutDuration" type="INTEGER" value="20000"/>
+                <d:var name="EthSwtMainFunctionPeriod" type="FLOAT" 
+                       value="0.001"/>
+                <d:var name="EthSwtMaximumFifoSize" type="INTEGER" value="512">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaximumLengthForGateControlList" 
+                       type="INTEGER" value="8">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaximumMgmtObjects" type="INTEGER" value="8">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaximumFDBEntries" type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaximumVlanFilterEntries" type="INTEGER" 
+                       value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxIngressStreamIdentificationEntries" 
+                       type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxSequenceTagEntries" type="INTEGER" 
+                       value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxSequenceRecoveryEntries" type="INTEGER" 
+                       value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxIngressPortFilterTableEntries" 
+                       type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxRatePolicerEntries" type="INTEGER" 
+                       value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxStreamGateInstanceEntries" type="INTEGER" 
+                       value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxStreamGateControlListEntries" 
+                       type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxIngressStreamTableEntries" type="INTEGER" 
+                       value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxIngressStreamFilterTableEntries" 
+                       type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxIngressStreamCountTableEntries" 
+                       type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxEgressTreatmentEntries" type="INTEGER" 
+                       value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtMaxFrameModificationEntries" type="INTEGER" 
+                       value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtLinkDownCallout" type="FUNCTION-NAME" 
+                       value="NULL_PTR">
+                  <a:a name="ENABLE" value="false"/>
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtLinkUpCallout" type="FUNCTION-NAME" 
+                       value="NULL_PTR">
+                  <a:a name="ENABLE" value="false"/>
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtPersistentConfigurationResultCallback" 
+                       type="FUNCTION-NAME" value="">
+                  <a:a name="ENABLE" value="false"/>
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtDevErrorDetect" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtDisableDemReportErrorStatus" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtPersistentConfigurationResult" 
+                       type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtLowPowerModeSupport" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="ENABLE" value="false"/>
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetCfgDataRawDone" type="FUNCTION-NAME" 
+                       value="NULL_PTR">
+                  <a:a name="ENABLE" value="false"/>
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetCfgRaw" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:lst name="EthSwtPublicCddHeaderFile"/>
+                <d:lst name="EthSwtEcucPartitionRef"/>
+                <d:var name="EthSwtDeletePortMirrorConfigurationApi" 
+                       type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtEnableCableDiagnosticApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtEnableVlanApi" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtEnableFramePreemptionApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetArlTableApi" type="BOOLEAN" value="true"/>
+                <d:var name="EthSwtGetBaudRateApi" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetCounterValuesApi" type="BOOLEAN" 
+                       value="true"/>
+                <d:var name="EthSwtGetDuplexModeApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetLinkStateApi" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetMacLearningModeApi" type="BOOLEAN" 
+                       value="true"/>
+                <d:var name="EthSwtGetMaxFIFOBufferFillLevelApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetPortCableDiagnosticsResultApi" 
+                       type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetPortIdentifierApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetPortMacAddrApi" type="BOOLEAN" 
+                       value="true"/>
+                <d:var name="EthSwtGetPortMirrorStateApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetPortSignalQualityApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetRxStatsApi" type="BOOLEAN" value="true"/>
+                <d:var name="EthSwtGetSwitchIdentifierApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetSwitchPortModeApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetSwitchRegApi" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetTxErrorCounterValuesApi" type="BOOLEAN" 
+                       value="true"/>
+                <d:var name="EthSwtGetTxStatsApi" type="BOOLEAN" value="true"/>
+                <d:var name="EthSwtGlobalTimeSupportApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtManagementSupportApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtReadPortMirrorConfigurationApi" 
+                       type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtReadTrcvRegisterApi" type="BOOLEAN" 
+                       value="true"/>
+                <d:var name="EthSwtResetConfigurationApi" type="BOOLEAN" 
+                       value="true"/>
+                <d:var name="EthSwtSetForwardingModeApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtSetMacLearningModeApi" type="BOOLEAN" 
+                       value="true"/>
+                <d:var name="EthSwtSetPortLoopbackModeApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtSetPortMirrorStateApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtSetPortTestModeApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtSetPortTxModeApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtSetSwitchPortModeApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtSetSwitchRegApi" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtStartSwitchPortAutoNegotiationApi" 
+                       type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtCheckWakeupApi" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtGetSwitchPortWakeupReasonApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtStoreConfigurationApi" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtVerifyConfigApi" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtVersionInfoApi" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtWritePortMirrorConfigurationApi" 
+                       type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EthSwtWriteTrcvRegisterApi" type="BOOLEAN" 
+                       value="true"/>
+                <d:var name="EthSwtEnableUserModeSupport" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+              </d:ctr>
+            </d:ctr>
+          </d:chc>
+        </d:lst>
+      </d:ctr>
+    </d:lst>
+  </d:ctr>
+
+</datamodel>

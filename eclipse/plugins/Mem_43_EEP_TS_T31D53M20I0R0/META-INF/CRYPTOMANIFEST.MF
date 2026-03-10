@@ -1,0 +1,71 @@
+
+Name: generate_swcd/swcd/Mem_43_EEP_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425986320606082449005260356130280134606651227110076
+ 1613044587068750804761420780858183823960189292006326
+
+Name: generate_PC/src/Usdhc_Ip_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594749829587892357871967706544136613133866226279419883
+ 449397991684928359357194795552796387640857820418940654
+
+Name: config/Mem_43_EEP.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420490488380343943924724306600059122063611641926948
+ 8613845872038380536735114931212290896281895061769172
+
+Name: generate_PC/include/Mem_43_EEP_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425445649017309082335870460247239059812827060003226
+ 6581981004386650657218965049862572780582150973387405
+
+Name: generate_PC/src/Mem_43_EEP_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773968715001002413471133688024151949385463645835329
+ 628297369518074666338001164711594233464552064183997315
+
+Name: generate_PC/include/Usdhc_Ip_DeviceRegisters.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425199625497958204902679685881475182865806612847473
+ 1449390417631150113869233775495702454620871943782375
+
+Name: generate_PC/include/Usdhc_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426052971433339232094055977094069471595494316197352
+ 4882467947029897341330039887583812505684247811155971
+
+Name: generate_PC/include/Sd_Emmc_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594747662123868724360339471013276437770102025325685729
+ 769063169308983974677643951056850226359435780431893902
+
+Name: generate_PC/src/Sd_Emmc_Ip_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426547804042810047480386274231167023957562531526556
+ 5814940901438895515391592314452769289772438347407357
+
+Name: generate_PC/include/Mem_43_EEP_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423734455456192468512466201741058871299729683036320
+ 2829254312517987397164963608849732765044967136376085
+

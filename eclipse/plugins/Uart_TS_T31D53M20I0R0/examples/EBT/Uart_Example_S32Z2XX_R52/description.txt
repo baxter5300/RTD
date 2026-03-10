@@ -1,0 +1,100 @@
+1. Example Description
+    This application demonstrates the usage of a subset of Real Time Drivers that are included in this code drop. It is not part of the production code deliverables.
+    The application includes an EB Tresos project that configures the Resource Base Mcu EcuC Os Port Uart Platform.
+    1.1 The application software functionality
+            - Port_Init
+                    Initialize the pins used by the application using the Port driver.
+            - Mcu_Init
+                    Initialize the clock sources for project.
+            - Mcu_InitClock(McuClockSettingConfig_0)
+                    Initialize the clock tree and apply PLL as system clock
+            - Mcu_GetPllStatus()
+                    Get status until the System PLL is locked
+            - Mcu_DistributePllClock()
+                    Distribute the PLL across the clock tree
+            - Mcu_SetMode()
+                    Apply a mode configuration
+            - Platform_Init()
+                    Install the ISR for the Uart
+            - Uart_Init
+                    Initialize the Uart driver
+            - Uart_Deinit
+                    Deinitialize the Uart driver
+            - Uart_AsyncSend
+                    Send Uart data
+            - Uart_AsyncReceive
+                    Receive Uart data
+            - Uart_GetStatus
+                    Get status of Uart
+    1.2 The application description
+            - The welcome message is sent via UART: "This example is an simple echo using UART
+                                                     The board will greet you if you send 'Hello Board'
+                                                     Now you can begin typing:"
+            - User shall send "Hello Board" string. If the board receives the user's string, then the greeting string shall be sent to user.
+2. Installation steps
+    2.1 Hardware installation
+        2.1.1 Hardware preparation
+            - Daughter card: S32Z27X-DC PCB 50588 RevA1 SCH RevB
+                             S32Z27X-DC PCB 50588 RevA2 SCH RevB2
+            - Mother Board: X-S32X-MB version A PCB 54935 RevX1 SCH RevA
+            - Silicon: P32Z280ABCMJF 0P91J CTAA2406B (E5) (Cut 2.0)
+            - 1 Power Adapters 12V
+            - 1 microUSB cable
+            - 1 Personal Computer
+            - 1 S32Debugger: Lauterbach
+        2.2.2 Connections
+            No pin connections are needed for this application; it uses LINFlexD instance 0, which is internally connected to the serial-to-USB module on the board (UART0 USB port - J119).
+            A terminal interface (termite/putty etc) needs to be opened on the host computer and connected to the USB port communicating with the board.
+        2.2.3 Debugger
+            The debugger must be connected to JTAG Cortex Debug connector.
+    2.2 Software installation
+        2.2.1 Tresos Project Installation
+            The following procedure requires that the user has EB Tresos Studio installed and it is only needed for viewing, updating and generating the driver's configuration.
+            Procedure:
+                1. Make sure that all RTD plugins are already installed in the Tresos Studio plugins directory
+                2. Open Tresos Studio
+                3. Import example application project
+                    a. Click on "File" and select "Import"
+                    b. Select "Existing Projects into Workspace" and click on "Next" button
+                    c. Select "Select root directory" and click on "Browse"
+                    d. Select the location of the [project] folder in the installed example application package folder
+                    e. Optional* - Select "Copy projects into workspace"
+                    f. Click on "Finish" button
+        2.2.2 Example configuration
+            The following procedure requires that the user has EB Tresos Studio installed and the toolchains versions specified in the Release Notes.
+            The toolchain that will be used needs to be installed for correct operation and the path to the installation location shall be added into the system environment variable(s):
+            - TRESOS_DIR the installation path of Electrobit Tresos (used for generating the project from command line)
+                Ex: TRESOS_DIR = C:/EB/tresos
+            - GCC_DIR The path to the GCC instalation dir
+                Ex: GCC_DIR = C:/build_tools/gcc_v10.2/gcc-10.2-arm32-eabi
+            - PLUGINS_DIR The path to the RTD plugins directory
+                Ex: PLUGINS_DIR = C:/NXP/SW32_RTD/eclipse/plugins
+        Open the terminal interface software and configure as below:
+        - Select correct COM Port
+        - Select Baudrate of 115200
+        - Select 8 data bits
+        - Select even parity bit
+        - Select 1 stop bits
+        - Select Append LF on Transmitted Text
+            Procedure:
+                1. Open project_parameters.mk file in a text editor and update the variables mentioned above with the correct paths
+                2. Open "Makefile" file in a text editor and add path to the Uart header directory to INCLUDE_DIRS+=
+                    Ex: $(PLUGINS_DIR)/Uart_$(AR_PKG_NAME)/include
+3. Building the example application
+    3.1 Compiling the application
+        Procedure:
+        Procedure:
+            1. Open the Windows command prompt window
+            2. Change the current directory to the example application folder
+            3. To generate the example, execute the following command to generate: make generate
+            4. To build the example, execute the following command to build: make build
+            5. The object files and linker output file (main.elf) shall be generated in the /out subdirectory
+    3.2 Running the application on the board
+        To execute the example application load the executable file to the evaluation board using the Lauterbach debugger and the test.cmm script.
+    3.3 Modifying the configuration in Tresos and generating the code
+        Users may change the application configuration according to their needs.
+        Procedure:
+            1. Open the EB Tresos Studio GUI
+            2. Open previously imported Example Application project
+            3. Use the Tresos Studio GUI to modify configuration parameter values and save the changes.
+            4. Select the Example Application project and click on "Generate" button to generate the configuration files.

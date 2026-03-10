@@ -1,0 +1,64 @@
+
+Name: generate_PC/src/OsIf_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424824048450957856455725873125000979511971166292186
+ 8547610422562743120689001763131304166922746878412281
+
+Name: generate_PC/include/modules.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424530650371617362786837796408468653273301846929755
+ 7119421599242344382590929718482984939502550835067381
+
+Name: generate_PC/include/DeviceDefinition.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773968610584135860192299267361765067750465471090874
+ 410364315972166471363214664607410755526434200567474853
+
+Name: generate_swcd/swcd/BaseNXP_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594754104306182130224295074993172190408795625668272171
+ 545065369296871611369665455186603748616610175885936826
+
+Name: generate_PC/include/OsIf_ArchCfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420209516690706521810807751010634826010526491998731
+ 0906051821331726224878718799220178100964910528483586
+
+Name: generate_PC/include/Soc_Ips.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 74155374890358714354230157650046509009567417839870970130020
+ 77242056131856188574800090931339273294359888869925606069
+
+Name: generate_PC/include/Platform_Types.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420962576801934121196969145378940838229954352068626
+ 6018259191629750868709412565353314221971146510217262
+
+Name: config/BaseNXP.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773967763412297680773927020931364524064325948269879
+ 277077877231697950979817145397570303867222594918089790
+
+Name: generate_PC/include/OsIf_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773966950765006854402034322495371323007100907464011
+ 490672286942353102865428634231382184991855121927407096
+

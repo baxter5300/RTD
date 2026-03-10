@@ -1,0 +1,34 @@
+<Modules>
+	<Module
+		ModuleName="I2c"
+		SoftwareVersion="2.0.0"
+		AutosarVersion="4.7.0"
+		SwVersionSuffix="D2407"
+		VendorId="43"
+		VendorApiInfix=""
+		ModuleID="255"
+		TsEncodingString="TS_T31D53M20I0R0"
+		SchemaFilePath="eclipse/plugins/I2c_TS_T31D53M20I0R0/config/I2c.xdm"
+		ASPath="TS_T31D53M20I0R0/I2c"
+		PreConfigurationFile=""
+		RecConfigurationFile=""
+		AntGeneratorFile="eclipse/plugins/I2c_TS_T31D53M20I0R0/ant_generator.xml"
+		IncludeFolder="eclipse/plugins/I2c_TS_T31D53M20I0R0/include">
+			<StaticCFiles>eclipse/plugins/I2c_TS_T31D53M20I0R0/src/CDD_I2c.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/I2c_TS_T31D53M20I0R0/src/CDD_I2c_Ipw.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/I2c_TS_T31D53M20I0R0/src/I3c_Ip.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/I2c_TS_T31D53M20I0R0/src/I3c_Ip_Irq.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/I2c_TS_T31D53M20I0R0/src/Lpi2c_Ip.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/I2c_TS_T31D53M20I0R0/src/Lpi2c_Ip_HwAccess.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/I2c_TS_T31D53M20I0R0/src/Lpi2c_Ip_Irq.c</StaticCFiles>
+			<GeneratedCFiles>src/CDD_I2c_Cfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/CDD_I2c_Ipw_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/CDD_I2c_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/I3c_Ip_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Lpi2c_Ip_PBcfg.c</GeneratedCFiles>
+			<GeneratorFolder></GeneratorFolder>
+			<GeneratorPCFolder>eclipse/plugins/I2c_TS_T31D53M20I0R0/generate_PC</GeneratorPCFolder>
+			<GeneratorPBFolder>eclipse/plugins/I2c_TS_T31D53M20I0R0/generate_PB</GeneratorPBFolder>
+			<GeneratorLTFolder></GeneratorLTFolder>
+	</Module>
+</Modules>

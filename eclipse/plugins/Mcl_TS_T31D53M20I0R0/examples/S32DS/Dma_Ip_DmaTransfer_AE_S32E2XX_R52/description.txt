@@ -1,0 +1,64 @@
+1. Example Description
+    This application demonstrates the usage of the Mcl Driver.
+    The application includes a S32CT project that configures the Mcu and Platform drivers.
+    1.1 The aplication software functionality
+            - Clock_Ip_Init
+                    Initialize the clock sources, the clock tree and to configure the clock gating of the peripherals.
+                    The clock configuration that is used will enable and use the PLL as source clock.
+            - IntCtrl_Ip_Init
+                    Initialize the interrupt controller and to apply the interrupt configuration according to the Platform configuration.
+            - IntCtrl_Ip_InstallHandler
+                    Install the ISR for the DMA Logic Channel 0, Logic Channel 1 and Logic Channel 2.
+            - Dma_Ip_Init
+                    Initialize the DMA IP Driver: Initialize the DMA Logic Instance and DMA Logic Channel 0 , Logic Channel 1 and Logic Channel 2..
+                    Logic Channel 0 is configured in S32CT to run in Normal Transfer Mode.
+                    Logic Channel 1 is configured runtime to run in Normal Transfer Mode.
+                    Logic Channel 2 is configured in S32CT to run in Scatter/Gather Mode.
+            - Dma_Ip_SetLogicChannelTransferList
+                    Configures at runtime, the selected Logic Channel, with Normal Transfer Mode Source Address and Destination Address parameters.
+            - Dma_Ip_SetLogicChannelScatterGatherList
+                    Configures at runtime, the selected Logic Element of the selected Logic Channel, with Scatter/Gather Mode Source Address and Destination Address parameters.
+            - Dma_Ip_SetLogicChannelCommand
+                    Configures at runtime, the selected Logic Element of the selected Logic Channel, with Scatter/Gather Mode Source Address and Destination Address parameters.
+            - Cache_Ip_InvalidateByAddr
+                    Invalidates the specified buffer in Cache. The buffer shall be 32 bytes aligned.
+            - Validation Point 
+                    Status = True (Verify that the Dma result returned corresponds to the expected value)
+
+2. Installation steps
+    2.1 Hardware installation
+        2.1.1 Supported boards
+            - Daughter board: S32SE27X-DC PCB 50913 RevA1 SCH RevB
+            - Mother board: X-S32X-MB version A PCB 54935 RevX1 SCH RevA
+            - Silicon: P32E288ABCMJG 0P91J CTAB2410A (E5) (Cut 2.0)
+        2.2.2 Connections
+            - Powered board through power Adapter 12V
+        2.2.3 Debugger
+            - The debugger must be connected to J129 20-pin JTAG Cortex Debug Connector.
+    2.2 Software installation
+        2.2.1 Importing the S32 Design Studio project
+            After opening S32 Design Studio, go to "File -> New -> S32DS Project From Example" and select this example. Then click on "Finish".
+            The project should now be copied into you current workspace.
+
+3. How to run
+    3.1 Importing the project into the workspace
+        After opening S32 Design Studio, go to "File -> New -> S32DS Project From Example" and select "Dma_Ip_DmaTransfer_S32Z2XX_R52". Then click on "Finish".
+        The project should now be copied into you current workspace.
+        Wait for the S32 Configuration was initialized and ready.
+    3.2 Generating the S32 configuration
+        The example will run without an active configuration, however if any changes are required, a configuration needs to be generated.
+        The initial configuration will have the same settings as the default example settings.
+        Right click on the current project, then click "S32 Configuration Tool" choose "Open Peripherals".
+        Pay attention to any error and warning message. If any configured value is invalid, they will be shown for user.
+        Make the desired changes (if any) then click "Update Code".
+    3.3 Building the project
+        Select the configuration to be built: RAM (Debug_RAM) by left clicking on the downward arrow corresponding to the build button in eclipse.
+        Wait for the build action to be completed before continuing to the next step. Check the compiler console for error messages; upon completion, Dma_Ip_DmaTransfer_S32Z2XX_R52.elf binary file
+        should be created.
+    3.4 Running the project
+        Go to \b Run and select \b Debug Configurations. See in left side, left click to "Dma_Ip_DmaTransfer_S32Z2XX_R52_Debug_RAM_S32Debug"
+        Go to tab Debugger, select "Interface" to S32 Debug Probe - USB
+        Select USB device connect to S32 Probe Debugger
+        Click "Apply" to save the configuration.
+        Click "Debug" to start debug the application.
+        Use the controls to control the program flow.

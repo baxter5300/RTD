@@ -1,0 +1,11 @@
+NXP Software Content Register
+=============================
+Release Name: S32Z2 Header File For RM Rev. 2
+Outgoing License: LA_OPT_NXP_SOFTWARE_LICENSE 
+               
+S32Z2 Header File For RM Rev. 2
+---------
+Description: S32Z2 Header File For RM Rev. 2
+Author: NXP
+License: LA_OPT_NXP_SOFTWARE_LICENSE
+Format: source code

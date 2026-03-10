@@ -1,0 +1,24 @@
+<Modules>
+	<Module
+		ModuleName="Fee"
+		SoftwareVersion="2.0.0"
+		AutosarVersion="4.7.0"
+		SwVersionSuffix="D2407"
+		VendorId="43"
+		VendorApiInfix=""
+		ModuleID="21"
+		TsEncodingString="TS_T31D53M20I0R0"
+		SchemaFilePath="eclipse/plugins/Fee_TS_T31D53M20I0R0/config/Fee.xdm"
+		ASPath="TS_T31D53M20I0R0/Fee"
+		PreConfigurationFile=""
+		RecConfigurationFile=""
+		AntGeneratorFile=""
+		IncludeFolder="eclipse/plugins/Fee_TS_T31D53M20I0R0/include">
+			<StaticCFiles>eclipse/plugins/Fee_TS_T31D53M20I0R0/src/Fee.c</StaticCFiles>
+			<GeneratedCFiles>src/Fee_Cfg.c</GeneratedCFiles>
+			<GeneratorFolder></GeneratorFolder>
+			<GeneratorPCFolder>eclipse/plugins/Fee_TS_T31D53M20I0R0/generate_PC</GeneratorPCFolder>
+			<GeneratorPBFolder></GeneratorPBFolder>
+			<GeneratorLTFolder></GeneratorLTFolder>
+	</Module>
+</Modules>

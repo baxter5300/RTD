@@ -1,0 +1,15 @@
+
+Name: config/Dem.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420287360590327731221605665507894022855276892693715
+ 5826756733045683736260187706960088827993917996509046
+
+Name: generate_PC/include/Dem_IntErrId.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421099065923190112211505124673736330789024909955907
+ 6665693190021935909030227766738935102900767688823275
+

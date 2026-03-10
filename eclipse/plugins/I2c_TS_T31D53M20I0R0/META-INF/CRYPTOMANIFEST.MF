@@ -1,0 +1,134 @@
+
+Name: generate_PB/include/CDD_I2c_Ipw_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423336920136993166942978815904788868441424819464127
+ 8852138116528997149160566579565663983037108743537885
+
+Name: generate_PB/include/CDD_I2c_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773963442353908480201523958746971191150899242685256
+ 113457402593152204174297490563630729415026717890592240
+
+Name: generate_PC/include/CDD_I2c_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421546236007451970469886417106018592728446110639568
+ 2488099949566043141471711513043080250659999426913158
+
+Name: generate_PB/include/Lpi2c_Ip_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422471929816789156736990546475164526137585457674714
+ 8375275468378822756392965969987929465332060965486707
+
+Name: generate_PB/CDD_I2c_RegOperations.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423423295755218315629315706793604642097345477359748
+ 9791402471213596567058779479178757081386067610466773
+
+Name: config/I2c.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421586246412618316991717183562080608085070343122483
+ 6659885855004402872669268528476611236278120351965095
+
+Name: generate_PC/src/CDD_I2c_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420882730872478515352153642195817995761457622786720
+ 5845900275745924397534433166395993277365167781314773
+
+Name: generate_PC/include/CDD_I2c_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424255555643580160736904257277516101327622581844561
+ 9745057684341929377566898392297780095210641204130902
+
+Name: generate_PC/include/Lpi2c_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426684165533584764730251028073198429524592872386061
+ 4724489015131024145493555004077535790214137747437114
+
+Name: generate_PC/include/I3c_Ip_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422546147624912991368406746401643124332181089188006
+ 8217090816318966179616445364226374621512195639402237
+
+Name: generate_PB/src/I3c_Ip_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773969994684851763962222494254878544532133353301076
+ 043766731254681151646671891405218208474708500618239901
+
+Name: generate_PB/src/CDD_I2c_Ipw_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422816479162549857875889518053056415009288402016037
+ 0036339652958270470819164059602622382652429112868491
+
+Name: generate_swcd/swcd/I2C_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425817013860663493367280441108974100710160338545305
+ 4944313622756257639336036713635324286917426736878738
+
+Name: generate_PB/src/Lpi2c_Ip_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421956134327277098960693425813153602738661125350461
+ 3264682732718950528325499695072902222837082047514857
+
+Name: generate_PC/include/I3c_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425159700170878523075772533644127207943893774921186
+ 2777509360891986755809889535124446988543251162567340
+
+Name: generate_PB/src/CDD_I2c_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424138616547189994304086391026440154006884933584031
+ 2911323178443850628189755215007265652740866443934821
+
+Name: generate_PC/include/Lpi2c_Ip_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594743237849932754403497017459091878319407780517069655
+ 619793322622301097246623527536097967760781190353466854
+
+Name: generate_PB/include/I3c_Ip_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773972721177897841450714910299714217901059836843917
+ 593160241393616261252967708557889045588408021185355751
+
+Name: generate_PC/CDD_I2c_RegOperations.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773967810380108781059648283753934532719524850217775
+ 241816981308560297357058615371328753575153364299379510
+

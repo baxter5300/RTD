@@ -1,0 +1,8 @@
+
+Name: config/EcuC.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 74155374890380808191915852754845808892724335480980481009169
+ 21428903047717268742494826118731062523476841163313121685
+

@@ -1,0 +1,120 @@
+
+Name: generate_PC/include/Can_43_CANEXCEL_Externals.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422537577267800537134870101392365770028981414085375
+ 2982058406712139963195146580007057909719133107266346
+
+Name: generate_swcd/swcd/Can_43_CANEXCEL_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773968841111567877124209319414465415127728537260558
+ 137455072638054948635702280935228870461970036978442666
+
+Name: generate_PC/Can_43_CANEXCEL_VersionCheck_Src.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426383856908954939216808967145469379314130875944596
+ 7661585852972116936183267645520837160692999461260315
+
+Name: generate_PB/include/Can_43_CANEXCEL_Ipw_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594752815569988413022530570955003057961870624779136533
+ 935217751761199741153084122376703001527526373734873009
+
+Name: generate_PC/include/Can_43_CANEXCEL_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773963851902081312156729385614328169259261048016135
+ 468997038247562341660898275115227505507400648983690137
+
+Name: generate_PB/include/CanEXCEL_Ip_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424351344452800450299220534096483489627355531310429
+ 4651006233220317835104326530343400040621769339686284
+
+Name: generate_PB/src/CanEXCEL_Ip_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421333270740449097389556496488924514138427752032847
+ 2985445445716585006087347072750118269660347940792563
+
+Name: config/Can_43_CANEXCEL.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422956575190448499365227754786739120826888902517405
+ 7233410927585676756715026000628833485859958602663634
+
+Name: generate_PB/Can_43_CANEXCEL_PluginMacro.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 74155374890379277557638476261874578570054172367388032923014
+ 56786464052068835545898345530214689246828537490073316129
+
+Name: generate_PC/include/Can_43_CANEXCEL_Ipw_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424588177064122481881832537105701495141975610305287
+ 8423480511086229417299262287942253859059752994506332
+
+Name: generate_PC/include/CanEXCEL_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425567070811433352748252886762086493033435784074947
+ 4156865011636403977927993226774667992393855883600405
+
+Name: generate_PB/src/Can_43_CANEXCEL_Ipw_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426050058380376840769599078273273003064110961268799
+ 7695903332499336206077130523755077842655014365637922
+
+Name: generate_PB/src/Can_43_CANEXCEL_PBcfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422179461020402948235123893656779255482226865251836
+ 4055698066222801733098960777565930114702309070470602
+
+Name: generate_PC/Can_43_CANEXCEL_VersionCheck_Inc.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426934125122229829947095073405192880540230983492518
+ 4767710464471456340563180485949520932444671643195303
+
+Name: generate_PC/include/CanEXCEL_Ip_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773971769979520428900173431460038093880385739779403
+ 002370060899111155136003935637086998619792199627538109
+
+Name: generate_PB/include/Can_43_CANEXCEL_PBcfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 74155374890381757765416893591650387166952225613122022407615
+ 09393436037001490670669205789131935684723382396161673012
+
+Name: generate_PB/Can_43_CANEXCEL_VersionCheck_Src_PB.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425309342894156357802565272533412693120023818855591
+ 7441781845940965145749557085681149007751359733932376
+

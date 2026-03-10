@@ -1,0 +1,35 @@
+<Modules>
+	<Module
+		ModuleName="Gpt"
+		SoftwareVersion="2.0.0"
+		AutosarVersion="4.7.0"
+		SwVersionSuffix="D2407"
+		VendorId="43"
+		VendorApiInfix=""
+		ModuleID="100"
+		TsEncodingString="TS_T31D53M20I0R0"
+		SchemaFilePath="eclipse/plugins/Gpt_TS_T31D53M20I0R0/config/Gpt.xdm"
+		ASPath="TS_T31D53M20I0R0/Gpt"
+		PreConfigurationFile=""
+		RecConfigurationFile=""
+		AntGeneratorFile="eclipse/plugins/Gpt_TS_T31D53M20I0R0/ant_generator.xml"
+		IncludeFolder="eclipse/plugins/Gpt_TS_T31D53M20I0R0/include">
+			<StaticCFiles>eclipse/plugins/Gpt_TS_T31D53M20I0R0/src/Emios_Gpt_Ip.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Gpt_TS_T31D53M20I0R0/src/Etimer_Gpt_Ip.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Gpt_TS_T31D53M20I0R0/src/Gpt.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Gpt_TS_T31D53M20I0R0/src/Gpt_Ipw.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Gpt_TS_T31D53M20I0R0/src/Pit_Ip.c</StaticCFiles>
+			<StaticCFiles>eclipse/plugins/Gpt_TS_T31D53M20I0R0/src/Stm_Ip.c</StaticCFiles>
+			<GeneratedCFiles>src/Gpt_Cfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Emios_Gpt_Ip_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Etimer_Gpt_Ip_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Gpt_Ipw_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Gpt_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Pit_Ip_PBcfg.c</GeneratedCFiles>
+			<GeneratedCFiles>src/Stm_Ip_PBcfg.c</GeneratedCFiles>
+			<GeneratorFolder></GeneratorFolder>
+			<GeneratorPCFolder>eclipse/plugins/Gpt_TS_T31D53M20I0R0/generate_PC</GeneratorPCFolder>
+			<GeneratorPBFolder>eclipse/plugins/Gpt_TS_T31D53M20I0R0/generate_PB</GeneratorPBFolder>
+			<GeneratorLTFolder></GeneratorLTFolder>
+	</Module>
+</Modules>

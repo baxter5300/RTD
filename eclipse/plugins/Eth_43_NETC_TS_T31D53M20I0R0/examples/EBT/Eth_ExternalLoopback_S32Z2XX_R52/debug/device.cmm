@@ -1,0 +1,1161 @@
+;======================================================
+;      RTU subsystem
+;======================================================
+LOCAL &load_to
+LOCAL &elf_file
+LOCAL &load_params
+LOCAL &core_no
+LOCAL &multicore
+LOCAL &core_list
+LOCAL &part_number
+LOCAL &custom_param
+LOCAL &cores_trace_init
+
+ENTRY &load_to &elf_file &load_params &core_no &multicore &core_list &custom_param &cores_trace_init
+
+&custom_param=STRing.UPpeR("&custom_param")
+&param_SHDC=(STRing.SCAN("&custom_param","SHDC",0)!=-1)
+&param_HSE=(STRing.SCAN("&custom_param","HSE",0)!=-1)
+&param_REMAP_CE=(STRing.SCAN("&custom_param","CE_REMAP",0)!=-1)
+&param_REMAP_SMU=(STRing.SCAN("&custom_param","SMU_REMAP",0)!=-1)
+
+&part_number="S32Z270"
+
+;======================================================
+;      RTU subsystem
+;======================================================
+
+;DO zebu_gtl_config.cmm
+sys.down
+
+ON.ERROR.continue
+JTAG.PIN NRESET 0
+JTAG.PIN NTRST 0
+WAIT 10ms
+JTAG.PIN NRESET 1
+JTAG.PIN NTRST 1
+WAIT 10ms
+on.ERROR.DEFault
+
+sys.cpu S32S250-M33-SMU
+SYStem.config.debugporttype JTAG
+SYStem.Option TRST off
+ETM.off
+SYStem.JtagClock 40MHz
+sys.Option DUALPORT on
+sys.memaccess DAP
+
+sys.mode prepare
+wait 2000ms
+
+;disable escalation of reset
+Data.Set EAXI:0x41850014 %Long 0x0
+Data.Set EAXI:0x41850018 %Long 0x0
+Data.Set EAXI:0x4185001C %Long 0x0
+
+IF ((&param_SHDC==TRUE())||(&param_HSE==TRUE()))
+(
+    &param_REMAP_SMU=FALSE()
+    &param_REMAP_CE=FALSE()
+)
+
+IF &param_REMAP_SMU==TRUE()
+(
+    ;remap SMU RAM 2 and SMU RAM3 using SMU_SRSG_S
+    ;Assuming target offset is set by default
+    Data.Set EAXI:0x45064108 %Long 0yXXXXXXXXXXXXXXXXXXXX11XXXXXXXXX1
+    ;set offset by same as default
+    Data.Set EAXI:0x45064110 %Long 0x8
+)
+
+IF &param_REMAP_CE==TRUE()
+(
+    ;remap CE  RAM 2 using CE_SRSG_S
+    Data.Set EAXI:0x44864108 %Long 0yXXXXXXXXXXXXXXXXXXXXX1XXXXXXXXX1
+    ;set offset by zero
+    Data.Set EAXI:0x44864110 %Long 0x0
+)
+
+IF &param_SHDC!=TRUE()
+(
+    ;;MDM-AP for CM7 & M33
+    ;Data.Set DP:0x1C100D0 %LE %Long 0xF0F000F0
+    ;;MDM-AP for RTUs
+    ;Data.Set DP:0x1C100c0 %LE %Long 0x3cf3cf00
+    ;Data.Set DP:0x1C100c8 %LE %Long 0x3cf3cf00
+    ;
+    ;;MDM-AP for CM7 & M33
+    ;Data.Set DP:0x1C100D0 %LE %Long 0xF0F000F0
+    ;;MDM-AP for RTUs
+    ;Data.Set DP:0x1C100c0 %LE %Long 0x3cf3cf00
+    ;Data.Set DP:0x1C100c8 %LE %Long 0x3cf3cf00
+
+    ;;SMU SRAMCTL_0
+    Data.Set EAXI:0x45260008 %LE %Long 0x2503FFFF
+    Data.Set EAXI:0x45260004 %LE %Long 0x25000000
+    Data.Set EAXI:0x45260000 %LE %Long 0x101
+
+    ;;SMU SRAMCTL_1
+    Data.Set EAXI:0x45264008 %LE %Long 0x2507FFFF
+    Data.Set EAXI:0x45264004 %LE %Long 0x25040000
+    Data.Set EAXI:0x45264000 %LE %Long 0x101
+
+IF &param_REMAP_SMU!=TRUE()
+(
+    ;;SMU SRAMCTL_2
+    Data.Set EAXI:0x45268008 %LE %Long 0x250BFFFF
+    Data.Set EAXI:0x45268004 %LE %Long 0x25080000
+    Data.Set EAXI:0x45268000 %LE %Long 0x101
+
+    ;;SMU SRAMCTL_3
+    Data.Set EAXI:0x4526C008 %LE %Long 0x250FFFFF
+    Data.Set EAXI:0x4526C004 %LE %Long 0x250C0000
+    Data.Set EAXI:0x4526C000 %LE %Long 0x101
+)
+ELSE
+(
+    ;;SMU SRAMCTL_2
+    Data.Set EAXI:0x45268008 %LE %Long 0x1F87FFFF
+    Data.Set EAXI:0x45268004 %LE %Long 0x1F840000
+    Data.Set EAXI:0x45268000 %LE %Long 0x101
+
+    ;;SMU SRAMCTL_3
+    Data.Set EAXI:0x4526C008 %LE %Long 0x1F83FFFF
+    Data.Set EAXI:0x4526C004 %LE %Long 0x1F800000
+    Data.Set EAXI:0x4526C000 %LE %Long 0x101
+)
+    ;;CE SRAMCTL_0
+    Data.Set EAXI:0x44A60008 %LE %Long 0x2603FFFF
+    Data.Set EAXI:0x44A60004 %LE %Long 0x26000000
+    Data.Set EAXI:0x44A60000 %LE %Long 0x101
+
+
+    ;;CE SRAMCTL_1
+    Data.Set EAXI:0x44A64008 %LE %Long 0x2607FFFF
+    Data.Set EAXI:0x44A64004 %LE %Long 0x26040000
+    Data.Set EAXI:0x44A64000 %LE %Long 0x101
+
+IF &param_REMAP_CE!=TRUE()
+(
+    ;;CE SRAMCTL_2
+    Data.Set EAXI:0x44A68008 %LE %Long 0x260BFFFF
+    Data.Set EAXI:0x44A68004 %LE %Long 0x26080000
+    Data.Set EAXI:0x44A68000 %LE %Long 0x101
+)
+ELSE
+(
+    ;;CE SRAMCTL_2
+    Data.Set EAXI:0x44A68008 %LE %Long 0x1F03FFFF
+    Data.Set EAXI:0x44A68004 %LE %Long 0x1F000000
+    Data.Set EAXI:0x44A68000 %LE %Long 0x101
+)
+    ;wait for SRAM initialization
+    wait 100ms
+
+    ;;RTU subsystem out of reset logic
+    ;Wake up RTU0 & RTU1 cluster subsytem
+    ;RTU0
+    D.S eaxi:0x41900300 %LE %Long 0x5                 ; (MC_ME_PRTN1_PCONF -> CCE in MC_ME)
+    D.S eaxi:0x41900304 %LE %Long 0x1                 ; (MC_ME_PRTN1_PUPD in MC_ME)
+
+    D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+    D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+    wait 100ms
+    D.S eaxi:0x4186005c %LE %Long 0x0                 ; GPR3 - RTU0 Fence and Drain Control (RTU0FDC)(Deactivate RTU fencing logic)
+
+    D.S eaxi:0x41890004 %LE %Long 0x80000000              ; Unlock RDC Register Write
+    D.S eaxi:0x41890004 %LE %Long 0x80000007              ; Enable the Interconnect interface of Reset domain
+
+    D.S eaxi:0x41850048 %LE %Long 0x1E				;RGM
+
+    D.S eaxi:0x41900300 %LE %Long 0x1 		     ; Clear OSSE bit
+    D.S eaxi:0x41900304 %LE %Long 0x4                 ; (MC_ME_PRTN1_PUPD in MC_ME)
+    D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+    D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+    wait 200ms
+    ;;RTU0 SRAMCTL_C0
+    Data.Set EAXI:0x760C0008 %LE %Long 0x799FFFFF
+    Data.Set EAXI:0x760C0004 %LE %Long 0x79900000
+    Data.Set EAXI:0x760C0000 %LE %Long 0x101
+
+    ;;RTU0 SRAMCTL_C1
+    Data.Set EAXI:0x760D0008 %LE %Long 0x79AFFFFF
+    Data.Set EAXI:0x760D0004 %LE %Long 0x79A00000
+    Data.Set EAXI:0x760D0000 %LE %Long 0x101
+
+    ;;RTU0 SRAMCTL_C2
+    Data.Set EAXI:0x760E0008 %LE %Long 0x79BFFFFF
+    Data.Set EAXI:0x760E0004 %LE %Long 0x79B00000
+    Data.Set EAXI:0x760E0000 %LE %Long 0x101
+
+    ;;RTU0 SRAMCTL_C3
+    Data.Set EAXI:0x760F0008 %LE %Long 0x79CFFFFF
+    Data.Set EAXI:0x760F0004 %LE %Long 0x79C00000
+    Data.Set EAXI:0x760F0000 %LE %Long 0x101
+
+    ;;RTU0 SRAMCTL_C4
+    Data.Set EAXI:0x76240008 %LE %Long 0x79DFFFFF
+    Data.Set EAXI:0x76240004 %LE %Long 0x79D00000
+    Data.Set EAXI:0x76240000 %LE %Long 0x101
+
+    ;;RTU0 SRAMCTL_C5
+    Data.Set EAXI:0x76250008 %LE %Long 0x79EFFFFF
+    Data.Set EAXI:0x76250004 %LE %Long 0x79E00000
+    Data.Set EAXI:0x76250000 %LE %Long 0x101
+
+    ;;RTU0 SRAMCTL_C6
+    Data.Set EAXI:0x76260008 %LE %Long 0x79FFFFFF
+    Data.Set EAXI:0x76260004 %LE %Long 0x79F00000
+    Data.Set EAXI:0x76260000 %LE %Long 0x101
+
+    ;;RTU0 SRAMCTL_D0
+    Data.Set EAXI:0x761D0008 %LE %Long 0x317BFFFF
+    Data.Set EAXI:0x761D0004 %LE %Long 0x31780000
+    Data.Set EAXI:0x761D0000 %LE %Long 0x101
+
+    ;;RTU0 SRAMCTL_D1
+    Data.Set EAXI:0x761E0008 %LE %Long 0x317FFFFF
+    Data.Set EAXI:0x761E0004 %LE %Long 0x317C0000
+    Data.Set EAXI:0x761E0000 %LE %Long 0x101
+
+    ;;RTU0 SRAMCTL_D2
+    Data.Set EAXI:0x761F0008 %LE %Long 0x3187FFFF
+    Data.Set EAXI:0x761F0004 %LE %Long 0x31800000
+    Data.Set EAXI:0x761F0000 %LE %Long 0x101
+
+
+
+    ; Wait for completion
+    WAIT (Data.Long(EAXI:0x760C000C)&0x00000001)==0x00000001 5s
+    IF (Data.Long(EAXI:0x760C000C)&0x00000001)!=0x00000001
+    (
+      PRINT %ERROR "Error initializing RTU0 SRAMCTL_C0!"
+      PLIST
+      STOP
+      ENDDO
+    )
+
+    WAIT (Data.Long(EAXI:0x760D000C)&0x00000001)==0x00000001 5s
+    IF (Data.Long(EAXI:0x760D000C)&0x00000001)!=0x00000001
+    (
+      PRINT %ERROR "Error initializing RTU0 SRAMCTL_C1!"
+      PLIST
+      STOP
+      ENDDO
+    )
+
+    WAIT (Data.Long(EAXI:0x760E000C)&0x00000001)==0x00000001 5s
+    IF (Data.Long(EAXI:0x760E000C)&0x00000001)!=0x00000001
+    (
+      PRINT %ERROR "Error initializing RTU0 SRAMCTL_C2!"
+      PLIST
+      STOP
+      ENDDO
+    )
+
+    WAIT (Data.Long(EAXI:0x760F000C)&0x00000001)==0x00000001 5s
+    IF (Data.Long(EAXI:0x760F000C)&0x00000001)!=0x00000001
+    (
+      PRINT %ERROR "Error initializing RTU0 SRAMCTL_C3!"
+      PLIST
+      STOP
+      ENDDO
+    )
+
+    WAIT (Data.Long(EAXI:0x7624000C)&0x00000001)==0x00000001 5s
+    IF (Data.Long(EAXI:0x7624000C)&0x00000001)!=0x00000001
+    (
+      PRINT %ERROR "Error initializing RTU0 SRAMCTL_C4!"
+      PLIST
+      STOP
+      ENDDO
+    )
+
+    WAIT (Data.Long(EAXI:0x7625000C)&0x00000001)==0x00000001 5s
+    IF (Data.Long(EAXI:0x7625000C)&0x00000001)!=0x00000001
+    (
+      PRINT %ERROR "Error initializing RTU0 SRAMCTL_C5!"
+      PLIST
+      STOP
+      ENDDO
+    )
+
+    WAIT (Data.Long(EAXI:0x7626000C)&0x00000001)==0x00000001 5s
+    IF (Data.Long(EAXI:0x7626000C)&0x00000001)!=0x00000001
+    (
+      PRINT %ERROR "Error initializing RTU0 SRAMCTL_C6!"
+      PLIST
+      STOP
+      ENDDO
+    )
+
+    WAIT (Data.Long(EAXI:0x761D000C)&0x00000001)==0x00000001 5s
+    IF (Data.Long(EAXI:0x761D000C)&0x00000001)!=0x00000001
+    (
+      PRINT %ERROR "Error initializing RTU0 SRAMCTL_D0!"
+      PLIST
+      STOP
+      ENDDO
+    )
+
+    WAIT (Data.Long(EAXI:0x761E000C)&0x00000001)==0x00000001 5s
+    IF (Data.Long(EAXI:0x761E000C)&0x00000001)!=0x00000001
+    (
+      PRINT %ERROR "Error initializing RTU0 SRAMCTL_D1!"
+      PLIST
+      STOP
+      ENDDO
+    )
+
+    WAIT (Data.Long(EAXI:0x761F000C)&0x00000001)==0x00000001 5s
+    IF (Data.Long(EAXI:0x761F000C)&0x00000001)!=0x00000001
+    (
+      PRINT %ERROR "Error initializing RTU0 SRAMCTL_D2!"
+      PLIST
+      STOP
+      ENDDO
+    )
+)
+
+
+
+
+;RTU1
+D.S eaxi:0x41900500 %LE %Long 0x5                 ; (MC_ME_PRTN2_PCONF -> CCE in MC_ME)
+D.S eaxi:0x41900504 %LE %Long 0x1                 ; (MC_ME_PRTN2_PUPD in MC_ME)
+D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+wait 100ms
+D.S eaxi:0x41860064 %LE %Long 0x0                 ; GPR3 - RTU1 Fence and Drain Control (RTU1FDC)
+
+D.S eaxi:0x418A0004 %LE %Long 0x80000000              ; Unlock RDC Register Write
+D.S eaxi:0x418A0004 %LE %Long 0x80000007              ; Enable the Interconnect interface of Reset domain
+
+D.S eaxi:0x41850050 %LE %Long 0x1E				;RGM
+
+D.S eaxi:0x41900500 %LE %Long 0x1 		     ; Clear OSSE bit
+D.S eaxi:0x41900504 %LE %Long 0x4                 ; (MC_ME_PRTN0_CORE0_PUPD in MC_ME)
+D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+;Enable RTU1 NIC
+D.S eaxi:0x75400000 %LE %Long 0x2                 ; RTUM_NIC
+D.S eaxi:0x75500000 %LE %Long 0x2                 ; RTUF_NIC
+D.S eaxi:0x75600000 %LE %Long 0x2                 ; RTUP_NIC
+D.S eaxi:0x75700000 %LE %Long 0x2                 ; RTUE_NIC
+
+;;RTU1 SRAMCTL_C0
+Data.Set EAXI:0x768C0008 %LE %Long 0x361FFFFF
+Data.Set EAXI:0x768C0004 %LE %Long 0x36100000
+Data.Set EAXI:0x768C0000 %LE %Long 0x101
+
+;;RTU1 SRAMCTL_C1
+Data.Set EAXI:0x768D0008 %LE %Long 0x362FFFFF
+Data.Set EAXI:0x768D0004 %LE %Long 0x36200000
+Data.Set EAXI:0x768D0000 %LE %Long 0x101
+
+;;RTU1 SRAMCTL_C2
+Data.Set EAXI:0x768E0008 %LE %Long 0x363FFFFF
+Data.Set EAXI:0x768E0004 %LE %Long 0x36300000
+Data.Set EAXI:0x768E0000 %LE %Long 0x101
+
+;;RTU1 SRAMCTL_C3
+Data.Set EAXI:0x768F0008 %LE %Long 0x364FFFFF
+Data.Set EAXI:0x768F0004 %LE %Long 0x36400000
+Data.Set EAXI:0x768F0000 %LE %Long 0x101
+
+;;RTU1 SRAMCTL_C4
+Data.Set EAXI:0x76A40008 %LE %Long 0x365FFFFF
+Data.Set EAXI:0x76A40004 %LE %Long 0x36500000
+Data.Set EAXI:0x76A40000 %LE %Long 0x101
+
+;;RTU1 SRAMCTL_C5
+Data.Set EAXI:0x76A50008 %LE %Long 0x366FFFFF
+Data.Set EAXI:0x76A50004 %LE %Long 0x36600000
+Data.Set EAXI:0x76A50000 %LE %Long 0x101
+
+;;RTU1 SRAMCTL_C6
+Data.Set EAXI:0x76A60008 %LE %Long 0x367FFFF
+Data.Set EAXI:0x76A60004 %LE %Long 0x36700000
+Data.Set EAXI:0x76A60000 %LE %Long 0x101
+
+;;RTU1 SRAMCTL_D0
+Data.Set EAXI:0x769D0008 %LE %Long 0x357BFFFF
+Data.Set EAXI:0x769D0004 %LE %Long 0x35780000
+Data.Set EAXI:0x769D0000 %LE %Long 0x101
+
+;;RTU1 SRAMCTL_D1
+Data.Set EAXI:0x769E0008 %LE %Long 0x357FFFFF
+Data.Set EAXI:0x769E0004 %LE %Long 0x357C0000
+Data.Set EAXI:0x769E0000 %LE %Long 0x101
+
+;;RTU1 SRAMCTL_D2
+Data.Set EAXI:0x769F0008 %LE %Long 0x3587FFFF
+Data.Set EAXI:0x769F0004 %LE %Long 0x35800000
+Data.Set EAXI:0x769F0000 %LE %Long 0x101
+
+; Wait for completion
+WAIT (Data.Long(EAXI:0x768C000C)&0x00000001)==0x00000001 10s
+IF (Data.Long(EAXI:0x768C000C)&0x00000001)!=0x00000001
+(
+  PRINT %ERROR "Error initializing RTU1 SRAMCTL_C0!"
+  PLIST
+  STOP
+  ENDDO
+)
+
+WAIT (Data.Long(EAXI:0x768D000C)&0x00000001)==0x00000001 10s
+IF (Data.Long(EAXI:0x768D000C)&0x00000001)!=0x00000001
+(
+  PRINT %ERROR "Error initializing RTU1 SRAMCTL_C1!"
+  PLIST
+  STOP
+  ENDDO
+)
+
+WAIT (Data.Long(EAXI:0x768E000C)&0x00000001)==0x00000001 10s
+IF (Data.Long(EAXI:0x768E000C)&0x00000001)!=0x00000001
+(
+  PRINT %ERROR "Error initializing RTU1 SRAMCTL_C2!"
+  PLIST
+  STOP
+  ENDDO
+)
+
+WAIT (Data.Long(EAXI:0x768F000C)&0x00000001)==0x00000001 10s
+IF (Data.Long(EAXI:0x768F000C)&0x00000001)!=0x00000001
+(
+  PRINT %ERROR "Error initializing RTU1 SRAMCTL_C3!"
+  PLIST
+  STOP
+  ENDDO
+)
+
+WAIT (Data.Long(EAXI:0x76A4000C)&0x00000001)==0x00000001 10s
+IF (Data.Long(EAXI:0x76A4000C)&0x00000001)!=0x00000001
+(
+  PRINT %ERROR "Error initializing RTU1 SRAMCTL_C4!"
+  PLIST
+  STOP
+  ENDDO
+)
+
+WAIT (Data.Long(EAXI:0x76A5000C)&0x00000001)==0x00000001 10s
+IF (Data.Long(EAXI:0x76A5000C)&0x00000001)!=0x00000001
+(
+  PRINT %ERROR "Error initializing RTU1 SRAMCTL_C5!"
+  PLIST
+  STOP
+  ENDDO
+)
+
+WAIT (Data.Long(EAXI:0x76A6000C)&0x00000001)==0x00000001 10s
+IF (Data.Long(EAXI:0x76A6000C)&0x00000001)!=0x00000001
+(
+  PRINT %ERROR "Error initializing RTU1 SRAMCTL_C6!"
+  PLIST
+  STOP
+  ENDDO
+)
+
+WAIT (Data.Long(EAXI:0x769D000C)&0x00000001)==0x00000001 10s
+IF (Data.Long(EAXI:0x769D000C)&0x00000001)!=0x00000001
+(
+  PRINT %ERROR "Error initializing RTU1 SRAMCTL_D0!"
+  PLIST
+  STOP
+  ENDDO
+)
+
+WAIT (Data.Long(EAXI:0x769E000C)&0x00000001)==0x00000001 10s
+IF (Data.Long(EAXI:0x769E000C)&0x00000001)!=0x00000001
+(
+  PRINT %ERROR "Error initializing RTU1 SRAMCTL_D1!"
+  PLIST
+  STOP
+  ENDDO
+)
+
+WAIT (Data.Long(EAXI:0x769F000C)&0x00000001)==0x00000001 10s
+IF (Data.Long(EAXI:0x769F000C)&0x00000001)!=0x00000001
+(
+  PRINT %ERROR "Error initializing RTU1 SRAMCTL_D2!"
+  PLIST
+  STOP
+  ENDDO
+)
+
+;Writing loop to self instruction to memory
+D.S eaxi:0x25000000 %LE %Long 0
+D.S eaxi:0x25000004 %LE %Long 0x25000025
+D.S eaxi:0x25000024 %LE %Long 0xFFFEF7FF
+
+D.S eaxi:0x26000000 %LE %Long 0
+D.S eaxi:0x26000004 %LE %Long 0x26000025
+D.S eaxi:0x26000024 %LE %Long 0xFFFEF7FF
+
+
+&RTU0_Start_Location = 0x32100000
+&RTU1_Start_Location = 0x36100000
+
+
+
+;trap HSE core at loop
+;D.S eaxi:0x22C00000 %LE %Long 0xFFFEF7FF
+;Wake up HSE
+;D.S eaxi:0x419001E0 %LE %Long 0x1               ;PCONF
+;D.S eaxi:0x419001E4 %LE %Long 0x1               ;PUPD
+;D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+;D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+;
+;D.S eaxi:0x419001EC %LE %Long 0x22C00000    	     ;start address of HSE
+;D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+;D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+
+D.S eaxi:0x4190014C %LE %Long 0x25000000  ;;0x25044408 0x3410d908       	 ; (MC_ME_PRTN0_CORE0_ADDR in MC_ME. MC_ME base address: 0x41900000)
+
+D.S eaxi:0x41900140 %LE %Long 0x1                 ; (MC_ME_PRTN0_CORE0_PCONF -> CCE in MC_ME)
+D.S eaxi:0x41900144 %LE %Long 0x1                 ; (MC_ME_PRTN0_CORE0_PUPD in MC_ME)
+D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+;wait clock active
+WHILE ((data.long(eaxi:0x41900148)&0x00000001)==0x00000000)
+(
+)
+;disable escalation of reset
+Data.Set EAXI:0x41850014 %Long 0x0
+Data.Set EAXI:0x41850018 %Long 0x0
+Data.Set EAXI:0x4185001C %Long 0x0
+
+;Enable CE_0
+;D.S eaxi:0x4190016C %LE %Long 0x26000000
+;D.S eaxi:0x41900160 %LE %Long 0x1                 ; (MC_ME_PRTN0_CORE0_PCONF -> CCE in MC_ME)
+;D.S eaxi:0x41900164 %LE %Long 0x1                 ; (MC_ME_PRTN0_CORE0_PUPD in MC_ME)
+;D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+;D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+;;wait clock active
+;WHILE ((data.long(eaxi:0x41900168)&0x00000001)==0x00000000)
+;(
+;)
+;Enable CE_1
+;D.S eaxi:0x4190018C %LE %Long 0x26000000
+;D.S eaxi:0x41900180 %LE %Long 0x1                 ; (MC_ME_PRTN0_CORE0_PCONF -> CCE in MC_ME)
+;D.S eaxi:0x41900184 %LE %Long 0x1                 ; (MC_ME_PRTN0_CORE0_PUPD in MC_ME)
+;D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+;D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+;wait clock active
+;WHILE ((data.long(eaxi:0x41900188)&0x00000001)==0x00000000)
+;(
+;)
+
+
+
+
+LOCAL &core0 &core1 &core2 &core3
+&core0="undefined"
+&core1="undefined"
+&core2="undefined"
+&core3="undefined"
+
+IF "&multicore"!="ON"
+(
+  &core0=0
+  IF ((STRing.CHAR("&core_no",0)-30)>=0)&&((STRing.CHAR("&core_no",0)-30)<9)
+  (
+    &core0=&core_no
+  )
+)
+ELSE
+(
+  ;&multicore=="ON", multiple T32 windows attached to EU_CORE_LIST
+
+  ; map the logical cores to the cores in EU_CORE_LIST. Ex: (0,1)
+  IF ((STRing.CHAR("&core_list",1)-30)>=0)&&((STRing.CHAR("&core_list",1)-30)<9)
+  (
+    &core0=(STRing.CHAR("&core_list",1)-30)
+  )
+  IF ((STRing.CHAR("&core_list",3)-30)>=0)&&((STRing.CHAR("&core_list",3)-30)<9)
+  (
+    &core1=(STRing.CHAR("&core_list",3)-30)
+  )
+  IF ((STRing.CHAR("&core_list",5)-30)>=0)&&((STRing.CHAR("&core_list",5)-30)<9)
+  (
+    &core2=(STRing.CHAR("&core_list",5)-30)
+  )
+  IF ((STRing.CHAR("&core_list",7)-30)>=0)&&((STRing.CHAR("&core_list",5)-30)<9)
+  (
+    &core3=(STRing.CHAR("&core_list",7)-30)
+  )
+)
+
+;writing self loop on high address ram after part0 clock is stable
+D.S eaxi:0x32100000 %LE %Long 0xFFFEF7FF
+D.S eaxi:0x36100000 %LE %Long 0xFFFEF7FF
+
+;current core,master.
+IF ("&core0"!="undefined")
+(
+  IF ("&core0"=="0x0")
+  (
+    GOSUB EnableR52_0_0
+    GOSUB CheckCpuName
+    SYStem.CPU &part_number-R52-RTU0
+
+    CORE.ASSIGN 1. ;core 0 cluster 0
+    system.config.core  1. 1. ;select 1st core chip 1
+
+  )
+  ELSE IF ("&core0"=="0x1")
+  (
+    GOSUB EnableR52_0_1
+    GOSUB CheckCpuName
+    SYStem.CPU &part_number-R52-RTU0
+
+    CORE.ASSIGN 2. ;core 1 cluster 0
+    system.config.core  2. 1. ;select 2nd core chip 1
+  )
+  ELSE IF ("&core0"=="0x2")
+  (
+    ;enable split-lock
+    sys.a
+    break.direct
+    Data.Set NSD:0x76120000 %Long 0yXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX1
+    WAIT (Data.Long(NSD:0x76120000)&0x00000001)==0x00000001 10s
+    GOSUB EnableR52_0_2
+    GOSUB CheckCpuName
+    SYStem.CPU &part_number-R52-RTU0
+
+    CORE.ASSIGN 3. ;core 2 cluster 0
+    system.config.core  3. 1. ;select 3rd core chip 1
+  )
+  ELSE IF ("&core0"=="0x3")
+  (
+    ;enable split-lock
+    sys.a
+    break.direct
+    Data.Set NSD:0x76120000 %Long 0yXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX1
+    WAIT (Data.Long(NSD:0x76120000)&0x00000001)==0x00000001 10s
+    GOSUB EnableR52_0_3
+    GOSUB CheckCpuName
+    SYStem.CPU &part_number-R52-RTU0
+
+    CORE.ASSIGN 4. ;core 3 cluster 0
+    system.config.core  4. 1. ;select 4th core chip 1
+  )
+  ELSE IF ("&core0"=="0x4")
+  (
+    GOSUB EnableR52_1_0
+    GOSUB CheckCpuName
+    SYStem.CPU &part_number-R52-RTU1
+
+    CORE.ASSIGN 1. ;core 3 cluster 0
+    ; Workaround for the second T32 window
+    IF ("&core1"!="undefined")
+    (
+      InterCom.execute ALL SYnch.Connect OTHERS   ; Workaround to avoid "Intercom resolve port name error"
+      intercom.execute localhost:10001 system.config.core  2. 2. ; Workaround to avoid duplicated core 1. 2.
+      InterCom.execute ALL SYnch.Connect NONE
+    )
+    system.config.core  1. 2. ;select 1st core chip 2
+  )
+  ELSE IF ("&core0"=="0x5")
+  (
+    GOSUB EnableR52_1_1
+    GOSUB CheckCpuName
+    SYStem.CPU &part_number-R52-RTU1
+
+    CORE.ASSIGN 2. ;core 3 cluster 0
+    system.config.core  2. 2. ;select 2nd core chip 2
+  )
+  ELSE IF ("&core0"=="0x6")
+  (
+    ;enable split-lock
+    sys.a
+    break.direct
+    Data.Set NSD:0x76920000 %Long 0yXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX1
+    WAIT (Data.Long(NSD:0x76920000)&0x00000001)==0x00000001 10s
+    GOSUB EnableR52_1_2
+    GOSUB CheckCpuName
+    SYStem.CPU &part_number-R52-RTU1
+
+    CORE.ASSIGN 3. ;core 3 cluster 0
+    system.config.core  3. 2. ;select 3rd core chip 2
+  )
+  ELSE IF ("&core0"=="0x7")
+  (
+    ;enable split-lock
+    sys.a
+    break.direct
+    Data.Set NSD:0x76920000 %Long 0yXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX1
+    WAIT (Data.Long(NSD:0x76920000)&0x00000001)==0x00000001 10s
+    GOSUB EnableR52_1_3
+    GOSUB CheckCpuName
+    SYStem.CPU &part_number-R52-RTU1
+
+    CORE.ASSIGN 4. ;core 3 cluster 0
+    system.config.core  4. 2. ;select 4th core chip 2
+  )
+)
+
+
+
+SYStem.CONFIG.AHBAP1.Base DP:0x1C80000
+SYStem.CONFIG.APBAP1.Base DP:0x1C30000
+SYStem.CONFIG.AXIAP1.Base DP:0x1C21000
+sys.Option DUALPORT on
+SYStem.Option ResBreak OFF
+SYStem.Option EnReset  OFF
+trace.disable
+ETM.OFF
+STM.OFF
+wait 200ms  ;wait partition reset successfully
+sys.attach
+wait 100ms
+break
+
+IF ((Data.Long(C15:0x1)&0x00000001)==0x00000001)
+(
+    ;EL1-controlled MPU disabled
+    PER.Set.simple C15:0x1 %Long 30C5183C
+)
+
+IF ("&core1"!="undefined")
+(
+  InterCom.execute ALL SYnch.Connect OTHERS   ; Workaround to avoid "Intercom resolve port name error"
+  GOSUB EnableSecondaryCore &core1 10001
+  InterCom.execute ALL SYnch.Connect NONE
+)
+
+IF ("&core2"!="undefined")
+(
+  InterCom.execute ALL SYnch.Connect OTHERS   ; Workaround to avoid "Intercom resolve port name error"
+  GOSUB EnableSecondaryCore &core2 10002
+  InterCom.execute ALL SYnch.Connect NONE
+)
+
+IF ("&core3"!="undefined")
+(
+  InterCom.execute ALL SYnch.Connect OTHERS   ; Workaround to avoid "Intercom resolve port name error"
+  GOSUB EnableSecondaryCore &core3 10003
+  InterCom.execute ALL SYnch.Connect NONE
+)
+
+IF "&load_params"=="NEXUS_INIT"
+(
+    IF Analyzer()
+    (
+        ; Initialize OFFCHIP trace (ETM)
+        ; Connect JTAG of LA-7843 cable to S32Z/E board
+        GOSUB Trace_offchip_pTrace
+    )
+    ELSE
+    (
+        ; Initialize ONCHIP trace (ETM, ETR)
+        ; Connect LA-7988 cable to S32Z/E board and JTAG of LA-7843 cable to preprocessor of LA-7988 cable
+        GOSUB Trace_onchip_ETR
+    )
+)
+
+d.load.elf &elf_file EAXI:
+
+R.S T 1
+system.option.dismode Thumb
+
+d.load.elf &elf_file /NOCODE
+
+system.MemAccess.denied
+
+R.S PC _start
+
+GOSUB LogChipVersion
+
+ENDDO
+
+;Wake up R52_0_0
+EnableR52_0_0:
+(
+    D.S eaxi:0x41900340 %LE %Long 0x1
+    D.S eaxi:0x41900344 %LE %Long 0x1
+    D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+    D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x4190034C %LE %Long &RTU0_Start_Location    	     ; (MC_ME_PRTN0_CORE0_ADDR in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x41850048 %LE %Long 0x1C	;RGM
+    RETURN
+)
+
+;Wake up R52_0_1
+EnableR52_0_1:
+(
+    D.S eaxi:0x41900360 %LE %Long 0x1
+    D.S eaxi:0x41900364 %LE %Long 0x1
+    D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+    D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x4190036C %LE %Long &RTU0_Start_Location    	     ; (MC_ME_PRTN0_CORE0_ADDR in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x41850048 %LE %Long 0x18	;RGM
+    RETURN
+)
+
+;Wake up R52_0_2
+EnableR52_0_2:
+(
+    D.S eaxi:0x41900380 %LE %Long 0x1
+    D.S eaxi:0x41900384 %LE %Long 0x1
+    D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+    D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x4190038C %LE %Long &RTU0_Start_Location    	     ; (MC_ME_PRTN0_CORE0_ADDR in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x41850048 %LE %Long 0x10	;RGM
+    RETURN
+)
+
+;Wake up R52_0_3
+EnableR52_0_3:
+(
+    D.S eaxi:0x419003A0 %LE %Long 0x1
+    D.S eaxi:0x419003A4 %LE %Long 0x1
+    D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+    D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x419003AC %LE %Long &RTU0_Start_Location    	     ; (MC_ME_PRTN0_CORE0_ADDR in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x41850048 %LE %Long 0x0	;RGM
+    RETURN
+
+)
+
+;Wake up R52_1_0
+EnableR52_1_0:
+(
+    D.S eaxi:0x41900540 %LE %Long 0x1
+    D.S eaxi:0x41900544 %LE %Long 0x1
+    D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+    D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x4190054C %LE %Long &RTU1_Start_Location    	     ; (MC_ME_PRTN0_CORE0_ADDR in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x41850050 %LE %Long 0x1C	;RGM
+    RETURN
+)
+;Wake up R52_1_1
+EnableR52_1_1:
+(
+    D.S eaxi:0x41900560 %LE %Long 0x1
+    D.S eaxi:0x41900564 %LE %Long 0x1
+    D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+    D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x4190056C %LE %Long &RTU1_Start_Location    	     ; (MC_ME_PRTN0_CORE0_ADDR in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x41850050 %LE %Long 0x18	;RGM
+    RETURN
+)
+
+;Wake up R52_1_2
+EnableR52_1_2:
+(
+    D.S eaxi:0x41900580 %LE %Long 0x1
+    D.S eaxi:0x41900584 %LE %Long 0x1
+    D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+    D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x4190058C %LE %Long &RTU1_Start_Location    	     ; (MC_ME_PRTN0_CORE0_ADDR in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x41850050 %LE %Long 0x10	;RGM
+    RETURN
+)
+
+;Wake up R52_1_3
+EnableR52_1_3:
+(
+
+    D.S eaxi:0x419005A0 %LE %Long 0x1
+    D.S eaxi:0x419005A4 %LE %Long 0x1
+    D.S eaxi:0x41900000 %LE %Long 0x5AF0              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+    D.S eaxi:0x41900000 %LE %Long 0xA50F              ; (MC_ME_CTL_KEY in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x419005AC %LE %Long &RTU1_Start_Location    	     ; (MC_ME_PRTN0_CORE0_ADDR in MC_ME. MC_ME base address: 0x41900000)
+
+    D.S eaxi:0x41850050 %LE %Long 0x00	;RGM
+    RETURN
+)
+
+EnableSecondaryCore:
+(
+  ENTRY &core &localhost
+
+  IF (intercom.ping(localhost:&localhost))
+  (
+    intercom.wait localhost:&localhost
+    LOCAL &core_intercom
+    &core_intercom="intercom.execute localhost:&localhost"
+
+    IF ("&core"=="0x0")
+    (
+      GOSUB EnableR52_0_0
+      &core_intercom SYStem.CPU &part_number-R52-RTU0
+
+      &core_intercom CORE.ASSIGN 1. ;core 0 cluster 0
+      &core_intercom system.config.core  1. 1. ;select 1st core chip 1
+
+    )
+    ELSE IF ("&core"=="0x1")
+    (
+      GOSUB EnableR52_0_1
+      &core_intercom SYStem.CPU &part_number-R52-RTU0
+
+      &core_intercom CORE.ASSIGN 2. ;core 1 cluster 0
+      &core_intercom system.config.core  2. 1. ;select 2n core chip 1
+    )
+    ELSE IF ("&core"=="0x2")
+    (
+      ;enable split-lock
+      Data.Set AXI:0x76120000 %Long 0yXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX1
+      WAIT (Data.Long(AXI:0x76120000)&0x00000001)==0x00000001 10s
+      GOSUB EnableR52_0_2
+      &core_intercom SYStem.CPU &part_number-R52-RTU0
+
+      &core_intercom CORE.ASSIGN 3. ;core 2 cluster 0
+      &core_intercom system.config.core  3. 1. ;select 2n core chip 1
+    )
+    ELSE IF ("&core"=="0x3")
+    (
+      ;enable split-lock
+      Data.Set AXI:0x76120000 %Long 0yXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX1
+      WAIT (Data.Long(AXI:0x76120000)&0x00000001)==0x00000001 10s
+      GOSUB EnableR52_0_3
+      &core_intercom SYStem.CPU &part_number-R52-RTU0
+
+      &core_intercom CORE.ASSIGN 4. ;core 3 cluster 0
+      &core_intercom system.config.core  4. 1. ;select 4th core chip 1
+    )
+    ELSE IF ("&core"=="0x4")
+    (
+      GOSUB EnableR52_1_0
+      &core_intercom SYStem.CPU &part_number-R52-RTU1
+
+      &core_intercom CORE.ASSIGN 1. ;core 3 cluster 0
+      &core_intercom system.config.core  1. 2. ;select 4th core chip 2
+    )
+    ELSE IF ("&core"=="0x5")
+    (
+      GOSUB EnableR52_1_1
+      &core_intercom SYStem.CPU &part_number-R52-RTU1
+
+      &core_intercom CORE.ASSIGN 2. ;core 3 cluster 0
+      &core_intercom system.config.core  2. 2. ;select 4th core chip 2
+    )
+    ELSE IF ("&core"=="0x6")
+    (
+      ;enable split-lock
+      Data.Set AXI:0x76920000 %Long 0yXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX1
+      WAIT (Data.Long(AXI:0x76920000)&0x00000001)==0x00000001 10s
+      GOSUB EnableR52_1_2
+      &core_intercom SYStem.CPU &part_number-R52-RTU1
+
+      &core_intercom CORE.ASSIGN 3. ;core 3 cluster 0
+      &core_intercom system.config.core  3. 2. ;select 4th core chip 2
+    )
+    ELSE IF ("&core"=="0x7")
+    (
+      ;enable split-lock
+      Data.Set AXI:0x76920000 %Long 0yXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX1
+      WAIT (Data.Long(AXI:0x76920000)&0x00000001)==0x00000001 10s
+      GOSUB EnableR52_1_3
+      &core_intercom SYStem.CPU &part_number-R52-RTU1
+
+      &core_intercom CORE.ASSIGN 4. ;core 3 cluster 0
+      &core_intercom system.config.core  4. 2. ;select 4th core chip 2
+    )
+    ELSE
+    (
+        ; Core parsing failed, report error
+        PRINT %ERROR "Core list parsing failed. Core1 is " &core1
+    )
+
+    ;&core_intercom SYStem.Option ResBreak OFF
+    &core_intercom SYStem.Config.debugporttype JTAG
+    &core_intercom SYStem.Option TRST off
+    &core_intercom SYStem.Option DUALPORT ON
+    ;&core_intercom SYStem.JTAGclock 40MHz
+    &core_intercom Trace.DISABLE
+    &core_intercom ETM.OFF
+    &core_intercom SYStem.Option DisMode THUMB
+    &core_intercom SYStem.Attach
+    &core_intercom Break
+    ;&core_intercom TrOnchip.Set MMERR OFF
+
+    &core_intercom Data.Load.Elf &elf_file /GLOBTYPES /AnySym /NOCode
+  )
+
+  RETURN
+)
+
+CheckCpuName:
+(
+    PRIVATE &SIUL2_4 &family &number &flashsize
+    &SIUL2_4 = 0x42520000
+    IF ((data.long(EAXI:&SIUL2_4+0x4)&0xFFFF0000)==0x4D0E0000)
+    (
+        &family="S32Z"
+    )
+    ELSE
+    (
+        &family="S32E"
+    )
+
+    &flashsize = data.long(EAXI:&SIUL2_4+0x8)&0xFF
+    IF (&flashsize==0xC0)
+    (
+        &number="279"
+    )
+    ELSE IF (&flashsize==0x80)
+    (
+        &number="278"
+    )
+    ELSE
+    (
+        &number="270"
+    )
+
+    &part_number="&family&number"
+
+    RETURN
+)
+
+LogChipVersion:
+(
+    &path_to_siliconversion_logfile=""
+    &path_to_siliconversion_logdir=""
+    &siliconversion=""
+
+    ; Returns the name of the directory where the current PRACTICE program came from as a string.
+    &path_to_siliconversion_logdir=OS.PPD()
+    &path_to_siliconversion_logfile="&path_to_siliconversion_logdir"+"\"+"siliconversion.log"
+
+    ; Read SIUL2_4 MIDR1 register
+    &SIUL2_MIDR1_REG=Data.Long(eaxi:0x42520004)
+
+    &SIUL2_MIDR1_Major_Value=FORMAT.Decimal(1,((&SIUL2_MIDR1_REG&0x000000F0)>>4)+1)
+    &SIUL2_MIDR1_Minor_Value=FORMAT.Decimal(1,(&SIUL2_MIDR1_REG&0x0000000F))
+    &siliconversion="&SIUL2_MIDR1_Major_Value"+"."+"&SIUL2_MIDR1_Minor_Value"
+
+    ; Open Trace Param Log to append the system params
+    OPEN  #5  &path_to_siliconversion_logfile /Create
+    WRITE #5  "&siliconversion"
+    CLOSE #5
+
+    RETURN
+)
+
+Trace_onchip_ETR:
+(
+    print "Intiailze ETR3"
+    Onchip.DISable
+
+    ; ETR
+    PER.Set.simple EAPB:0x11F0118 %Long 0x25000100 ; APP SRAM Base address = 0x25000100
+    PER.Set.simple EAPB:0x11F0004 %Long 0x3FFC0 ; APP SRAM Size/4 = 0x3FFC0
+
+    Onchip.TraceCONNECT ETR3 ; Set ETR3 as trace method
+    ; End setup ETR
+
+    Trace.METHOD Onchip
+    Trace.OFF
+    ETM.Trace ON
+    ETM.COND ALL
+    ETM.ON
+    ETM.TimeStampsTrace ON
+    ETM.TImeMode AsyncTimeStamps
+    ETM.TimeStampCLOCK 400MHz
+    PER.Set.simple EDAP:0x01450000 %Long 0x00000003 ; Enable Timestamp
+
+    Trace.AutoInit ON
+
+    RETURN
+)
+
+Trace_offchip_pTrace:
+(
+    ; Supported lane counts is 2 and lane speeds is 5000
+    ETM.OFF
+    TRACEPORT.LaneSpeed 5000Mbps
+    TRACEPORT.LaneCount 2Lane
+
+    ; Unlock ATP CoreSight component
+    Data.Set EAPB:0x01190FB0 %Long 0xC5ACCE55
+    ; Aurora input clock configuration
+    Data.Set EAPB:0x01190444 %Long 0x0000000A       ; RXICE = RXCB = 1
+    ; Configure LVDS TX IO output PAD configuration
+    Data.Set EAPB:0x01190440 %Long 0x0000C007       ; TX_TREF_EN = CREF_EN = TXAMODE = 1, TX_CONF = 0b1100
+
+    WAIT 20ms
+    ; 100MHz provided by the tool must be present now,
+    ; otherwise the following sequence will fail
+
+    ; Configure PLL Divider (PLLDIV) Register: Configure MFID, RDIV and ODIV1
+    Data.Set EAPB:0x01190008 %Long 0xC012032        ; MFID = 0b110010, RDIV = 2, ODIV1 = 1
+
+    ; Clock output to TPIU may have been muxed with FIRC (after reset de-assertion) to complete auto-discovery. Before
+    ; configuring PLL, switch from default FIRC clock to PLL output (PLL CLK/10).
+    Data.Set EAPB:0x01190480 %Long 0yXX1XxxxxXXXXxxxxXXXXxxxxXXXXxxxx
+    Data.Set EAPB:0x01190480 %Long 0yXX11xxxxXXXXxxxxXXXXxxxxXXXXxxxx
+    Data.Set EAPB:0x01190480 %Long 0yXX01xxxxXXXXxxxxXXXXxxxxXXXXxxxx
+
+    ; Toggle PLL power down to ensure the PLL gets locked
+    Data.Set EAPB:0x01190000 %Long 0x80000000
+    Data.Set EAPB:0x01190000 %Long 0x00000000
+
+    WAIT 20ms
+
+    ; Enable pad output buffers from TX-0 to TX-1
+    Data.Set EAPB:0x01190448 %Long 0x3
+
+    Trace.METHOD Analyzer
+    Trace.OFF               ; Make sure, that the reference clock is enabled.
+
+    ; Wait for PLL lock
+    WAIT (Data.Long(EAPB:0x01190004)&0x0000004)==0x0000004 1s
+    IF (Data.Long(EAPB:0x01190004)&0x0000004)!=0x0000004
+    (
+      PRINT %ERROR "Aurora PLL doesn't lock!"
+      ENDDO
+    )
+    ; Configure lane count and TPIU mode
+    Data.Set EAPB:0x01190480 %Long 0x14000312     ; NUM_LANE = 2lans, TPIUCM = Normal mode, DBYTER = DBITR = Enable, TPIU_CLK_SEL = AURORA_CLK clock
+
+    ; AURORA_PLL = (MFID * 2 * RefClock) / (RDIV * ODIV1) = (50 * 2 * 100MHz) / (2 * 1) = 5000MHz
+    ; AURORA_CLK = AURORA_DIV10_CLK = 5000MHz / 10 = 500MHz
+    ; Enable Aurora Phy
+    Data.Set EAPB:0x01190488 %Long 0x2
+    WAIT 10ms
+
+    ; Configure Aurora Link Control register
+    Data.Set EAPB:0x01190308 %Long 0x00000000
+    ; Aurora Trace Port Enable
+    Data.Set EAPB:0x01190488 %Long 0x00000003
+
+    WAIT Analyzer.ISCHANNELUP() 100ms
+    IF !Analyzer.ISCHANNELUP()
+    (
+      PRINT %ERROR "Aurora channel training failed"
+    )
+
+    TPIU.PortMode Continuous
+    ETM.Trace ON
+    ETM.DataTrace ON
+    ETM.COND ALL
+    ETM.ON
+
+    Trace.METHOD Analyzer
+    Trace.AutoInit ON
+
+    RETURN
+)

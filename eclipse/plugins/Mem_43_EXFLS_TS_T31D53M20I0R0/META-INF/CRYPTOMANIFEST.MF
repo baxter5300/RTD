@@ -1,0 +1,85 @@
+
+Name: generate_PC/include/Qspi_Ip_Features.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422565246469274925781360170750265886862358578302809
+ 2988597898915392606905038595703860754806553092322056
+
+Name: generate_PC/include/Mem_43_EXFLS_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773973734437703030234915564237431908763523540240730
+ 216394635841823935360916432210177465895121426785118223
+
+Name: generate_PC/src/Mem_43_EXFLS_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773969211893257016604904379208411435224592606765548
+ 920536584881412095977488897324267465286397677936051256
+
+Name: generate_PC/Mem_43_EXFLS_VersionCheck.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423312738048487267331220934491941445675876597229009
+ 6875227414337062673417664136150011151164837523870743
+
+Name: generate_PC/include/Mem_43_EXFLS_Ipw_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773968531755404107111372493572608883143956700278984
+ 029803402375535966232460168333448468560199578089667620
+
+Name: generate_PC/include/Mem_43_EXFLS_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424009275254631945087153197667046468658033002250341
+ 8151740478526959417592171366915068131956219505660008
+
+Name: generate_PC/src/Mem_43_EXFLS_Ipw_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422874149980351546861842401623909386088469158787537
+ 3615240017885828082305813595689169634206024242254395
+
+Name: config/Mem_43_EXFLS.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425919646629997643024525172501902987359681414216221
+ 4675035071576505556515993842293116554494439453359292
+
+Name: generate_PC/include/Qspi_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423682366890370431272127686123285781701721516284281
+ 2988365948079420004097631544197279377550289474644520
+
+Name: generate_PC/src/Qspi_Ip_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426246085303730787826718799718452984862092624500964
+ 3817436200583269012502893574338173868121373771869008
+
+Name: generate_swcd/swcd/Mem_43_EXFLS_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422066779510997745808515782054584701742354029673522
+ 3034958902588001951713729878748858199516413785379377
+
+Name: generate_PC/include/Qspi_Ip_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594752749255066021551074598149095288942603950375603336
+ 974399885707140887740474678287397842911352500007046527
+

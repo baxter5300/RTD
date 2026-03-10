@@ -1,0 +1,29 @@
+
+Name: include/WdgIf_Types.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423339043774718529938612367357324592032583213539011
+ 9246185381143227180739089486745324537613840623203116
+
+Name: include/WdgIf_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425090715871342137185695986589326245091756491813964
+ 0085912753034468709783508644149321493936314495445028
+
+Name: include/WdgIf.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426831457434598330252841332784575184782483385882882
+ 7891374405784685402648916578150110851616680920340467
+
+Name: src/WdgIf.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773968392491519193050407476724807098595059232532648
+ 169449702198542840344258887884404569876461889153659879
+

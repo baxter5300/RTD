@@ -1,0 +1,50 @@
+
+Name: generate_PC/Dio_VersionCheck_Src.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423529095660546719867030294715348862111442247753810
+ 9859365868142563021477240225808074701508422529551429
+
+Name: generate_swcd/swcd/Dio_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423253509753784309719231240937591544161895822089506
+ 3043729942821223217757018707149189092264916578068343
+
+Name: generate_PC/include/Dio_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426658089305516995719301849235044993814539769548592
+ 0269249999055728435082051081914159552097206421980546
+
+Name: generate_PC/src/Dio_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377427099818181959654543979652279378396743690576780999
+ 8350632894685898692139149395544148989244837698024884
+
+Name: generate_PC/Dio_VersionCheck_Inc.m
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420967054611653980706553384671588582147237225194888
+ 6321263708341647732566046268220919527949669767021230
+
+Name: generate_PC/include/Siul2_Dio_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420442519739345040645599394587055016860100658639228
+ 3708268915108905828236703563132465022543654535079274
+
+Name: config/Dio.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594746423805591718865464888601995824148806057586018504
+ 773375685358535233025197231987499936821424889888537722
+

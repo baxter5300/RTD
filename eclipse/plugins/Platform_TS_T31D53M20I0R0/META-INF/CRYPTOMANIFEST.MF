@@ -1,0 +1,169 @@
+
+Name: generate/include/System_Ip_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594754284529428029516804015518403990732963787480181778
+ 181817567918178515847662059424735499244690816122631613
+
+Name: generate/include/Mpu_R52_Ip_Cfg_Defines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773964878646065005684885644779451956630669964729461
+ 330251549332595444026295424037270132106141328467603309
+
+Name: generate/include/Platform_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424318934525455155467796972276186569950935214988460
+ 6488253345629854476289455064706635431668551558111821
+
+Name: generate/src/DiportSd_Ip_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425509134001710465464813250130136512744057834845100
+ 9877073664632383037089555477622596830376921997400396
+
+Name: generate/include/DiportSd_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423111877733172125512525176792547978173012135801303
+ 9881650847590338962687529217331451870758342835525406
+
+Name: generate/src/Mpu_R52_Ip_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423184995026088050220286855870442044335046546767111
+ 5687340902424996056107097640524430175630074724779240
+
+Name: generate/include/Platform_Ipw_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594752198090962315086048093291950475584542222555238095
+ 304595175007388970837884056124672070213760230577601288
+
+Name: generate/include/Mru_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423082343119887194510960313717170740552251271015281
+ 6802015409917576707043783952136236879872055649430051
+
+Name: generate/include/DiportSd_Ip_Cfg_Defines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773969925423036796094292583353297318316392762793493
+ 373854087992319169903511393551166361611949457988228348
+
+Name: generate_swcd/swcd/Platform_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422499189384450506143009285928986329668109467681089
+ 7663152788371282460079447423163164246986279119144752
+
+Name: generate/include/Mpu_M33_Ip_Cfg_Defines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594743620478726683454735031960528978434758483225559704
+ 775098233272521751057055916726897785109931476431475899
+
+Name: generate/src/Mru_Ip_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425521458192364180424774789187695082143239401342392
+ 4142950718924141367000188975657453910244754656348525
+
+Name: generate/include/System_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425039400620307480930038604452244655901972407846841
+ 9658876734576347875125431759391687802369727321847626
+
+Name: generate/include/Mpu_R52_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422169975563910222478339838472425569755292807906797
+ 3160140308556521356452280478165236979737645385655405
+
+Name: generate/include/IntCtrl_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425800856832102354676198349676945966280638925184679
+ 3577478851820501433161741592026248716974531886091173
+
+Name: generate/include/Platform_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594752778947687884684059249823840371995294143684000409
+ 215894444981571620698264034695957383403807575312706559
+
+Name: generate/src/Platform_Ipw_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423532159782742414314097568170626668049594063161121
+ 9118920396072903102151921120783758534586830811228499
+
+Name: generate/include/Mru_Ip_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773969608482866867534943982652367174617085604594381
+ 547594126849767882214888689449905497738326351504636849
+
+Name: generate/src/Mpu_M33_Ip_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425659469607889470529363542373110414744950808680740
+ 7534879916221965975174519004660292612284666380796534
+
+Name: generate/src/Platform_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773972729702994756216731943232680040540178832606199
+ 174815238235365456455072937824486336514878546082021113
+
+Name: config/Platform.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773969197910198068821559874405552392848470200966786
+ 443146438270870277258602860233299444541205675840422561
+
+Name: generate/include/IntCtrl_Ip_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424809031925754841807081077939791950470102706446516
+ 0592466504978993180413263575263573194075194081111719
+
+Name: generate/include/Mpu_M33_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423577777946406782108438724981344858007887809110320
+ 2020366311654647080074361557713692388058417327528007
+
+Name: generate/src/IntCtrl_Ip_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422248427632211809379181691695158072238039855731947
+ 2434649815419518659620939103766212998088437583343955
+

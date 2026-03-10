@@ -1,0 +1,8 @@
+
+Name: config/EthTrcv.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773973038339902154416317157554620418701643487661145
+ 884703319513503842211599415283865560660854818917711284
+

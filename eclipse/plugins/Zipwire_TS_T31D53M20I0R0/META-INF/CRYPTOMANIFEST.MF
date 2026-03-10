@@ -1,0 +1,50 @@
+
+Name: generate_PC/include/Zipwire_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594752531754186543674815312675887753729243899556232855
+ 007772942173760235568362394839871591094700067382866071
+
+Name: generate_PC/src/Zipwire_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773967405698053210483196363570972426030174766421488
+ 619731061121791225339780156937542558923654615812579187
+
+Name: config/Zipwire.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773963169734915341646015845487594597592888215818210
+ 232097247970646981643197776054298676264467666591606876
+
+Name: generate_PC/include/Zipwire_Ip_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423351943115496859207182537277288976523945770458475
+ 9273264385226213480111538784447979807145705998033643
+
+Name: generate_swcd/swcd/Zipwire_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420885711849150481420924008640172638002711608762833
+ 6418855517168785160394683559725190697645408313809202
+
+Name: generate_PC/include/Zipwire_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426923326802377830135460879435980021868510544129950
+ 1085153238405571031006429491056643828333167647447363
+
+Name: generate_PC/src/Zipwire_Ip_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426704423436015897115151062653607660851088623885515
+ 2117446746103172080030822829786856886120498482393162
+

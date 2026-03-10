@@ -1,0 +1,50 @@
+
+Name: generate_swcd/swcd/Crc_Bswmd.arxml
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421178363554220338590577490176938599960127942629870
+ 2630338574500938944936376755517590272028763549151268
+
+Name: generate_PC/include/Crc_Ip_CfgDefines.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420632889188936466756348332831347704394615136735367
+ 7358954373037785528292954137504799685175703264952067
+
+Name: generate_PC/src/Crc_Ip_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594745723030733843185293777027791036302743241807854817
+ 089701900076483521511677854634261237504409702606225071
+
+Name: config/Crc.xdm
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594740292202682313316594106497545127161095116767477402
+ 172496487870669048445207823043632334348700330650222029
+
+Name: generate_PC/include/Crc_Ip_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773970423743112699413470856048832163101010879143179
+ 203055850635377915617078378759550123638230345702398473
+
+Name: generate_PC/include/Crc_Cfg.h
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594739326441768984819320493691903723046538228110616164
+ 216990478680796181708852539263104045194353369017137104
+
+Name: generate_PC/src/Crc_Cfg.c
+SignatureKeyID: Freescale
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594741284608324907718762526936641608702611928145303635
+ 388552359472483844481164446707681909817096677788209441
+
